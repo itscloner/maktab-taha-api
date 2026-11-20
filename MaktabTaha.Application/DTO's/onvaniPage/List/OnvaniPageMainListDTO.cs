@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace MaktabTaha.Application.Features.onvaniPage.Query.List
+namespace MaktabTaha.Application.DTO_s.onvaniPage.List
 {
-    internal class GetOnvaniPageListCommand
+    internal class OnvaniPageMainListDTO
     {
     }
 }

@@ -1,11 +1,6 @@
 ﻿using MaktabTaha.Domain.Entites;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
 {
@@ -31,7 +26,7 @@ namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
                 .OnDelete(DeleteBehavior.NoAction);
 
             builder.Property(x => x.HelpMoney);
-            builder.Property(x => x.Description);
+            builder.Property(x => x.CreateDescription);
             builder.Property(x => x.MoshaverIdea);
 
             builder.Property(x => x.HeadOfWorkingGroupId);
@@ -46,7 +41,7 @@ namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
                 .HasForeignKey(x => x.MoshaverId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.TasvibStatusId);
+            builder.Property(x => x.TasvibStatusId).HasDefaultValue(1);
             builder.HasOne(x => x.TasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.TasvibStatusId)
@@ -54,11 +49,13 @@ namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
 
             builder.Property(x => x.TasvibReason);
 
-            builder.Property(x => x.ManagerTasvibStatusId);
+            builder.Property(x => x.ManagerTasvibStatusId).HasDefaultValue(1);
             builder.HasOne(x => x.ManagerTasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.ManagerTasvibStatusId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            builder.Property(x => x.CreateDescription);
 
 
         }
