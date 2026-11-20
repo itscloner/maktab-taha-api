@@ -2,7 +2,6 @@
 using MaktabTaha.Application.DTO_s.person.Search;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
-using MaktabTaha.Infrastructure.Migrations;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

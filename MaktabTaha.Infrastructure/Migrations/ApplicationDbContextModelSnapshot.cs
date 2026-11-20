@@ -59,6 +59,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int?>("MoshaverehId")
                         .HasColumnType("int");
 
+                    b.Property<int>("OnvaniPageId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("PersonId")
                         .HasColumnType("int");
 
@@ -86,6 +89,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("DonorId");
 
                     b.HasIndex("MoshaverehId");
+
+                    b.HasIndex("OnvaniPageId");
 
                     b.HasIndex("PersonId");
 
@@ -1492,6 +1497,80 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.ToTable("Moshavereh");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.OnvaniPage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CaseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("HeadOfWorkingGroupId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("HelpMoney")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ManagerTasvibStatusId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MoshaverId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MoshaverIdea")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("RequestTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TasvibReason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TasvibStatusId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseNumber");
+
+                    b.HasIndex("HeadOfWorkingGroupId");
+
+                    b.HasIndex("ManagerTasvibStatusId");
+
+                    b.HasIndex("MoshaverId");
+
+                    b.HasIndex("RequestTypeId");
+
+                    b.HasIndex("TasvibStatusId");
+
+                    b.ToTable("OnvaniPage");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Permission", b =>
                 {
                     b.Property<int>("Id")
@@ -2091,6 +2170,12 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .WithMany("Attachments")
                         .HasForeignKey("MoshaverehId");
 
+                    b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
+                        .WithMany()
+                        .HasForeignKey("OnvaniPageId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.HasOne("MaktabTaha.Domain.Entites.Person", "Person")
                         .WithMany()
                         .HasForeignKey("PersonId")
@@ -2119,6 +2204,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Donor");
 
                     b.Navigation("Moshavereh");
+
+                    b.Navigation("OnvaniPage");
 
                     b.Navigation("Person");
 
@@ -2262,19 +2349,19 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
                         .WithMany("CasePersons")
                         .HasForeignKey("CaseId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.Person", "Person")
                         .WithMany("CasePersons")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.Relation", "Relation")
                         .WithMany("CasePersons")
                         .HasForeignKey("RelationId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Case");
@@ -2424,6 +2511,58 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Case");
 
                     b.Navigation("Moshaver");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.OnvaniPage", b =>
+                {
+                    b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
+                        .WithMany()
+                        .HasForeignKey("CaseNumber")
+                        .HasPrincipalKey("CaseNumber")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.Donor", "HeadOfWorkingGroup")
+                        .WithMany()
+                        .HasForeignKey("HeadOfWorkingGroupId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.ManagerTasvibStatus", "ManagerTasvibStatus")
+                        .WithMany()
+                        .HasForeignKey("ManagerTasvibStatusId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.Donor", "Moshaver")
+                        .WithMany()
+                        .HasForeignKey("MoshaverId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.RequestType", "RequestType")
+                        .WithMany()
+                        .HasForeignKey("RequestTypeId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.TasvibStatus", "TasvibStatus")
+                        .WithMany()
+                        .HasForeignKey("TasvibStatusId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Case");
+
+                    b.Navigation("HeadOfWorkingGroup");
+
+                    b.Navigation("ManagerTasvibStatus");
+
+                    b.Navigation("Moshaver");
+
+                    b.Navigation("RequestType");
+
+                    b.Navigation("TasvibStatus");
                 });
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Permission", b =>
@@ -2675,7 +2814,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("CaseNumber")
                         .HasPrincipalKey("CaseNumber")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.Donor", "FirstMohaghegh")
@@ -2693,7 +2832,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.Moshavereh", "Moshavereh")
                         .WithMany()
                         .HasForeignKey("MoshaverehId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.Donor", "SecondMohaghegh")
@@ -2719,31 +2858,31 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .WithMany("Tasvibs")
                         .HasForeignKey("CaseNumber")
                         .HasPrincipalKey("CaseNumber")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.ManagerTasvibStatus", "ManagerTasvibStatus")
                         .WithMany()
                         .HasForeignKey("ManagerTasvibStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.Donor", "Mosaveb")
                         .WithMany()
                         .HasForeignKey("MosavebId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.Tahghigh", "Tahghigh")
                         .WithMany()
                         .HasForeignKey("TahghighId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.TasvibStatus", "TasvibStatus")
                         .WithMany()
                         .HasForeignKey("TasvibStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Case");
