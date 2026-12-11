@@ -31,6 +31,15 @@ namespace MaktabTaha.Infrastructure.Repositories
                     x.Id == entity.RequestId.Value);
             }
 
+            // کدملی
+            if (!string.IsNullOrWhiteSpace(entity.NationalCode))
+            {
+                var NationalCode = entity.NationalCode.Trim();
+
+                query = query.Where(x =>
+                    x.NationalCode != null &&
+                    x.NationalCode.Contains(NationalCode));
+            }   
             // نام
             if (!string.IsNullOrWhiteSpace(entity.ClientFirstName))
             {
@@ -103,6 +112,8 @@ namespace MaktabTaha.Infrastructure.Repositories
 
                     ClientLastName =
                         x.ClientLastName ?? string.Empty,
+                    NationalCode =
+                        x.NationalCode ?? string.Empty,
 
                     HouseHeadStatusId =
                         x.HouseHeadStatusId,
@@ -151,7 +162,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                         x.ReligonId,
 
                     RequestTypeTitle =
-                        x.Religon.ReligonName,
+                        x.RequestType.RequestTypeName,
 
 
                     RequestStatusId =

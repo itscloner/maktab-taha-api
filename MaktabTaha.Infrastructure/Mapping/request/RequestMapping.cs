@@ -22,6 +22,7 @@ namespace MaktabTaha.Infrastructure.Mapping.initialRequest
             builder.Property(x => x.ClientFirstName);
 
             builder.Property(x => x.ClientLastName);
+            builder.Property(x => x.NationalCode);
 
             builder.Property(x => x.Address);
             builder.Property(x => x.CityId);

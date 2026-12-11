@@ -18,6 +18,7 @@ namespace MaktabTaha.Domain.Entites
 
         public string ClientFirstName { get; set; }
         public string ClientLastName { get; set; }
+        public string NationalCode { get; set; }
 
         public int HouseHeadStatusId { get; set; }
         public HouseHeadStatus HouseHeadStatus { get; set; }

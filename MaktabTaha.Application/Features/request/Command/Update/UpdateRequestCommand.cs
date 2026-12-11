@@ -19,6 +19,7 @@ namespace MaktabTaha.Application.Features.request.Command.Update
 
         public string ClientFirstName { get; set; }
         public string ClientLastName { get; set; }
+        public string NationalCode { get; set; }
 
         public int HouseHeadStatusId { get; set; }
 

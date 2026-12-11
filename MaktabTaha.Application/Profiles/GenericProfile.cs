@@ -2,11 +2,15 @@
 using MaktabTaha.Application.DTO_s.caseDesc.Single;
 using MaktabTaha.Application.DTO_s.caseDonorHelps.Create;
 using MaktabTaha.Application.DTO_s.caseDonorHelps.List;
+using MaktabTaha.Application.DTO_s.caseDonorHelpsOnvani.Create;
+using MaktabTaha.Application.DTO_s.caseDonorHelpsOnvani.List;
 using MaktabTaha.Application.DTO_s.casePerson.List;
 using MaktabTaha.Application.DTO_s.casePerson.Single;
 using MaktabTaha.Application.DTO_s.donor.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Update;
+using MaktabTaha.Application.DTO_s.onvaniPage.SingleForTasvib;
+using MaktabTaha.Application.DTO_s.onvaniPage.SingleForUpdate;
 using MaktabTaha.Application.DTO_s.person.List;
 using MaktabTaha.Application.DTO_s.person.Search;
 using MaktabTaha.Application.DTO_s.person.Single;
@@ -25,12 +29,19 @@ using MaktabTaha.Application.Features.caseDesc.Command.Update;
 using MaktabTaha.Application.Features.caseDonorHelps.Command.Create;
 using MaktabTaha.Application.Features.caseDonorHelps.Command.Update;
 using MaktabTaha.Application.Features.caseDonorHelps.Query.List;
+using MaktabTaha.Application.Features.caseDonorHelpsOnvani.Command.Create;
+using MaktabTaha.Application.Features.caseDonorHelpsOnvani.Command.Update;
 using MaktabTaha.Application.Features.casePerson.Command.Create;
 using MaktabTaha.Application.Features.casePerson.Command.Update;
 using MaktabTaha.Application.Features.donor.Command.Create;
 using MaktabTaha.Application.Features.donor.Command.Update;
 using MaktabTaha.Application.Features.moshavereh.Command.Create;
 using MaktabTaha.Application.Features.moshavereh.Command.Update;
+using MaktabTaha.Application.Features.onvaniPage.Command.Approve;
+using MaktabTaha.Application.Features.onvaniPage.Command.Create;
+using MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept;
+using MaktabTaha.Application.Features.onvaniPage.Command.Update;
+using MaktabTaha.Application.Features.onvaniPage.Command.UpdateBeforeManagerAccept;
 using MaktabTaha.Application.Features.permission.Command.Create;
 using MaktabTaha.Application.Features.permission.Command.Delete;
 using MaktabTaha.Application.Features.permission.Command.Update;
@@ -122,6 +133,12 @@ namespace MaktabTaha.Application.Profiles
                     opt => opt.MapFrom(src => src.City != null
                         ? src.City.CityName
                         : null)
+                )             
+                .ForMember(
+                    dest => dest.GenderTitle,
+                    opt => opt.MapFrom(src => src.Gender != null
+                        ? src.Gender.GenderName
+                        : null)
                 )
                 .ForMember(
                     dest => dest.AreaTitle,
@@ -147,7 +164,73 @@ namespace MaktabTaha.Application.Profiles
                         $"{src.ClientFirstName} {src.ClientLastName}".Trim()
                     )
                 ); 
-            CreateMap<Request, RequestSingleDTO>();
+            CreateMap<Request, RequestSingleDTO>()
+                    .ForMember(
+                    dest => dest.RequestTypeTitle,
+                    opt => opt.MapFrom(src => src.RequestType != null
+                        ? src.RequestType.RequestTypeName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.HouseHeadStatusTitle,
+                    opt => opt.MapFrom(src => src.HouseHeadStatus != null
+                        ? src.HouseHeadStatus.Name
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.RefererName,
+                    opt => opt.MapFrom(src => src.Referer != null
+                        ? $"{src.Referer.Firstname} {src.Referer.Lastname}"
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.NationaltyTitle,
+                    opt => opt.MapFrom(src => src.Nationalty != null
+                        ? src.Nationalty.NationalityName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.ProvinceTitle,
+                    opt => opt.MapFrom(src => src.Province != null
+                        ? src.Province.ProvinceName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.CityTitle,
+                    opt => opt.MapFrom(src => src.City != null
+                        ? src.City.CityName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.GenderTitle,
+                    opt => opt.MapFrom(src => src.Gender != null
+                        ? src.Gender.GenderName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.AreaTitle,
+                    opt => opt.MapFrom(src => src.Area != null
+                        ? src.Area.AreaName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.ReligonTitle,
+                    opt => opt.MapFrom(src => src.Religon != null
+                        ? src.Religon.ReligonName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.RequestStatusTitle,
+                    opt => opt.MapFrom(src => src.RequestStatus != null
+                        ? src.RequestStatus.RequestStatusName
+                        : null)
+                )
+                .ForMember(
+                    dest => dest.FullName,
+                    opt => opt.MapFrom(src =>
+                        $"{src.ClientFirstName} {src.ClientLastName}".Trim()
+                    )
+            );
             CreateMap<ApproveRequestCommand, Request>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.Attachment, opt => opt.Ignore());
@@ -232,12 +315,29 @@ namespace MaktabTaha.Application.Profiles
             CreateMap<Tasvib, UpdateTasvibDTO>();
 
 
-            // DonorHelpsDTO
-            CreateMap<CreateCaseDonorHelpsDTO, CaseDonorHelps>();
-            CreateMap<CreateCaseDonorHelpsCommand, CaseDonorHelps>();
-            CreateMap<UpdateCaseDonorHelpsCommand, CaseDonorHelps>()
+            // DonorHelpsTasvibDTO
+            CreateMap<CreateCaseDonorHelpsTasvibDTO, CaseDonorHelpsTasvib>();
+            CreateMap<CreateCaseDonorHelpsForTasvibCommand, CaseDonorHelpsTasvib>();
+            CreateMap<UpdateCaseDonorHelpsCommand, CaseDonorHelpsTasvib>()
                 .ForMember(dest => dest.CaseNumber, opt => opt.Ignore());
-            CreateMap<CaseDonorHelps, CaseDonorHelpsListDTO>();
+            CreateMap<CaseDonorHelpsTasvib, CaseDonorHelpsTasvibListDTO>();
+
+
+            // OnvaniPage
+            CreateMap<CreateOnvaniPageCommand, OnvaniPage>();
+            CreateMap<ApproveOnvaniPageCommand, OnvaniPage>();
+            CreateMap<OnvaniPageManagerAcceptCommand, OnvaniPage>();
+            CreateMap<UpdateOnvaniPageCommand, OnvaniPage>();
+            CreateMap<UpdateBeforeManagerAcceptCommand, OnvaniPage>();
+            CreateMap<OnvaniPage, SingleOnvaniPageForUpdateDTO>();
+            CreateMap<OnvaniPage, OnvaniPageSingleForTasvibDTO>();
+
+            // DonorHelpsOnvaniDTO
+            CreateMap<CreateCaseDonorHelpsOnvaniDTO, CaseDonorHelpsOnvani>();
+            CreateMap<CreateCaseDonorHelpsOnvaniCommand, CaseDonorHelpsOnvani>();
+            CreateMap<UpdateCaseDonorHelpsOnvaniCommand, CaseDonorHelpsOnvani>();
+            CreateMap<CaseDonorHelpsOnvani, CaseDonorHelpsOnvaniListDTO>();
+
         }
     }
 }

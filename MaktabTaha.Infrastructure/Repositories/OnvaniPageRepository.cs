@@ -47,6 +47,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                 }).FirstOrDefaultAsync();
         }
 
+
         public async Task<List<OnvaniPageBeforeApprovalDTO>> GetOnvaniPagesBeforeApprovalSearch(SearchOnvaniPageBeforeApprovalDTO Filters)
         {
             var query = _context.OnvaniPage
@@ -81,6 +82,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .OrderByDescending(x => x.CreatedDate)
                 .Select(x => new OnvaniPageBeforeApprovalDTO
                 {
+                    Id = x.Id,
                     RequestDate = x.RequestDate,
                     CaseNumber = x.CaseNumber,
                     RequestTypeId = x.RequestTypeId,
@@ -124,6 +126,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .OrderByDescending(x => x.CreatedDate)
                 .Select(x => new OnvaniPageBeforeManagerAcceptDTO
                 {
+                    Id = x.Id,
                     RequestDate = x.RequestDate,
                     CaseNumber = x.CaseNumber,
                     RequestTypeId = x.RequestTypeId,
@@ -131,6 +134,65 @@ namespace MaktabTaha.Infrastructure.Repositories
                     MoshaverId = x.MoshaverId,
                     MoshaverName = x.Moshaver.Firstname + x.Moshaver.Lastname
                 }).ToListAsync();
+        }
+
+
+
+        public async Task<OnvaniPageMainListDTO> GetOnvaniPageMainList(string CaseNumber)
+        {
+            return await (
+                from c in _context.CaseBNF.AsNoTracking()
+                where c.CaseNumber == CaseNumber
+
+                let Supervisor = c.CasePersons.Where(x => x.RelationId == 1).Select(x => x.Person)
+
+                select (new OnvaniPageMainListDTO
+                {
+                    CaseNumber = CaseNumber,
+                    SupervisorFirstName = Supervisor.Select(x => x.FirstName).FirstOrDefault(),
+                    SupervisorLastName = Supervisor.Select(x => x.LastName).FirstOrDefault(),
+                    PrivatenessStatusId = c.PrivatenessStatusId,
+                    PrivatenessStatusName = c.PrivatenessStatus.PrivatenessStatusName,
+                    HouseHeadStatusId = c.HouseHeadStatusId,
+                    HouseHeadStatusName = c.HouseHeadStatus.Name,
+                    CaseStageId = c.CaseStageId,
+                    CaseStageDesc = c.CaseStage.CaseStageDesc,
+
+                    ApprovedOnvaniPageDTOs = c.OnvaniPages.Where(x => x.TasvibStatusId.HasValue).Select(x => new ApprovedOnvaniPageDTO
+                    {
+                        Id = x.Id,
+                        RequestDate = x.RequestDate,
+                        CaseNumber = x.CaseNumber,
+                        ClientRequestDescription = x.CreateDescription,
+                    }).ToList(),
+
+                    CaseDonorHelpsOnvaniDTOs = c.OnvaniPages.Where(x => x.TasvibStatusId.HasValue).SelectMany(x => x.CaseDonorHelpsOnvani)
+                                                                    .Select(x => new CaseDonorHelpsOnvaniDTO
+                                                                    {
+                                                                        RequestTypeId = x.RequestTypeId,
+                                                                        RequestTypeName = x.RequestType.RequestTypeName,
+                                                                        MoneyAmount = x.MoneyAmount,
+                                                                        FromDate = x.FromDate,
+                                                                        ToDate = x.ToDate
+                                                                    }).ToList(),
+
+                    CaseDonorHelpsOnvaniSummaryDTOs = c.OnvaniPages.Where(x => x.TasvibStatusId.HasValue).SelectMany(x => x.CaseDonorHelpsOnvani)
+                                .GroupBy(x => new
+                                {
+                                    x.RequestTypeId
+                                })
+                                .Select(y => new CaseDonorHelpsOnvaniSummaryDTO
+                                {
+                                    RequestTypeId = y.Key.RequestTypeId,
+                                    RequestTypeName = y.First().RequestType.RequestTypeName,
+                                    TotalMoneyAmount = y.Sum(x => x.MoneyAmount),
+                                    FromDate = y.First().FromDate,
+                                    ToDate = y.First().ToDate
+                                }).ToList()
+
+
+                })
+                ).FirstOrDefaultAsync();
         }
     }
 }

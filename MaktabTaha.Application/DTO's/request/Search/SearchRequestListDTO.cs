@@ -11,6 +11,7 @@ namespace MaktabTaha.Application.DTO_s.Requests.Search
         public int? RequestId { get; set; }
         public string? ClientFirstName { get; set; }
         public string? ClientLastName { get; set; }
+        public string? NationalCode { get; set; }
         public List<int>? RequestTypeIds { get; set; }
         public int? RequestStatusId { get; set; }
         public DateTime? FromDate { get; set; }
