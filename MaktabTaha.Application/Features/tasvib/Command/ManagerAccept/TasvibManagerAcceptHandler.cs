@@ -39,9 +39,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                 await _unitOfWork.ExecuteInTransactionAsync(
                     async ct =>
                     {
-                        tasvib.ManagerTasvibStatusId = request.ManagerTasvibStatusId;
-
-                        if (request.ManagerTasvibStatusId == 1)
+                        if (tasvib.ManagerTasvibStatusId == 1)
                         {
                             var groupedHelps = helps.GroupBy(x => x.RequestTypeId);
                             foreach(var group in groupedHelps)
@@ -68,9 +66,11 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                         LivePensionStatus = LifePensionStatusEnum.Active,
                                     };
                                     await _lifePensionRepository.CreateNoSave(lifePension);
+
                                 }
                             }
                         }
+                        tasvib.ManagerTasvibStatusId = request.ManagerTasvibStatusId;
 
                         await _unitOfWork.SaveChangesAsync(ct);
 

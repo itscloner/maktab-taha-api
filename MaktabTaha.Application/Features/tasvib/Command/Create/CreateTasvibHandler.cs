@@ -76,7 +76,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Create
 
             catch (Exception ex)
             {
-                return operation.Failure("خطا در ثبت تصویب و کمک های خیرین مربوط به آن پرونده. هیچ یک از عملیات ها انجام نمیشوند " + ex.Message);
+                return operation.Failure("خطا در ثبت تصویب و کمک های خیرین مربوط به آن پرونده. هیچ یک از عملیات ها انجام نمیشوند " + ex.InnerException.Message);
             }
         }
     }

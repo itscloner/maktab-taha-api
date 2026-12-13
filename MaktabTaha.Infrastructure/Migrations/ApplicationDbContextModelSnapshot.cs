@@ -2053,7 +2053,8 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.Property<string>("NationalCode")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<int>("NationaltyId")
                         .HasColumnType("int");
@@ -2260,8 +2261,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<int>("ManagerTasvibStatusId")
-                        .HasColumnType("int");
+                    b.Property<int?>("ManagerTasvibStatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
 
                     b.Property<int>("MosavebId")
                         .HasColumnType("int");
@@ -3129,8 +3132,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.ManagerTasvibStatus", "ManagerTasvibStatus")
                         .WithMany()
                         .HasForeignKey("ManagerTasvibStatusId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("MaktabTaha.Domain.Entites.Donor", "Mosaveb")
                         .WithMany()

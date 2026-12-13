@@ -23,6 +23,8 @@ namespace MaktabTaha.Infrastructure.Mapping.initialRequest
 
             builder.Property(x => x.ClientLastName).HasMaxLength(50);
 
+            builder.Property(x => x.NationalCode).HasMaxLength(20);
+
             builder.Property(x => x.Address).HasMaxLength(500);
 
             builder.Property(x => x.MobileNumber).HasMaxLength(50);

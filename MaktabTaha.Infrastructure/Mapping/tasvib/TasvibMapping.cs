@@ -46,7 +46,7 @@ namespace MaktabTaha.Infrastructure.Mapping.tasvib
             builder.Property(x => x.TasvibReason).HasMaxLength(100);
             builder.Property(x => x.Description).HasMaxLength(250);
 
-            builder.Property(x => x.ManagerTasvibStatusId);
+            builder.Property(x => x.ManagerTasvibStatusId).HasDefaultValue(1);
             builder.HasOne(x => x.ManagerTasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.ManagerTasvibStatusId)
