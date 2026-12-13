@@ -16,7 +16,7 @@ namespace MaktabTaha.Application.DTO_s.tasvib.TasvibDetails
         public string TasvibStatusName { get; set; }
         public string TasvibReason { get; set; }
         public string Description { get; set; }
-        public int ManagerTasvibStatusId { get; set; }
+        public int? ManagerTasvibStatusId { get; set; }
         public string ManagerTasvibStatusName { get; set; }
 
         public List<CaseDonorHelpDetailsDTO> CaseDonorHelpDetails { get; set; } = new List<CaseDonorHelpDetailsDTO>();

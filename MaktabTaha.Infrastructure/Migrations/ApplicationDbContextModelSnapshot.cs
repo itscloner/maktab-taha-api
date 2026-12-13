@@ -1592,16 +1592,13 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<int?>("OnvaniPageId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("TasvibDate")
+                    b.Property<DateTime>("TasvibDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("TasvibId")
+                    b.Property<int>("TasvibId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("UpdatedDate")
@@ -1610,8 +1607,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CaseNumber");
-
-                    b.HasIndex("OnvaniPageId");
 
                     b.HasIndex("TasvibId");
 
@@ -2754,19 +2749,13 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
-                        .WithMany()
-                        .HasForeignKey("OnvaniPageId")
-                        .OnDelete(DeleteBehavior.NoAction);
-
                     b.HasOne("MaktabTaha.Domain.Entites.Tasvib", "Tasvib")
                         .WithMany()
                         .HasForeignKey("TasvibId")
-                        .OnDelete(DeleteBehavior.NoAction);
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
                     b.Navigation("Case");
-
-                    b.Navigation("OnvaniPage");
 
                     b.Navigation("Tasvib");
                 });

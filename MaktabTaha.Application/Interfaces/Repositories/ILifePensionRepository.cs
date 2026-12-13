@@ -9,5 +9,6 @@ namespace MaktabTaha.Application.Interfaces.Repositories
 {
     public interface ILifePensionRepository : IGenericRepository<int, LifePension>
     {
+        Task<List<LifePension>> CheckCaseLifePension(string caseNumber);
     }
 }

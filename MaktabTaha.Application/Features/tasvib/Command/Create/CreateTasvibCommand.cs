@@ -23,8 +23,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Create
         public string TasvibReason { get; set; }
         public string Description { get; set; }
 
-        //وضعیت تایید مدیر
-        public int ManagerTasvibStatusId { get; set; }
+
 
         public List<CreateCaseDonorHelpsTasvibDTO> CaseDonorHelps { get; set; } = new List<CreateCaseDonorHelpsTasvibDTO>();
     }

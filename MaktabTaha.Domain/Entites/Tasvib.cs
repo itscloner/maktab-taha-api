@@ -30,8 +30,8 @@ namespace MaktabTaha.Domain.Entites
         public string Description { get; set; }
 
         //وضعیت تایید مدیر
-        public int ManagerTasvibStatusId { get; set; }
-        public ManagerTasvibStatus ManagerTasvibStatus { get; set; }
+        public int? ManagerTasvibStatusId { get; set; }
+        public ManagerTasvibStatus? ManagerTasvibStatus { get; set; }
         [JsonIgnore]
         public List<CaseDonorHelpsTasvib> CaseDonorHelpsTasvib { get; set; } = new List<CaseDonorHelpsTasvib>();
     }

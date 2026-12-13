@@ -13,11 +13,9 @@ namespace MaktabTaha.Domain.Entites
     {
         // Id داخل BaseEntity همان شماره معیشتی است
 
-        public DateTime? TasvibDate { get; set; }
-        public int? TasvibId { get; set; }
-        public Tasvib? Tasvib { get; set; }
-        public int? OnvaniPageId { get; set; }
-        public OnvaniPage? OnvaniPage { get; set; }
+        public DateTime TasvibDate { get; set; }
+        public int TasvibId { get; set; }
+        public Tasvib Tasvib { get; set; }
         public string CaseNumber { get; set; }
         public Case Case { get; set; }
         public decimal MonthlyMoneyAmount { get; set; }

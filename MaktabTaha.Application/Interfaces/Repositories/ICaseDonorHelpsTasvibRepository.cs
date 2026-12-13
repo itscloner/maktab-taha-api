@@ -12,5 +12,6 @@ namespace MaktabTaha.Application.Interfaces.Repositories
     public interface ICaseDonorHelpsTasvibRepository : IGenericRepository<int, CaseDonorHelpsTasvib>
     {
         Task<List<CaseDonorHelpsTasvib>> GetAllCaseHelps(string caseNumber);
+        Task<List<CaseDonorHelpsTasvib>> GetHelpsForManagerTasvib(int tasvibId);
     }
 }

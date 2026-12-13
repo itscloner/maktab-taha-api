@@ -23,5 +23,13 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .Where(x => x.CaseNumber == caseNumber)
                 .ToListAsync();
         }
+
+        public async Task<List<CaseDonorHelpsTasvib>> GetHelpsForManagerTasvib(int tasvibId)
+        {
+            return await _context.CaseDonorHelpsTasvib
+                .Where(x => x.TasvibId == tasvibId)
+                .AsNoTracking()
+                .ToListAsync();
+        }
     }
 }

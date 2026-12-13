@@ -24,12 +24,6 @@ namespace MaktabTaha.Infrastructure.Mapping.lifePension
                 .HasForeignKey(x => x.TasvibId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.OnvaniPageId);
-            builder.HasOne(x => x.OnvaniPage)
-                .WithMany()
-                .HasForeignKey(x => x.OnvaniPageId)
-                .OnDelete(DeleteBehavior.NoAction);
-
             builder.Property(x => x.CaseNumber);
             builder.HasOne(x => x.Case)
                 .WithMany()

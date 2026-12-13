@@ -1,6 +1,7 @@
 ﻿using MaktabTaha.Application.DTO_s.tasvib.Search;
 using MaktabTaha.Application.Features.tasvib.Command.Create;
 using MaktabTaha.Application.Features.tasvib.Command.Delete;
+using MaktabTaha.Application.Features.tasvib.Command.ManagerAccept;
 using MaktabTaha.Application.Features.tasvib.Command.Update;
 using MaktabTaha.Application.Features.tasvib.Query.CaseHeaderWithTasvibs;
 using MaktabTaha.Application.Features.tasvib.Query.ListCaseOfTasvib;
@@ -14,7 +15,7 @@ namespace MaktabTaha.WebApi.Controllers
     [ApiController]
     public class TasvibController : BaseApiController
     {
-        [HttpPost]
+        [HttpPost("Tasvib")]
         public async Task<IActionResult> CreateTasvib(CreateTasvibCommand command)
         {
             return Ok(await Mediator.Send(command));
@@ -59,5 +60,10 @@ namespace MaktabTaha.WebApi.Controllers
             return Ok(await Mediator.Send(new GetTasvibDetailsCommand { Id = id }));
         }
 
+        [HttpPost("ManagerAccept-LifePension")]
+        public async Task<IActionResult> ManagerAcceptLifePension(TasvibManagerAcceptCommand command)
+        {
+            return Ok(await Mediator.Send(command));
+        }
     }
 }
