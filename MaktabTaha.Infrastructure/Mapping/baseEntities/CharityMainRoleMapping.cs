@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<CharityMainRole> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.CharityMainRoleName);
+            builder.Property(x => x.CharityMainRoleName).HasMaxLength(50);
         }
     }
 }

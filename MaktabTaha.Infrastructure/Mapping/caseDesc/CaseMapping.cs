@@ -16,7 +16,7 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDesc
             builder.HasKey(x => x.Id);
             builder.Property(x => x.CreatedDate);
 
-            builder.Property(x => x.CaseNumber);
+            builder.Property(x => x.CaseNumber).HasMaxLength(50);
             builder.HasAlternateKey(x => x.CaseNumber);
 
             builder.Property(x => x.RequestId);
@@ -73,10 +73,10 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDesc
 
             builder.Property(x => x.Latitude);
             builder.Property(x => x.Longitude);
-            builder.Property(x => x.HomeNumber);
-            builder.Property(x => x.PhoneNumber);
+            builder.Property(x => x.HomeNumber).HasMaxLength(1000);
+            builder.Property(x => x.PhoneNumber).HasMaxLength(50);
 
-            builder.Property(x => x.AccountName);
+            builder.Property(x => x.AccountName).HasMaxLength(50);
 
             builder.Property(x => x.BankId);
             builder.HasOne(x => x.Bank)
@@ -84,11 +84,11 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDesc
                 .HasForeignKey(x => x.BankId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.BankBranchName);
-            builder.Property(x => x.BankBranchCode);
-            builder.Property(x => x.AccountNumber);
-            builder.Property(x => x.IBAN);
-            builder.Property(x => x.CardNumber);
+            builder.Property(x => x.BankBranchName).HasMaxLength(50);
+            builder.Property(x => x.BankBranchCode).HasMaxLength(50);
+            builder.Property(x => x.AccountNumber).HasMaxLength(50);
+            builder.Property(x => x.IBAN).HasMaxLength(50);
+            builder.Property(x => x.CardNumber).HasMaxLength(50);
 
             builder.Property(x => x.CaseStageId);
             builder.HasOne(x => x.CaseStage)
@@ -97,8 +97,8 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDesc
                 .OnDelete(DeleteBehavior.Cascade);
 
             // enum وضعیت فعال بودن
-            builder.Property(x => x.ActiveStatus).HasConversion<string>();
-            
+            builder.Property(x => x.ActiveStatus).HasConversion<string>().HasMaxLength(50);
+
 
         }
     }

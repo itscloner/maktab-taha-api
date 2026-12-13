@@ -24,7 +24,7 @@ namespace MaktabTaha.Infrastructure.Mapping.moshavereh
                 .HasPrincipalKey(x => x.CaseNumber)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.ClientRequestDescription);
+            builder.Property(x => x.ClientRequestDescription).HasMaxLength(200);
 
             builder.Property(x => x.MoshaverId);
             builder.HasOne(x => x.Moshaver)
@@ -32,8 +32,8 @@ namespace MaktabTaha.Infrastructure.Mapping.moshavereh
                 .HasForeignKey(x => x.MoshaverId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.MoshaverIdea);
-            builder.Property(x => x.MoshaverExplaination);
+            builder.Property(x => x.MoshaverIdea).HasMaxLength(500);
+            builder.Property(x => x.MoshaverExplaination).HasMaxLength(300);
         }
     }
 }

@@ -15,7 +15,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         {
             builder.HasKey(x => x.Id);
             builder.HasIndex(x => x.ProvinceCode).IsUnique();
-            builder.Property(x => x.ProvinceName);
+            builder.Property(x => x.ProvinceName).HasMaxLength(50);
         }
     }
 }

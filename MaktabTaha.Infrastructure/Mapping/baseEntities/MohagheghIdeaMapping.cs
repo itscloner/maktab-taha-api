@@ -16,7 +16,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<MohagheghIdea> builder)
         {
             builder.HasKey(e => e.Id);
-            builder.Property(x => x.Title);
+            builder.Property(x => x.Title).HasMaxLength(1000);
 
             builder.HasData(
                 new MohagheghIdea
@@ -28,7 +28,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
                 {
                     Id = (int)MohagheghIdeaEnum.Approve,
                     Title = "تایید"
-                }); 
+                });
         }
     }
 }

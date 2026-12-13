@@ -15,14 +15,14 @@ namespace MaktabTaha.Infrastructure.Mapping.person
         public void Configure(EntityTypeBuilder<Person> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.NationalCode);
-            builder.Property(x => x.FirstName);
-            builder.Property(x => x.LastName);
-            builder.Property(x => x.NickName);
-            builder.Property(x => x.FatherName);
-            builder.Property(x => x.MotherName);
-            builder.Property(x => x.Mobile);
-            builder.Property(x => x.HomeNumber);
+            builder.Property(x => x.NationalCode).HasMaxLength(50);
+            builder.Property(x => x.FirstName).HasMaxLength(50);
+            builder.Property(x => x.LastName).HasMaxLength(50);
+            builder.Property(x => x.NickName).HasMaxLength(50);
+            builder.Property(x => x.FatherName).HasMaxLength(50);
+            builder.Property(x => x.MotherName).HasMaxLength(50);
+            builder.Property(x => x.Mobile).HasMaxLength(50);
+            builder.Property(x => x.HomeNumber).HasMaxLength(50);
 
             builder.Property(x => x.GenderId);
             builder.HasOne(x => x.Gender)
@@ -31,8 +31,8 @@ namespace MaktabTaha.Infrastructure.Mapping.person
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.BirthDate);
-            builder.Property(x => x.ShenasnamehNumber);
-            builder.Property(x => x.ShenasnamehSeries);
+            builder.Property(x => x.ShenasnamehNumber).HasMaxLength(50);
+            builder.Property(x => x.ShenasnamehSeries).HasMaxLength(50);
 
             builder.Property(x => x.BirthProvinceId);
             builder.HasOne(x => x.BirthProvince)
@@ -76,8 +76,8 @@ namespace MaktabTaha.Infrastructure.Mapping.person
                 .HasForeignKey(x => x.SkillId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.Interest);
-            builder.Property(x => x.Wish);
+            builder.Property(x => x.Interest).HasMaxLength(50);
+            builder.Property(x => x.Wish).HasMaxLength(50);
 
             builder.Property(x => x.DependancyStatusId);
             builder.HasOne(x => x.DependancyStatus)
@@ -97,7 +97,7 @@ namespace MaktabTaha.Infrastructure.Mapping.person
                 .HasForeignKey(x => x.EducationStatusId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.AverageScore);
+            builder.Property(x => x.AverageScore).HasMaxLength(10);
 
             builder.Property(x => x.OrphanStatusId);
             builder.HasOne(x => x.OrphanStatus)
@@ -106,7 +106,7 @@ namespace MaktabTaha.Infrastructure.Mapping.person
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.Income);
-            builder.Property(x => x.IncomeDesc);
+            builder.Property(x => x.IncomeDesc).HasMaxLength(50);
 
             builder.Property(x => x.PhysicalStatusId);
             builder.HasOne(x => x.PhysicalStatus)
@@ -114,7 +114,7 @@ namespace MaktabTaha.Infrastructure.Mapping.person
                 .HasForeignKey(x => x.PhysicalStatusId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.SicknessType);
+            builder.Property(x => x.SicknessType).HasMaxLength(50);
 
             builder.Property(x => x.EmploymentStatusId);
             builder.HasOne(x => x.EmploymentStatus)
@@ -134,7 +134,7 @@ namespace MaktabTaha.Infrastructure.Mapping.person
                 .HasForeignKey(x => x.SadatStatusId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            
+
         }
     }
 }

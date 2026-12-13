@@ -9,12 +9,12 @@ using System.Threading.Tasks;
 
 namespace MaktabTaha.Infrastructure.Mapping.baseEntities
 {
-    public class RelationMapping : IEntityTypeConfiguration<Province>
+    public class RelationMapping : IEntityTypeConfiguration<Relation>
     {
-        public void Configure(EntityTypeBuilder<Province> builder)
+        public void Configure(EntityTypeBuilder<Relation> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.ProvinceName);
+            builder.Property(x => x.RelationName).HasMaxLength(50);
         }
     }
 }

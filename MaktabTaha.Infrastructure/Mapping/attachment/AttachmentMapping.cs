@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.attachment
         public void Configure(EntityTypeBuilder<Attachments> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.AttachmentType);
+            builder.Property(x => x.AttachmentType).HasMaxLength(50);
             builder.Property(x => x.Attach);
 
             builder.Property(x => x.PersonId);
@@ -43,7 +43,7 @@ namespace MaktabTaha.Infrastructure.Mapping.attachment
 
             builder.Property(x => x.TasvibId);
             builder.HasOne(x => x.Tasvib)
-                .WithMany() 
+                .WithMany()
                 .HasForeignKey(x => x.TasvibId)
                 .OnDelete(DeleteBehavior.NoAction);
 

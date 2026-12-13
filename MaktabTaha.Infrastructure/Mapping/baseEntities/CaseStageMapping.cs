@@ -15,7 +15,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         {
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.CaseStageDesc);
+            builder.Property(x => x.CaseStageDesc).HasMaxLength(50);
         }
     }
 }

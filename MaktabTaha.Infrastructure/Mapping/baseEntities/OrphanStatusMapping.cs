@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<OrphanStatus> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.OrphanStatusName);
+            builder.Property(x => x.OrphanStatusName).HasMaxLength(50);
         }
     }
 }

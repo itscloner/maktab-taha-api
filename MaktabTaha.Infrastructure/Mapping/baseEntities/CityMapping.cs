@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<City> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.CityName);
+            builder.Property(x => x.CityName).HasMaxLength(50);
             builder.HasIndex(x => x.CityCode).IsUnique();
             builder.Property(x => x.ProvinceId);
             builder.HasOne(x => x.province)

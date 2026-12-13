@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<Bank> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.BankName);
+            builder.Property(x => x.BankName).HasMaxLength(50);
         }
     }
 }

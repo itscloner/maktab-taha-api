@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<EducationStatus> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.EducationStatusName);
+            builder.Property(x => x.EducationStatusName).HasMaxLength(50);
         }
     }
 }

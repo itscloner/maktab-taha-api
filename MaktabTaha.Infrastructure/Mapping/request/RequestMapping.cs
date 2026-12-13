@@ -17,25 +17,24 @@ namespace MaktabTaha.Infrastructure.Mapping.initialRequest
 
             builder.Property(x => x.RequestDate);
 
-            builder.Property(x => x.RequestDescription);
+            builder.Property(x => x.RequestDescription).HasMaxLength(250);
 
-            builder.Property(x => x.ClientFirstName);
+            builder.Property(x => x.ClientFirstName).HasMaxLength(50);
 
-            builder.Property(x => x.ClientLastName);
-            builder.Property(x => x.NationalCode);
+            builder.Property(x => x.ClientLastName).HasMaxLength(50);
 
-            builder.Property(x => x.Address);
-            builder.Property(x => x.CityId);
-            builder.Property(x => x.MobileNumber);
+            builder.Property(x => x.Address).HasMaxLength(500);
 
-            builder.Property(x => x.HomeNumber);
+            builder.Property(x => x.MobileNumber).HasMaxLength(50);
+
+            builder.Property(x => x.HomeNumber).HasMaxLength(50);
 
 
-            builder.Property(x => x.StatusReason);
+            builder.Property(x => x.StatusReason).HasMaxLength(100);
 
             builder.Property(x => x.ApproveDate);
 
-            builder.Property(x => x.OfficerDescription);
+            builder.Property(x => x.OfficerDescription).HasMaxLength(250);
 
             builder.Property(x => x.Attachment);
 

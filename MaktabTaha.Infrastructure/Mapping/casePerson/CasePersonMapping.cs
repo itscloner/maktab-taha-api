@@ -19,7 +19,7 @@ namespace MaktabTaha.Infrastructure.Mapping.casePerson
             builder.HasOne(x => x.Case)
                 .WithMany(x => x.CasePersons)
                 .HasForeignKey(x => x.CaseId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
 
 
             builder.Property(x => x.PersonId);
@@ -33,7 +33,7 @@ namespace MaktabTaha.Infrastructure.Mapping.casePerson
             builder.HasOne(x => x.Relation)
                 .WithMany(x => x.CasePersons)
                 .HasForeignKey(x => x.RelationId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

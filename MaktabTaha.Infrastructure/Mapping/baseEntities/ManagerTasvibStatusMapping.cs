@@ -15,7 +15,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<ManagerTasvibStatus> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.Title);
+            builder.Property(x => x.Title).HasMaxLength(50);
 
             builder.HasData(
                 new ManagerTasvibStatus

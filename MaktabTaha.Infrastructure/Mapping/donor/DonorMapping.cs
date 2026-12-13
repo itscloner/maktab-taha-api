@@ -16,12 +16,12 @@ namespace MaktabTaha.Infrastructure.Mapping.donor
         {
             builder.HasKey(x => x.Id);
 
-            builder.Property(x => x.Firstname);
-            builder.Property(x => x.Lastname);
-            builder.Property(x => x.FatherName);
-            builder.Property(x => x.NickName);
-            builder.Property(x => x.NationalCode);
-            builder.Property(x => x.ShenasnamehNumber);
+            builder.Property(x => x.Firstname).HasMaxLength(50);
+            builder.Property(x => x.Lastname).HasMaxLength(50);
+            builder.Property(x => x.FatherName).HasMaxLength(50);
+            builder.Property(x => x.NickName).HasMaxLength(50);
+            builder.Property(x => x.NationalCode).HasMaxLength(50);
+            builder.Property(x => x.ShenasnamehNumber).HasMaxLength(50);
             builder.Property(x => x.BirthDate);
 
             builder.Property(x => x.BirthProvinceId);
@@ -85,10 +85,10 @@ namespace MaktabTaha.Infrastructure.Mapping.donor
                 .HasForeignKey(x => x.EducationStatusId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.EducationMajor);
-            builder.Property(x => x.MobileNumber);
-            builder.Property(x => x.HomePhoneNumber);
-            builder.Property(x => x.JobPhoneNumber);
+            builder.Property(x => x.EducationMajor).HasMaxLength(50);
+            builder.Property(x => x.MobileNumber).HasMaxLength(50);
+            builder.Property(x => x.HomePhoneNumber).HasMaxLength(50);
+            builder.Property(x => x.JobPhoneNumber).HasMaxLength(50);
 
             builder.Property(x => x.HouseProvinceId);
             builder.HasOne(x => x.HouseProvince)
@@ -102,9 +102,9 @@ namespace MaktabTaha.Infrastructure.Mapping.donor
                 .HasForeignKey(x => x.HouseCityId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.HomeAddress);
-            builder.Property(x => x.JobAddress);
-            builder.Property(x => x.Email);
+            builder.Property(x => x.HomeAddress).HasMaxLength(1000);
+            builder.Property(x => x.JobAddress).HasMaxLength(1000);
+            builder.Property(x => x.Email).HasMaxLength(50);
 
             builder.Property(x => x.CharityMainRoleId);
             builder.HasOne(x => x.CharityMainRole)
@@ -126,7 +126,7 @@ namespace MaktabTaha.Infrastructure.Mapping.donor
                 .HasForeignKey(x => x.CharityReferralSourceId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.AvailableServices);
+            builder.Property(x => x.AvailableServices).HasMaxLength(50);
         }
     }
 }

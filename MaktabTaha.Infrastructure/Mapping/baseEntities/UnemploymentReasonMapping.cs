@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<UnemploymentReason> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.UnemploymentReasonName);
+            builder.Property(x => x.UnemploymentReasonName).HasMaxLength(50);
         }
     }
 }

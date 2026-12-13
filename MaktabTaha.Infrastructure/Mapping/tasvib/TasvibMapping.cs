@@ -27,9 +27,9 @@ namespace MaktabTaha.Infrastructure.Mapping.tasvib
                 .WithMany(x => x.Tasvibs)
                 .HasForeignKey(x => x.CaseNumber)
                 .HasPrincipalKey(x => x.CaseNumber)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.ClientRequestDescription);
+            builder.Property(x => x.ClientRequestDescription).HasMaxLength(150);
 
             builder.Property(x => x.MosavebId);
             builder.HasOne(x => x.Mosaveb)
@@ -41,16 +41,16 @@ namespace MaktabTaha.Infrastructure.Mapping.tasvib
             builder.HasOne(x => x.TasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.TasvibStatusId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.TasvibReason);
-            builder.Property(x => x.Description);
+            builder.Property(x => x.TasvibReason).HasMaxLength(100);
+            builder.Property(x => x.Description).HasMaxLength(250);
 
             builder.Property(x => x.ManagerTasvibStatusId);
             builder.HasOne(x => x.ManagerTasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.ManagerTasvibStatusId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

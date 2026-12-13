@@ -1,6 +1,11 @@
 ﻿using MaktabTaha.Domain.Entites;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
 {
@@ -17,13 +22,13 @@ namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
                 .WithMany(x => x.OnvaniPages)
                 .HasForeignKey(x => x.CaseNumber)
                 .HasPrincipalKey(x => x.CaseNumber)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.RequestTypeId);
             builder.HasOne(x => x.RequestType)
-                .WithMany()
-                .HasForeignKey(x => x.RequestTypeId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .WithOne()
+                .HasForeignKey<OnvaniPage>(x => x.RequestTypeId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.HelpMoney);
             builder.Property(x => x.CreateDescription);
@@ -45,17 +50,17 @@ namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
             builder.HasOne(x => x.TasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.TasvibStatusId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.TasvibReason);
+            builder.Property(x => x.TasvibReason).HasMaxLength(500);
 
             builder.Property(x => x.ManagerTasvibStatusId).HasDefaultValue(1);
             builder.HasOne(x => x.ManagerTasvibStatus)
                 .WithMany()
                 .HasForeignKey(x => x.ManagerTasvibStatusId)
-                .OnDelete(DeleteBehavior.NoAction);
+                .OnDelete(DeleteBehavior.Cascade);
 
-            builder.Property(x => x.CreateDescription);
+            builder.Property(x => x.CreateDescription).HasMaxLength(250);
 
 
         }

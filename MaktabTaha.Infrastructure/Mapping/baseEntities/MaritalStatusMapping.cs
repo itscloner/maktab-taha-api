@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<MaritalStatus> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.MaritalStatusName);
+            builder.Property(x => x.MaritalStatusName).HasMaxLength(50);
         }
     }
 }

@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<CharityReferralSource> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.CharityReferralSourceName);
+            builder.Property(x => x.CharityReferralSourceName).HasMaxLength(50);
         }
     }
 }

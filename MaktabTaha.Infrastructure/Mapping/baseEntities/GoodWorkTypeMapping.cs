@@ -14,7 +14,7 @@ namespace MaktabTaha.Infrastructure.Mapping.baseEntities
         public void Configure(EntityTypeBuilder<GoodWorkType> builder)
         {
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.GoodWorkTypeName);
+            builder.Property(x => x.GoodWorkTypeName).HasMaxLength(50);
         }
     }
 }

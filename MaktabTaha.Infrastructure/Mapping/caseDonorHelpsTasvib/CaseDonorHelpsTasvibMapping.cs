@@ -19,7 +19,7 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDonorHelps
             builder.HasOne(x => x.Tasvib)
                 .WithMany(x => x.CaseDonorHelpsTasvib)
                 .HasForeignKey(x => x.TasvibId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.NoAction);
 
 
             builder.Property(x => x.CaseNumber);
