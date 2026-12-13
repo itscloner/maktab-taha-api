@@ -74,7 +74,7 @@ namespace MaktabTaha.Infrastructure
             services.AddTransient<ICaseDonorHelpsTasvibRepository, CaseDonorHelpsTasvibRepository>();
             services.AddTransient<IOnvaniPageRepository, OnvaniPageRepository>();
             services.AddTransient<ICaseDonorHelpsOnvaniRepository, CaseDonorHelpsOnvaniRepository>();
-
+            services.AddTransient<ILifePensionRepository, LifePensionRepository>();
 
 
 

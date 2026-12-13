@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MaktabTaha.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class _202611191428 : Migration
+    public partial class Init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,7 +19,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    AreaName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AreaName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -36,7 +36,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    BankName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BankName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -53,7 +53,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CaseStageDesc = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CaseStageDesc = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -70,7 +70,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CaseTypeName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CaseTypeName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -87,7 +87,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CharityMainRoleName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CharityMainRoleName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -104,7 +104,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CharityReferralSourceName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CharityReferralSourceName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -121,7 +121,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    DependencyStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    DependencyStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -138,7 +138,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    DonorTypeName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    DonorTypeName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -155,7 +155,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    EducationLevelName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EducationLevelName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -172,7 +172,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    EducationStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EducationStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -189,7 +189,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    EmploymentStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EmploymentStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -223,7 +223,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    GoodWorkTypeName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    GoodWorkTypeName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -240,7 +240,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     HHType = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
@@ -258,7 +258,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    HousingStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    HousingStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -275,7 +275,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    JobName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    JobName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -292,7 +292,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Title = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -305,7 +305,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    MaritalStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MaritalStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -322,7 +322,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Title = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -335,7 +335,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    NationalityName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NationalityName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -352,7 +352,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    OrphanStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    OrphanStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -396,7 +396,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    PhysicalStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PhysicalStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -413,7 +413,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    PrivatenessStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PrivatenessStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -431,7 +431,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ProvinceCode = table.Column<int>(type: "int", nullable: false),
-                    ProvinceName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ProvinceName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -448,7 +448,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    RelationName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    RelationName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -465,7 +465,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    ReligonName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ReligonName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -482,7 +482,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    RequestStatusName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    RequestStatusName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -499,7 +499,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    RequestTypeName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    RequestTypeName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsContinuous = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
@@ -535,7 +535,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    SkillName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SkillName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -552,7 +552,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Title = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Title = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -565,7 +565,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    UnemploymentReasonName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UnemploymentReasonName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -583,7 +583,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     CityCode = table.Column<int>(type: "int", nullable: false),
-                    CityName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CityName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     ProvinceId = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
@@ -659,12 +659,12 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Firstname = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Lastname = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FatherName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    NickName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    NationalCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ShenasnamehNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Firstname = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Lastname = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    FatherName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    NickName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    NationalCode = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    ShenasnamehNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     BirthDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     BirthProvinceId = table.Column<int>(type: "int", nullable: false),
                     BirthCityId = table.Column<int>(type: "int", nullable: false),
@@ -676,20 +676,20 @@ namespace MaktabTaha.Infrastructure.Migrations
                     JobId = table.Column<int>(type: "int", nullable: false),
                     EducationLevelId = table.Column<int>(type: "int", nullable: false),
                     EducationStatusId = table.Column<int>(type: "int", nullable: false),
-                    EducationMajor = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MobileNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    HomePhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    JobPhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    EducationMajor = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    MobileNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    HomePhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    JobPhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     HouseProvinceId = table.Column<int>(type: "int", nullable: false),
                     HouseCityId = table.Column<int>(type: "int", nullable: false),
-                    HomeAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    JobAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    HomeAddress = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                    JobAddress = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     CharityMainRoleId = table.Column<int>(type: "int", nullable: false),
                     CharityJoinDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ReferrerId = table.Column<int>(type: "int", nullable: true),
                     CharityReferralSourceId = table.Column<int>(type: "int", nullable: false),
-                    AvailableServices = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AvailableServices = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -781,18 +781,18 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    NationalCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    NickName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FatherName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MotherName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Mobile = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    HomeNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NationalCode = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    FirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    NickName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    FatherName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    MotherName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Mobile = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    HomeNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     GenderId = table.Column<int>(type: "int", nullable: false),
                     BirthDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    ShenasnamehNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ShenasnamehSeries = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ShenasnamehNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    ShenasnamehSeries = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     BirthProvinceId = table.Column<int>(type: "int", nullable: false),
                     BirthCityId = table.Column<int>(type: "int", nullable: false),
                     MaritalStatusId = table.Column<int>(type: "int", nullable: false),
@@ -800,17 +800,17 @@ namespace MaktabTaha.Infrastructure.Migrations
                     ReligonId = table.Column<int>(type: "int", nullable: false),
                     JobId = table.Column<int>(type: "int", nullable: false),
                     SkillId = table.Column<int>(type: "int", nullable: false),
-                    Interest = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Wish = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Interest = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Wish = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     DependancyStatusId = table.Column<int>(type: "int", nullable: false),
                     EducationStatusId = table.Column<int>(type: "int", nullable: false),
                     EducationLevelId = table.Column<int>(type: "int", nullable: false),
-                    AverageScore = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AverageScore = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
                     OrphanStatusId = table.Column<int>(type: "int", nullable: false),
                     Income = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    IncomeDesc = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    IncomeDesc = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     PhysicalStatusId = table.Column<int>(type: "int", nullable: false),
-                    SicknessType = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SicknessType = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     EmploymentStatusId = table.Column<int>(type: "int", nullable: false),
                     UnemploymentReasonId = table.Column<int>(type: "int", nullable: false),
                     SadatStatusId = table.Column<int>(type: "int", nullable: false),
@@ -925,25 +925,26 @@ namespace MaktabTaha.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     RequestDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    RequestDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    RequestDescription = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     RequestTypeId = table.Column<int>(type: "int", nullable: false),
-                    ClientFirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ClientLastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ClientFirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    ClientLastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    NationalCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     HouseHeadStatusId = table.Column<int>(type: "int", nullable: false),
                     GenderId = table.Column<int>(type: "int", nullable: false),
                     RefererId = table.Column<int>(type: "int", nullable: false),
                     NationaltyId = table.Column<int>(type: "int", nullable: false),
                     ProvinceId = table.Column<int>(type: "int", nullable: false),
                     CityId = table.Column<int>(type: "int", nullable: false),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MobileNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    HomeNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Address = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    MobileNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    HomeNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     AreaId = table.Column<int>(type: "int", nullable: false),
                     ReligonId = table.Column<int>(type: "int", nullable: false),
                     RequestStatusId = table.Column<int>(type: "int", nullable: false),
-                    StatusReason = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    StatusReason = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     ApproveDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    OfficerDescription = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    OfficerDescription = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: true),
                     Attachment = table.Column<byte[]>(type: "varbinary(max)", nullable: true),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
@@ -1020,7 +1021,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    CaseNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     RequestId = table.Column<int>(type: "int", nullable: false),
                     CaseTypeId = table.Column<int>(type: "int", nullable: false),
                     PrivatenessStatusId = table.Column<int>(type: "int", nullable: false),
@@ -1033,17 +1034,17 @@ namespace MaktabTaha.Infrastructure.Migrations
                     AreaId = table.Column<int>(type: "int", nullable: false),
                     Latitude = table.Column<double>(type: "float", nullable: false),
                     Longitude = table.Column<double>(type: "float", nullable: false),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    HomeNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    AccountName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    HomeNumber = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
+                    AccountName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     BankId = table.Column<int>(type: "int", nullable: false),
-                    BankBranchName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    BankBranchCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    AccountNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    IBAN = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CardNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    BankBranchName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    BankBranchCode = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    AccountNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    IBAN = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    CardNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     CaseStageId = table.Column<int>(type: "int", nullable: false),
-                    ActiveStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ActiveStatus = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1136,7 +1137,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_CasePerson_CaseBNF_CaseId",
                         column: x => x.CaseId,
                         principalTable: "CaseBNF",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_CasePerson_Person_PersonId",
                         column: x => x.PersonId,
@@ -1146,7 +1148,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_CasePerson_Relation_RelationId",
                         column: x => x.RelationId,
                         principalTable: "Relation",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -1156,11 +1159,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     MoshaverehDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CaseNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ClientRequestDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
+                    ClientRequestDescription = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     MoshaverId = table.Column<int>(type: "int", nullable: false),
-                    MoshaverIdea = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    MoshaverExplaination = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MoshaverIdea = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    MoshaverExplaination = table.Column<string>(type: "nvarchar(300)", maxLength: 300, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1189,16 +1192,17 @@ namespace MaktabTaha.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     RequestDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CaseNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
                     RequestTypeId = table.Column<int>(type: "int", nullable: false),
                     HelpMoney = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CreateDescription = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     MoshaverIdea = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     HeadOfWorkingGroupId = table.Column<int>(type: "int", nullable: false),
                     MoshaverId = table.Column<int>(type: "int", nullable: false),
-                    TasvibStatusId = table.Column<int>(type: "int", nullable: false),
-                    TasvibReason = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ManagerTasvibStatusId = table.Column<int>(type: "int", nullable: false),
+                    TasvibStatusId = table.Column<int>(type: "int", nullable: true, defaultValue: 1),
+                    TasvibReason = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    ApproveDescription = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ManagerTasvibStatusId = table.Column<int>(type: "int", nullable: true, defaultValue: 1),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1211,7 +1215,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_OnvaniPage_CaseBNF_CaseNumber",
                         column: x => x.CaseNumber,
                         principalTable: "CaseBNF",
-                        principalColumn: "CaseNumber");
+                        principalColumn: "CaseNumber",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_OnvaniPage_Donor_HeadOfWorkingGroupId",
                         column: x => x.HeadOfWorkingGroupId,
@@ -1226,17 +1231,20 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_OnvaniPage_ManagerTasvibStatus_ManagerTasvibStatusId",
                         column: x => x.ManagerTasvibStatusId,
                         principalTable: "ManagerTasvibStatus",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_OnvaniPage_RequestType_RequestTypeId",
                         column: x => x.RequestTypeId,
                         principalTable: "RequestType",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_OnvaniPage_TasvibStatus_TasvibStatusId",
                         column: x => x.TasvibStatusId,
                         principalTable: "TasvibStatus",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -1246,13 +1254,13 @@ namespace MaktabTaha.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     TahghighDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CaseNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
                     MoshaverehId = table.Column<int>(type: "int", nullable: false),
-                    ClientDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ClientDescription = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     FirstMohagheghId = table.Column<int>(type: "int", nullable: false),
                     SecondMohagheghId = table.Column<int>(type: "int", nullable: false),
                     MohagheghIdeaId = table.Column<int>(type: "int", nullable: false),
-                    MohagheghDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    MohagheghDescription = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1265,7 +1273,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_Tahghigh_CaseBNF_CaseNumber",
                         column: x => x.CaseNumber,
                         principalTable: "CaseBNF",
-                        principalColumn: "CaseNumber");
+                        principalColumn: "CaseNumber",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Tahghigh_Donor_FirstMohagheghId",
                         column: x => x.FirstMohagheghId,
@@ -1289,6 +1298,51 @@ namespace MaktabTaha.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CaseDonorHelpsOnvani",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    OnvaniPageId = table.Column<int>(type: "int", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
+                    RequestTypeId = table.Column<int>(type: "int", nullable: false),
+                    MoneyAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    DonorId = table.Column<int>(type: "int", nullable: false),
+                    FromDate = table.Column<DateTime>(type: "Date", nullable: true),
+                    ToDate = table.Column<DateTime>(type: "Date", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CaseDonorHelpsOnvani", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsOnvani_CaseBNF_CaseNumber",
+                        column: x => x.CaseNumber,
+                        principalTable: "CaseBNF",
+                        principalColumn: "CaseNumber",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsOnvani_Donor_DonorId",
+                        column: x => x.DonorId,
+                        principalTable: "Donor",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsOnvani_OnvaniPage_OnvaniPageId",
+                        column: x => x.OnvaniPageId,
+                        principalTable: "OnvaniPage",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsOnvani_RequestType_RequestTypeId",
+                        column: x => x.RequestTypeId,
+                        principalTable: "RequestType",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Tasvib",
                 columns: table => new
                 {
@@ -1296,12 +1350,12 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     TasvibDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     TahghighId = table.Column<int>(type: "int", nullable: false),
-                    CaseNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ClientRequestDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
+                    ClientRequestDescription = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
                     MosavebId = table.Column<int>(type: "int", nullable: false),
                     TasvibStatusId = table.Column<int>(type: "int", nullable: false),
-                    TasvibReason = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    TasvibReason = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     ManagerTasvibStatusId = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
@@ -1315,7 +1369,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_Tasvib_CaseBNF_CaseNumber",
                         column: x => x.CaseNumber,
                         principalTable: "CaseBNF",
-                        principalColumn: "CaseNumber");
+                        principalColumn: "CaseNumber",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Tasvib_Donor_MosavebId",
                         column: x => x.MosavebId,
@@ -1325,7 +1380,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_Tasvib_ManagerTasvibStatus_ManagerTasvibStatusId",
                         column: x => x.ManagerTasvibStatusId,
                         principalTable: "ManagerTasvibStatus",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Tasvib_Tahghigh_TahghighId",
                         column: x => x.TahghighId,
@@ -1335,6 +1391,93 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_Tasvib_TasvibStatus_TasvibStatusId",
                         column: x => x.TasvibStatusId,
                         principalTable: "TasvibStatus",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "CaseDonorHelpsTasvib",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TasvibId = table.Column<int>(type: "int", nullable: false),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
+                    RequestTypeId = table.Column<int>(type: "int", nullable: false),
+                    MoneyAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    DonorId = table.Column<int>(type: "int", nullable: false),
+                    FromDate = table.Column<DateTime>(type: "Date", nullable: true),
+                    ToDate = table.Column<DateTime>(type: "Date", nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CaseDonorHelpsTasvib", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsTasvib_CaseBNF_CaseNumber",
+                        column: x => x.CaseNumber,
+                        principalTable: "CaseBNF",
+                        principalColumn: "CaseNumber",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsTasvib_Donor_DonorId",
+                        column: x => x.DonorId,
+                        principalTable: "Donor",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsTasvib_RequestType_RequestTypeId",
+                        column: x => x.RequestTypeId,
+                        principalTable: "RequestType",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_CaseDonorHelpsTasvib_Tasvib_TasvibId",
+                        column: x => x.TasvibId,
+                        principalTable: "Tasvib",
+                        principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "LifePension",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TasvibDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    TasvibId = table.Column<int>(type: "int", nullable: true),
+                    OnvaniPageId = table.Column<int>(type: "int", nullable: true),
+                    CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
+                    MonthlyMoneyAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    FinishDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    LivePensionStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NotActiveReason = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_LifePension", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_LifePension_CaseBNF_CaseNumber",
+                        column: x => x.CaseNumber,
+                        principalTable: "CaseBNF",
+                        principalColumn: "CaseNumber",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_LifePension_OnvaniPage_OnvaniPageId",
+                        column: x => x.OnvaniPageId,
+                        principalTable: "OnvaniPage",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_LifePension_Tasvib_TasvibId",
+                        column: x => x.TasvibId,
+                        principalTable: "Tasvib",
                         principalColumn: "Id");
                 });
 
@@ -1344,7 +1487,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    AttachmentType = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AttachmentType = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     Attach = table.Column<byte[]>(type: "varbinary(max)", nullable: false),
                     PersonId = table.Column<int>(type: "int", nullable: true),
                     CaseId = table.Column<int>(type: "int", nullable: true),
@@ -1375,6 +1518,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                         principalTable: "CaseBNF",
                         principalColumn: "Id");
                     table.ForeignKey(
+                        name: "FK_Attachment_CaseDonorHelpsTasvib_OnvaniPageId",
+                        column: x => x.OnvaniPageId,
+                        principalTable: "CaseDonorHelpsTasvib",
+                        principalColumn: "Id");
+                    table.ForeignKey(
                         name: "FK_Attachment_Donor_DonorId",
                         column: x => x.DonorId,
                         principalTable: "Donor",
@@ -1383,11 +1531,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         name: "FK_Attachment_Moshavereh_MoshaverehId",
                         column: x => x.MoshaverehId,
                         principalTable: "Moshavereh",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Attachment_OnvaniPage_OnvaniPageId",
-                        column: x => x.OnvaniPageId,
-                        principalTable: "OnvaniPage",
                         principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_Attachment_Person_PersonId",
@@ -1414,52 +1557,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         column: x => x.TasvibId,
                         principalTable: "Tasvib",
                         principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
-                name: "CaseDonorHelps",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    TasvibId = table.Column<int>(type: "int", nullable: false),
-                    CaseNumber = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    RequestTypeId = table.Column<int>(type: "int", nullable: false),
-                    MoneyAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
-                    DonorId = table.Column<int>(type: "int", nullable: false),
-                    FromDate = table.Column<DateTime>(type: "Date", nullable: true),
-                    ToDate = table.Column<DateTime>(type: "Date", nullable: true),
-                    IsActive = table.Column<bool>(type: "bit", nullable: false),
-                    IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_CaseDonorHelps", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_CaseDonorHelps_CaseBNF_CaseNumber",
-                        column: x => x.CaseNumber,
-                        principalTable: "CaseBNF",
-                        principalColumn: "CaseNumber",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_CaseDonorHelps_Donor_DonorId",
-                        column: x => x.DonorId,
-                        principalTable: "Donor",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_CaseDonorHelps_RequestType_RequestTypeId",
-                        column: x => x.RequestTypeId,
-                        principalTable: "RequestType",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_CaseDonorHelps_Tasvib_TasvibId",
-                        column: x => x.TasvibId,
-                        principalTable: "Tasvib",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.InsertData(
@@ -1591,23 +1688,43 @@ namespace MaktabTaha.Infrastructure.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_CaseDonorHelps_CaseNumber",
-                table: "CaseDonorHelps",
+                name: "IX_CaseDonorHelpsOnvani_CaseNumber",
+                table: "CaseDonorHelpsOnvani",
                 column: "CaseNumber");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CaseDonorHelps_DonorId",
-                table: "CaseDonorHelps",
+                name: "IX_CaseDonorHelpsOnvani_DonorId",
+                table: "CaseDonorHelpsOnvani",
                 column: "DonorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CaseDonorHelps_RequestTypeId",
-                table: "CaseDonorHelps",
+                name: "IX_CaseDonorHelpsOnvani_OnvaniPageId",
+                table: "CaseDonorHelpsOnvani",
+                column: "OnvaniPageId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CaseDonorHelpsOnvani_RequestTypeId",
+                table: "CaseDonorHelpsOnvani",
                 column: "RequestTypeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CaseDonorHelps_TasvibId",
-                table: "CaseDonorHelps",
+                name: "IX_CaseDonorHelpsTasvib_CaseNumber",
+                table: "CaseDonorHelpsTasvib",
+                column: "CaseNumber");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CaseDonorHelpsTasvib_DonorId",
+                table: "CaseDonorHelpsTasvib",
+                column: "DonorId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CaseDonorHelpsTasvib_RequestTypeId",
+                table: "CaseDonorHelpsTasvib",
+                column: "RequestTypeId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CaseDonorHelpsTasvib_TasvibId",
+                table: "CaseDonorHelpsTasvib",
                 column: "TasvibId");
 
             migrationBuilder.CreateIndex(
@@ -1712,6 +1829,21 @@ namespace MaktabTaha.Infrastructure.Migrations
                 column: "ReligonId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_LifePension_CaseNumber",
+                table: "LifePension",
+                column: "CaseNumber");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LifePension_OnvaniPageId",
+                table: "LifePension",
+                column: "OnvaniPageId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LifePension_TasvibId",
+                table: "LifePension",
+                column: "TasvibId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Moshavereh_CaseNumber",
                 table: "Moshavereh",
                 column: "CaseNumber");
@@ -1744,7 +1876,8 @@ namespace MaktabTaha.Infrastructure.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_OnvaniPage_RequestTypeId",
                 table: "OnvaniPage",
-                column: "RequestTypeId");
+                column: "RequestTypeId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_OnvaniPage_TasvibStatusId",
@@ -1978,7 +2111,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                 name: "Attachment");
 
             migrationBuilder.DropTable(
-                name: "CaseDonorHelps");
+                name: "CaseDonorHelpsOnvani");
 
             migrationBuilder.DropTable(
                 name: "CasePerson");
@@ -1990,16 +2123,16 @@ namespace MaktabTaha.Infrastructure.Migrations
                 name: "HousingStatus");
 
             migrationBuilder.DropTable(
+                name: "LifePension");
+
+            migrationBuilder.DropTable(
                 name: "RolePermissions");
 
             migrationBuilder.DropTable(
                 name: "Users");
 
             migrationBuilder.DropTable(
-                name: "OnvaniPage");
-
-            migrationBuilder.DropTable(
-                name: "Tasvib");
+                name: "CaseDonorHelpsTasvib");
 
             migrationBuilder.DropTable(
                 name: "Person");
@@ -2008,19 +2141,16 @@ namespace MaktabTaha.Infrastructure.Migrations
                 name: "Relation");
 
             migrationBuilder.DropTable(
+                name: "OnvaniPage");
+
+            migrationBuilder.DropTable(
                 name: "Permissions");
 
             migrationBuilder.DropTable(
                 name: "Roles");
 
             migrationBuilder.DropTable(
-                name: "ManagerTasvibStatus");
-
-            migrationBuilder.DropTable(
-                name: "Tahghigh");
-
-            migrationBuilder.DropTable(
-                name: "TasvibStatus");
+                name: "Tasvib");
 
             migrationBuilder.DropTable(
                 name: "DependancyStatus");
@@ -2039,6 +2169,15 @@ namespace MaktabTaha.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "UnemploymentReason");
+
+            migrationBuilder.DropTable(
+                name: "ManagerTasvibStatus");
+
+            migrationBuilder.DropTable(
+                name: "Tahghigh");
+
+            migrationBuilder.DropTable(
+                name: "TasvibStatus");
 
             migrationBuilder.DropTable(
                 name: "MohagheghIdea");

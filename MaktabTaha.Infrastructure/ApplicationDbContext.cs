@@ -2,6 +2,7 @@
 using MaktabTaha.Domain.Entites.BaseEntities;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
 namespace MaktabTaha.Infrastructure
 {
@@ -53,6 +54,7 @@ namespace MaktabTaha.Infrastructure
         public DbSet<ManagerTasvibStatus> ManagerTasvibStatus { get; set; }
         public DbSet<OnvaniPage> OnvaniPage { get; set; }
         public DbSet<CaseDonorHelpsOnvani> CaseDonorHelpsOnvani { get; set; }
+        public DbSet<LifePension> LifePension { get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }

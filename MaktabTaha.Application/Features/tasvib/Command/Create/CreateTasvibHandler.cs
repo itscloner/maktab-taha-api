@@ -16,14 +16,16 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Create
         private readonly IMapper _mapper;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICaseDonorHelpsTasvibRepository _caseDonorHelpsRepository;
+        private readonly ILifePensionRepository _lifePensionRepository;
 
-        public CreateTasvibHandler(ITasvibRepository tasvibRepository, ICaseRepository caseRepository, IMapper mapper, IUnitOfWork unitOfWork, ICaseDonorHelpsTasvibRepository caseDonorHelpsRepository)
+        public CreateTasvibHandler(ITasvibRepository tasvibRepository, ICaseRepository caseRepository, IMapper mapper, IUnitOfWork unitOfWork, ICaseDonorHelpsTasvibRepository caseDonorHelpsRepository, ILifePensionRepository lifePensionRepository)
         {
             _tasvibRepository = tasvibRepository;
             _caseRepository = caseRepository;
             _mapper = mapper;
             _unitOfWork = unitOfWork;
             _caseDonorHelpsRepository = caseDonorHelpsRepository;
+            _lifePensionRepository = lifePensionRepository;
         }
 
         public async Task<OperationResult<Tasvib>> Handle(CreateTasvibCommand request, CancellationToken cancellationToken)

@@ -3,15 +3,7 @@ using MaktabTaha.Application.DTO_s.onvaniPage.Search;
 using MaktabTaha.Application.DTO_s.onvaniPage.Single;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
-using MaktabTaha.Infrastructure.Migrations;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Protocols;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MaktabTaha.Infrastructure.Repositories
 {
