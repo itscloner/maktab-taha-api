@@ -26,10 +26,9 @@ namespace MaktabTaha.Application.Features.request.Query.Single
         {
             var operation = new OperationResult<RequestSingleDTO>();
 
-            var initialRequest = await _repository.GetBy(request.Id);
-            if (initialRequest == null) return operation.Failure("درخواست اولیه یافت نشد");
-            var mappedData = _mapper.Map<RequestSingleDTO>(initialRequest);
-            return operation.Succedded(mappedData);
+            var initialRequest = await _repository.GetSingleRequest(request.Id);
+            if (initialRequest == null) return operation.Failure("درخواست اولیه یافت نشد");;
+            return operation.Succedded(initialRequest);
         }
     }
 }

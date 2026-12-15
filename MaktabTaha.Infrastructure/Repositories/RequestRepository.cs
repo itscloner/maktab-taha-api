@@ -1,5 +1,6 @@
 ﻿using MaktabTaha.Application.DTO_s.Requests.List;
 using MaktabTaha.Application.DTO_s.Requests.Search;
+using MaktabTaha.Application.DTO_s.Requests.Single;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +16,65 @@ namespace MaktabTaha.Infrastructure.Repositories
             : base(context)
         {
             _context = context;
+        }
+
+        public async Task<RequestSingleDTO> GetSingleRequest(int id)
+        {
+            return await _context.Request
+                .AsNoTracking()
+                .Where(x => x.Id == id)
+                .Select(x => new RequestSingleDTO
+                {
+                    Id = x.Id,
+                    RequestDate = x.RequestDate,
+                    RequestDescription = x.RequestDescription,
+                    
+                    RequestTypeId = x.RequestTypeId,
+                    RequestTypeName = x.RequestType.RequestTypeName,
+
+                    ClientFirstName = x.ClientFirstName,
+                    ClientLastName = x.ClientLastName,
+                    FullName = x.ClientFirstName + " " + x.ClientLastName,
+
+                    NationalCode = x.NationalCode,
+
+                    HouseHeadStatusId = x.HouseHeadStatusId,
+                    HouseHeadStatusName = x.HouseHeadStatus.Name,
+
+                    GenderId = x.GenderId,
+                    GenderName = x.Gender.GenderName,
+
+                    RefererId = x.RefererId,
+                    RefererName = x.Referer.Firstname + " " + x.Referer.Lastname,
+
+                    NationaltyId = x.NationaltyId,
+                    NationaltyName = x.Nationalty.NationalityName,
+
+                    ProvinceId = x.ProvinceId,
+                    ProvinceName = x.Province.ProvinceName,
+
+                    CityId = x.CityId,
+                    CityName = x.City.CityName,
+
+                    Address = x.Address,
+                    MobileNumber = x.MobileNumber,
+                    HomeNumber = x.HomeNumber,
+
+                    AreaId = x.AreaId,
+                    AreaName = x.Area.AreaName,
+
+                    ReligonId = x.ReligonId,
+                    ReligonName = x.Religon.ReligonName,
+
+                    RequestStatusId = x.RequestStatusId,
+                    RequestStatusName = x.RequestStatus.RequestStatusName,
+
+                    StatusReason = x.StatusReason,
+                    ApproveDate = x.ApproveDate,
+                    OfficerDescription = x.OfficerDescription,
+                    Attachment = x.Attachment,
+
+                }).FirstOrDefaultAsync();
         }
 
         public async Task<List<RequestListDTO>> SearchRequest(

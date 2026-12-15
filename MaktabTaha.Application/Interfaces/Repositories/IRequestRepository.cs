@@ -1,5 +1,6 @@
 ﻿using MaktabTaha.Application.DTO_s.Requests.List;
 using MaktabTaha.Application.DTO_s.Requests.Search;
+using MaktabTaha.Application.DTO_s.Requests.Single;
 using MaktabTaha.Domain.Entites;
 using MaktabTaha.Domain.Entites.BaseEntities;
 using System;
@@ -13,5 +14,7 @@ namespace MaktabTaha.Application.Interfaces.Repositories
     public interface IRequestRepository : IGenericRepository<int, Request>
     {
         Task<List<RequestListDTO>> SearchRequest(SearchRequestListDTO entity);
+        Task<RequestSingleDTO> GetSingleRequest(int id);
+
     }
 }

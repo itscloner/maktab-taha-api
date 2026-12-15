@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MaktabTaha.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class Init : Migration
+    public partial class newserver : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -929,7 +929,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     RequestTypeId = table.Column<int>(type: "int", nullable: false),
                     ClientFirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     ClientLastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
-                    NationalCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NationalCode = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     HouseHeadStatusId = table.Column<int>(type: "int", nullable: false),
                     GenderId = table.Column<int>(type: "int", nullable: false),
                     RefererId = table.Column<int>(type: "int", nullable: false),
@@ -1356,7 +1356,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     TasvibStatusId = table.Column<int>(type: "int", nullable: false),
                     TasvibReason = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
-                    ManagerTasvibStatusId = table.Column<int>(type: "int", nullable: false),
+                    ManagerTasvibStatusId = table.Column<int>(type: "int", nullable: true, defaultValue: 1),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1446,9 +1446,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    TasvibDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    TasvibId = table.Column<int>(type: "int", nullable: true),
-                    OnvaniPageId = table.Column<int>(type: "int", nullable: true),
+                    TasvibDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    TasvibId = table.Column<int>(type: "int", nullable: false),
                     CaseNumber = table.Column<string>(type: "nvarchar(50)", nullable: false),
                     MonthlyMoneyAmount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -1469,11 +1468,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         principalTable: "CaseBNF",
                         principalColumn: "CaseNumber",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_LifePension_OnvaniPage_OnvaniPageId",
-                        column: x => x.OnvaniPageId,
-                        principalTable: "OnvaniPage",
-                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_LifePension_Tasvib_TasvibId",
                         column: x => x.TasvibId,
@@ -1834,11 +1828,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                 column: "CaseNumber");
 
             migrationBuilder.CreateIndex(
-                name: "IX_LifePension_OnvaniPageId",
-                table: "LifePension",
-                column: "OnvaniPageId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_LifePension_TasvibId",
                 table: "LifePension",
                 column: "TasvibId");
@@ -2135,13 +2124,13 @@ namespace MaktabTaha.Infrastructure.Migrations
                 name: "CaseDonorHelpsTasvib");
 
             migrationBuilder.DropTable(
+                name: "OnvaniPage");
+
+            migrationBuilder.DropTable(
                 name: "Person");
 
             migrationBuilder.DropTable(
                 name: "Relation");
-
-            migrationBuilder.DropTable(
-                name: "OnvaniPage");
 
             migrationBuilder.DropTable(
                 name: "Permissions");

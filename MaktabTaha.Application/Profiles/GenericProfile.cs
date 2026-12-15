@@ -166,13 +166,13 @@ namespace MaktabTaha.Application.Profiles
                 ); 
             CreateMap<Request, RequestSingleDTO>()
                     .ForMember(
-                    dest => dest.RequestTypeTitle,
+                    dest => dest.RequestTypeName,
                     opt => opt.MapFrom(src => src.RequestType != null
                         ? src.RequestType.RequestTypeName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.HouseHeadStatusTitle,
+                    dest => dest.HouseHeadStatusName,
                     opt => opt.MapFrom(src => src.HouseHeadStatus != null
                         ? src.HouseHeadStatus.Name
                         : null)
@@ -184,43 +184,43 @@ namespace MaktabTaha.Application.Profiles
                         : null)
                 )
                 .ForMember(
-                    dest => dest.NationaltyTitle,
+                    dest => dest.NationaltyName,
                     opt => opt.MapFrom(src => src.Nationalty != null
                         ? src.Nationalty.NationalityName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.ProvinceTitle,
+                    dest => dest.ProvinceName,
                     opt => opt.MapFrom(src => src.Province != null
                         ? src.Province.ProvinceName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.CityTitle,
+                    dest => dest.CityName,
                     opt => opt.MapFrom(src => src.City != null
                         ? src.City.CityName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.GenderTitle,
+                    dest => dest.GenderName,
                     opt => opt.MapFrom(src => src.Gender != null
                         ? src.Gender.GenderName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.AreaTitle,
+                    dest => dest.AreaName,
                     opt => opt.MapFrom(src => src.Area != null
                         ? src.Area.AreaName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.ReligonTitle,
+                    dest => dest.ReligonName,
                     opt => opt.MapFrom(src => src.Religon != null
                         ? src.Religon.ReligonName
                         : null)
                 )
                 .ForMember(
-                    dest => dest.RequestStatusTitle,
+                    dest => dest.RequestStatusName,
                     opt => opt.MapFrom(src => src.RequestStatus != null
                         ? src.RequestStatus.RequestStatusName
                         : null)

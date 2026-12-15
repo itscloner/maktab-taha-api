@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaktabTaha.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261213223307_managertasvibNullable")]
-    partial class managertasvibNullable
+    [Migration("20261215122246_newserver")]
+    partial class newserver
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -2265,7 +2265,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("bit");
 
                     b.Property<int?>("ManagerTasvibStatusId")
-                        .HasColumnType("int");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
 
                     b.Property<int>("MosavebId")
                         .HasColumnType("int");

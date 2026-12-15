@@ -38,7 +38,7 @@ namespace MaktabTaha.Infrastructure.Mapping.initialRequest
 
             builder.Property(x => x.OfficerDescription).HasMaxLength(250);
 
-            builder.Property(x => x.Attachment);
+            builder.Property(x => x.Attachment).IsRequired(false);
 
             // RequestType
             builder.HasOne(x => x.RequestType)

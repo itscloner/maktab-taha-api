@@ -3,7 +3,7 @@ using MaktabTaha.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("MaktabTestDB");
+var connectionString = builder.Configuration.GetConnectionString("MaktabTahaDB");
 
 ApplicationConfiguration.Configure(builder.Services, connectionString);
 
