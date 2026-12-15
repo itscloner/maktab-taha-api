@@ -7,6 +7,7 @@ using MaktabTaha.Application.DTO_s.caseDonorHelpsOnvani.List;
 using MaktabTaha.Application.DTO_s.casePerson.List;
 using MaktabTaha.Application.DTO_s.casePerson.Single;
 using MaktabTaha.Application.DTO_s.donor.Single;
+using MaktabTaha.Application.DTO_s.lifePension.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Update;
 using MaktabTaha.Application.DTO_s.onvaniPage.SingleForTasvib;
@@ -35,6 +36,7 @@ using MaktabTaha.Application.Features.casePerson.Command.Create;
 using MaktabTaha.Application.Features.casePerson.Command.Update;
 using MaktabTaha.Application.Features.donor.Command.Create;
 using MaktabTaha.Application.Features.donor.Command.Update;
+using MaktabTaha.Application.Features.lifePension.Command.Update;
 using MaktabTaha.Application.Features.moshavereh.Command.Create;
 using MaktabTaha.Application.Features.moshavereh.Command.Update;
 using MaktabTaha.Application.Features.onvaniPage.Command.Approve;
@@ -65,6 +67,7 @@ using MaktabTaha.Application.Features.user.Command.delete;
 using MaktabTaha.Application.Features.user.Command.update;
 using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
+using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 
 namespace MaktabTaha.Application.Profiles
 {
@@ -338,6 +341,18 @@ namespace MaktabTaha.Application.Profiles
             CreateMap<UpdateCaseDonorHelpsOnvaniCommand, CaseDonorHelpsOnvani>();
             CreateMap<CaseDonorHelpsOnvani, CaseDonorHelpsOnvaniListDTO>();
 
+
+            // LifePension
+            CreateMap<UpdateLifePensionCommand, LifePension>();
+            CreateMap<LifePension, SingleLifePensionDTO>()
+                .ForMember(
+                    dest => dest.LifePensionStatusName,
+                    opt => opt.MapFrom(src =>
+                        src.LivePensionStatus == LifePensionStatusEnum.Active
+                            ? "فعال"
+                            : "غیرفعال"
+                    )
+                );
         }
     }
 }
