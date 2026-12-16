@@ -137,7 +137,6 @@
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Delete\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Update\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Query\Single\" />
-    <Folder Include="Features\lifePensionPay\Command\Create\" />
     <Folder Include="Features\lifePensionPay\Command\Delete\" />
     <Folder Include="Features\lifePensionPay\Command\Update\" />
     <Folder Include="Features\lifePensionPay\Query\Single\" />

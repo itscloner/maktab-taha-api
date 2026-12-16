@@ -15,6 +15,6 @@ namespace MaktabTaha.Application.DTO_s.lifePensionPay.List
         public decimal Money { get; set; }
         public int Year { get; set; }
         public int Month { get; set; }
-        public string Stage { get; set; }
+        public int Stage { get; set; }
     }
 }

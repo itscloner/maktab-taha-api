@@ -3,6 +3,7 @@ using MaktabTaha.Application.DTO_s.lifePensionPay.List;
 using MaktabTaha.Application.DTO_s.lifePensionPay.Search;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
+using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace MaktabTaha.Infrastructure.Repositories
@@ -18,7 +19,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         public async Task<List<LifePensionPayListDTO>> GetLifePensionPayList(LifePensionPaySearchDTO Filters)
         {
             var query = _context.LifePension
-                .Where(x => x.IsActive == true)
+                .Where(x => x.LivePensionStatus == LifePensionStatusEnum.Active)
                 .AsNoTracking();
 
             if (Filters.CaseNumberFrom != null)
@@ -35,14 +36,14 @@ namespace MaktabTaha.Infrastructure.Repositories
 
             if (Filters.Year != null)
             {
-                query = query.Where(x => x.TasvibDate.Year != null &&
-                                    x.TasvibDate.Year == Filters.Year);
+                query = query.Where(x => x.StartDate.Year != null &&
+                                    x.StartDate.Year == Filters.Year);
             }
 
             if (Filters.Month != null)
             {
-                query = query.Where(x => x.TasvibDate.Month != null &&
-                                    x.TasvibDate.Month == Filters.Month);
+                query = query.Where(x => x.StartDate.Month != null &&
+                                    x.StartDate.Month == Filters.Month);
             }
 
             return await query
@@ -62,11 +63,16 @@ namespace MaktabTaha.Infrastructure.Repositories
                     SupervisorLastName = x.Supervisor.LastName,
                     SupervisorFullName = x.Supervisor.FirstName + " " + x.Supervisor.LastName,
                     Money = x.LifePension.MonthlyMoneyAmount,
-                    Year = x.LifePension.TasvibDate.Year,
-                    Month = x.LifePension.TasvibDate.Month,
-                    Stage = $"{x.LifePension.TasvibDate.Year}{x.LifePension.TasvibDate.Month}"
+                    Year = x.LifePension.StartDate.Year,
+                    Month = x.LifePension.StartDate.Month,
+                    Stage = x.LifePension.StartDate.Year * 100 + x.LifePension.StartDate.Month
 
                 }).ToListAsync();
+        }
+
+        public async Task<List<LifePensionPay>> GetLifePensionPaysForNotPaid(int lifePensionId)
+        {
+            return await _context.LifePensionPay.Where(x => x.LifePensionId == lifePensionId).ToListAsync();
         }
     }
 }

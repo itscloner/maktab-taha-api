@@ -28,7 +28,7 @@ namespace MaktabTaha.Infrastructure.Mapping.lifePensionPay
             builder.Property(x => x.MonthlyMoneyAmount);
             builder.Property(x => x.Year);
             builder.Property(x => x.Month);
-            builder.Property(x => x.Stage).HasMaxLength(6);
+            builder.Property(x => x.Stage);
 
         }
     }

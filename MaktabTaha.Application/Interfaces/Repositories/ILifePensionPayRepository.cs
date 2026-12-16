@@ -7,5 +7,6 @@ namespace MaktabTaha.Application.Interfaces.Repositories
     public interface ILifePensionPayRepository : IGenericRepository<int, LifePensionPay>
     {
         Task<List<LifePensionPayListDTO>> GetLifePensionPayList(LifePensionPaySearchDTO Filters);
+        Task<List<LifePensionPay>> GetLifePensionPaysForNotPaid(int lifePensionId);
     }
 }

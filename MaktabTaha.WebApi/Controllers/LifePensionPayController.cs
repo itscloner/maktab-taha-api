@@ -1,4 +1,5 @@
 ﻿using MaktabTaha.Application.DTO_s.lifePensionPay.Search;
+using MaktabTaha.Application.Features.lifePensionPay.Command.Create;
 using MaktabTaha.Application.Features.lifePensionPay.Query.List;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,12 @@ namespace MaktabTaha.WebApi.Controllers
     [ApiController]
     public class LifePensionPayController : BaseApiController
     {
+        [HttpPost]
+        public async Task<IActionResult> CreateLifePension(CreateLifePensionPayCommand command)
+        {
+            return Ok(await Mediator.Send(command));
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetLifePensionPaysForCreate([FromQuery] LifePensionPaySearchDTO filters)
         {

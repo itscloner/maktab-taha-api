@@ -14,6 +14,6 @@ namespace MaktabTaha.Domain.Entites
         public decimal MonthlyMoneyAmount { get; set; }
         public int Year { get; set; } 
         public int Month { get; set; }
-        public string Stage { get; set; }
+        public int Stage { get; set; }
     }
 }
