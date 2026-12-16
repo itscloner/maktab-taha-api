@@ -1613,6 +1613,59 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.ToTable("LifePension");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.LifePensionPay", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CaseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("LifePensionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MonthlyMoneyAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("PayDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseNumber");
+
+                    b.HasIndex("LifePensionId");
+
+                    b.ToTable("LifePensionPay");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Moshavereh", b =>
                 {
                     b.Property<int>("Id")
@@ -2761,6 +2814,26 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Case");
 
                     b.Navigation("Tasvib");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.LifePensionPay", b =>
+                {
+                    b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
+                        .WithMany()
+                        .HasForeignKey("CaseNumber")
+                        .HasPrincipalKey("CaseNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.LifePension", "LifePension")
+                        .WithMany()
+                        .HasForeignKey("LifePensionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Case");
+
+                    b.Navigation("LifePension");
                 });
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Moshavereh", b =>
