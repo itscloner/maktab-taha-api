@@ -15,6 +15,9 @@ namespace MaktabTaha.Application.DTO_s.Moshavereh.Single
         public string CaseNumber { get; set; }
         public string ClientRequestDescription { get; set; }
         public int MoshaverId { get; set; }
+        public string MoshaverFirstName { get; set; }
+        public string MoshaverLastName { get; set; }
+        public string MoshaverFullName { get; set; }
         public string MoshaverIdea { get; set; }
         public string MoshaverExplaination { get; set; }
         public List<AttachmentSingleDTO> Attachments { get; set; } = new List<AttachmentSingleDTO>();

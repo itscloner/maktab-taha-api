@@ -279,9 +279,15 @@ namespace MaktabTaha.Application.Profiles
             CreateMap<CreateMoshaverehcCommand, Moshavereh>();
             CreateMap<Moshavereh, MoshaverehSingleDTO>()
                 .ForMember(dest => dest.MoshaverehDate,
-                            opt => opt.MapFrom(src => src.CreatedDate))
+                            opt => opt.MapFrom(src => src.MoshaverehDate))
                 .ForMember(dest => dest.Id,
-                            opt => opt.MapFrom(src => src.Id));
+                            opt => opt.MapFrom(src => src.Id))
+                .ForMember(dest => dest.MoshaverFirstName,
+                            opt => opt.MapFrom(src => src.Moshaver.Firstname))
+                .ForMember(dest => dest.MoshaverLastName,
+                            opt => opt.MapFrom(src => src.Moshaver.Lastname))
+                .ForMember(dest => dest.MoshaverFullName,
+                            opt => opt.MapFrom(src => src.Moshaver.Firstname + " " + src.Moshaver.Lastname));
             CreateMap<UpdateMoshaverehCommand, Moshavereh>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.MoshaverehDate, opt => opt.Ignore());

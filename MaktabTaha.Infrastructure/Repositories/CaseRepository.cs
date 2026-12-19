@@ -305,10 +305,13 @@ namespace MaktabTaha.Infrastructure.Repositories
                     SupervisorLastName = x.Supervisor.LastName ?? string.Empty,
 
                     HouseHeadStatusId = x.Case.HouseHeadStatusId,
+                    HouseHeadStatusName = x.Case.HouseHeadStatus.Name,
 
                     CaseTypeId = x.Case.CaseTypeId,
+                    CaseTypeName = x.Case.CaseType.CaseTypeName,
 
-                    PrivatenessStatusId = x.Case.PrivatenessStatusId
+                    PrivatenessStatusId = x.Case.PrivatenessStatusId,
+                    PrivatenessStatusName = x.Case.PrivatenessStatus.PrivatenessStatusName
                 }).ToListAsync();
         }
     }

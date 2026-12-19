@@ -76,7 +76,13 @@ namespace MaktabTaha.Infrastructure.Repositories
                     GenderId = x.GenderId,
                     GenderName = x.Gender.GenderName,
                     BirthDate = x.BirthDate,
-                    CreatedDate = x.CreatedDate
+                    CreatedDate = x.CreatedDate,
+                    MobileNumber = x.MobileNumber,
+                    DonorTypeId = x.DonorTypeId,
+                    DonorTypeName = x.DonorType.DonorTypeName,
+                    CharityMainRoleId = x.CharityMainRoleId,
+                    CharityMainRoleName = x.CharityMainRole.CharityMainRoleName,
+                    CharityJoinDate = x.CharityJoinDate
                 }).ToListAsync();
 
 

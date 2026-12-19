@@ -24,6 +24,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         {
             return await _context.Moshavereh
                                  .Include(x => x.Attachments)
+                                 .Include(x => x.Moshaver)
                                  .FirstOrDefaultAsync(x => x.Id == id);
         }
 
@@ -66,7 +67,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .OrderByDescending(x => x.CreatedDate)
                 .Select(x => new
                 {
-                    Case = x,
+                    Moshavereh = x,
                     Supervisor = x.Case.CasePersons
                                        .Where(x => x.RelationId == 1)
                                        .Select(x => x.Person)
@@ -74,11 +75,17 @@ namespace MaktabTaha.Infrastructure.Repositories
                 })
                 .Select(x => new MoshaverehListDTO
                 {
-                    Id = x.Case.Id,
-                    CaseNumber = x.Case.CaseNumber,
+                    Id = x.Moshavereh.Id,
+                    CaseNumber = x.Moshavereh.CaseNumber,
                     SupervisorFirstName = x.Supervisor.FirstName ?? string.Empty,
                     SupervisorLastName = x.Supervisor.LastName ?? string.Empty,
-                    MoshaverehDate = x.Case.CreatedDate
+                    SupervisorFullName = x.Supervisor.FirstName + " " + x.Supervisor.LastName,
+                    MoshaverehDate = x.Moshavereh.MoshaverehDate,
+                    ClientRequestDescription = x.Moshavereh.ClientRequestDescription,
+                    MoshaverIdea = x.Moshavereh.MoshaverIdea,
+                    MoshaverFirstName = x.Moshavereh.Moshaver.Firstname,
+                    MoshaverLastName = x.Moshavereh.Moshaver.Lastname,
+                    MoshaverFullName = x.Moshavereh.Moshaver.Firstname + " " + x.Moshavereh.Moshaver.Lastname
                 }).ToListAsync();
         }
 

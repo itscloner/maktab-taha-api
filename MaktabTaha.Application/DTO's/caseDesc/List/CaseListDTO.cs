@@ -17,8 +17,11 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.List
         public string SupervisorFirstName { get; set; }
         public string SupervisorLastName { get; set; }
         public int HouseHeadStatusId { get; set; }
+        public string HouseHeadStatusName { get; set; }
         public int CaseTypeId { get; set; }
+        public string CaseTypeName { get; set; }
         public int PrivatenessStatusId { get; set; }
-        
+        public string PrivatenessStatusName { get; set; }
+
     }
 }

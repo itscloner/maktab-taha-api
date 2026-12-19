@@ -19,6 +19,12 @@ namespace MaktabTaha.Application.DTO_s.donor.List
         public string GenderName { get; set; }
         public DateTime BirthDate { get; set; }
         public DateTime CreatedDate { get; set; }
-        
+        public string MobileNumber { get; set; }
+        public int DonorTypeId { get; set; }
+        public string DonorTypeName { get; set; }
+        public int CharityMainRoleId { get; set; }
+        public string CharityMainRoleName { get; set; }
+        public DateTime CharityJoinDate { get; set; }
+
     }
 }

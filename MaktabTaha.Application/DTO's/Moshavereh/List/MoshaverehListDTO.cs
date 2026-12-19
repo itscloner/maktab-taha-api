@@ -13,6 +13,14 @@ namespace MaktabTaha.Application.DTO_s.Moshavereh.List
         public string CaseNumber { get; set; }
         public string SupervisorFirstName { get; set; }
         public string SupervisorLastName { get; set; }
+        public string SupervisorFullName { get; set; }
         public DateTime MoshaverehDate { get; set; }
+        public string ClientRequestDescription { get; set; }
+        public string MoshaverIdea { get; set; }
+        public string MoshaverFirstName { get; set; }
+        public string MoshaverLastName { get; set; }
+        public string MoshaverFullName { get; set; }
+
+
     }
 }
