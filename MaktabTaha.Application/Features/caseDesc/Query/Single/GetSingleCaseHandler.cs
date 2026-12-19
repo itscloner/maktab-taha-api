@@ -27,11 +27,10 @@ namespace MaktabTaha.Application.Features.caseDesc.Query.Single
         {
             var operation = new OperationResult<CaseSingleDTO>();
 
-            var caseBnf = await _repository.FirstOrDefault(x => x.Id == request.Id);
+            var caseBnf = await _repository.GetCaseDetails(request.Id);
             if (caseBnf == null) return operation.Failure("پرونده یافت نشد");
 
-            var mappedData = _mapper.Map<CaseSingleDTO>(caseBnf);
-            return operation.Succedded(mappedData);
+            return operation.Succedded(caseBnf);
         }
     }
 }

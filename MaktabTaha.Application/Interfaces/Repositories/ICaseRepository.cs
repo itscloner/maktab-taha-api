@@ -15,5 +15,7 @@ namespace MaktabTaha.Application.Interfaces.Repositories
 
         // فرم نمایش تصویب : اطلاعات هدر فرم و اطلاعات تصویب های انجام شده
         Task<CaseHeaderWithTasvibsDTO> GetCaseHeaderWithTasvibs(string caseNumber);
+
+        Task<CaseSingleDTO> GetCaseDetails(int id);
     }
 }

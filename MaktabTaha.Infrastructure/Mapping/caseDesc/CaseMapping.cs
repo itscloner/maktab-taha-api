@@ -1,4 +1,6 @@
 ﻿using MaktabTaha.Domain.Entites;
+using MaktabTaha.Domain.Entites.BaseEntities;
+using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -97,7 +99,17 @@ namespace MaktabTaha.Infrastructure.Mapping.caseDesc
                 .OnDelete(DeleteBehavior.Cascade);
 
             // enum وضعیت فعال بودن
-            builder.Property(x => x.ActiveStatus).HasConversion<string>().HasMaxLength(50);
+            builder.Property(x => x.ActiveStatus)
+                .HasConversion(
+                    v => v == CaseActiveStatus.Active ? "فعال" :
+                         v == CaseActiveStatus.NotActive ? "غیرفعال" :
+                         "در انتظار",
+
+                    v => v == "فعال" ? CaseActiveStatus.Active :
+                         v == "غیرفعال" ? CaseActiveStatus.NotActive :
+                         CaseActiveStatus.Pending
+                )
+                .HasMaxLength(50);
 
 
         }

@@ -16,6 +16,112 @@ namespace MaktabTaha.Infrastructure.Repositories
             _context = context;
         }
 
+
+
+        public async Task<CaseSingleDTO> GetCaseDetails(int id)
+        {
+            return await (
+                from c in _context.CaseBNF.AsNoTracking()
+                where c.Id == id
+
+                select new CaseSingleDTO
+                {
+                    Id = id,
+                    CaseNumber = c.CaseNumber,
+                    RequestId = c.RequestId,
+                    CaseTypeId = c.CaseTypeId,
+                    CaseTypeName = c.CaseType.CaseTypeName,
+                    PrivatenessStatusId = c.PrivatenessStatusId,
+                    PrivatenessStatusName = c.PrivatenessStatus.PrivatenessStatusName,
+                    HouseHeadStatusId = c.HouseHeadStatusId,
+                    HouseHeadStatusName = c.HouseHeadStatus.Name,
+                    ReferrerId = c.ReferrerId,
+                    ReferrerName = c.Referrer.Firstname + " " + c.Referrer.Lastname,
+                    ProvinceId = c.ProvinceId,
+                    ProvinceName = c.Province.ProvinceName,
+                    CityId = c.CityId,
+                    CityName = c.City.CityName,
+                    AddressDesc = c.AddressDesc,
+                    PostalCode = c.PostalCode,
+                    AreaId = c.AreaId,
+                    AreaName = c.Area.AreaName,
+                    Latitude = c.Latitude,
+                    Longitude = c.Longitude,
+                    PhoneNumber = c.PhoneNumber,
+                    HomeNumber = c.HomeNumber,
+                    AccountName = c.AccountName,
+                    BankId = c.BankId,
+                    BankName = c.Bank.BankName,
+                    BankBranchCode = c.BankBranchCode,
+                    BankBranchName = c.BankBranchName,
+                    AccountNumber = c.AccountNumber,
+                    IBAN = c.IBAN,
+                    CardNumber = c.CardNumber,
+                    CaseStageId = c.CaseStageId,
+                    CaseStageName = c.CaseStage.CaseStageDesc,
+                    ActiveStatusName = c.ActiveStatus.ToString(),
+
+                    CaseDetailPersons = c.CasePersons.Select(x => x.Person).Select(x => new CaseDetailPersons
+                    {
+                        NationalCode = x.NationalCode,
+                        FirstName = x.FirstName,
+                        LastName = x.LastName,
+                        NickName = x.NickName,
+                        FatherName = x.FatherName,
+                        MotherName = x.MotherName,
+                        Mobile = x.Mobile,
+                        HomeNumber = x.HomeNumber,
+                        GenderId = x.GenderId,
+                        GenderName = x.Gender.GenderName,
+                        BirthDate = x.BirthDate,
+                        ShenasnamehNumber = x.ShenasnamehNumber,
+                        ShenasnamehSeries = x.ShenasnamehSeries,
+                        BirthProvinceId = x.BirthProvinceId,
+                        BirthProvinceName = x.BirthProvince.ProvinceName,
+                        BirthCityId = x.BirthCityId,
+                        BirthCityName = x.BirthCity.CityName,
+                        MaritalStatusId = x.MaritalStatusId,
+                        MaritalStatusName = x.MaritalStatus.MaritalStatusName,
+                        NationalityId = x.NationalityId,
+                        NationalityName = x.Nationality.NationalityName,
+                        ReligonId = x.ReligonId,
+                        ReligonName = x.Religon.ReligonName,
+                        JobId = x.JobId,
+                        JobName = x.Job.JobName,
+                        SkillId = x.SkillId,
+                        SkillName = x.Skill.SkillName,
+                        Interest = x.Interest,
+                        Wish = x.Wish,
+                        DependancyStatusId = x.DependancyStatusId,
+                        DependencyStatusName = x.DependancyStatus.DependencyStatusName,
+                        EducationLevelId = x.EducationLevelId,
+                        EducationLevelName = x.EducationLevel.EducationLevelName,
+                        EducationStatusId = x.EducationStatusId,
+                        EducationStatusName = x.EducationStatus.EducationStatusName,
+                        AverageScore = x.AverageScore,
+                        OrphanStatusId = x.OrphanStatusId,
+                        OrphanStatusName = x.OrphanStatus.OrphanStatusName,
+                        Income = x.Income,
+                        IncomeDesc = x.IncomeDesc,
+                        PhysicalStatusId = x.PhysicalStatusId,
+                        PhysicalStatusName = x.PhysicalStatus.PhysicalStatusName,
+                        SicknessType = x.SicknessType,
+                        EmploymentStatusId = x.EmploymentStatusId,
+                        EmploymentStatusName = x.EmploymentStatus.EmploymentStatusName,
+                        UnemploymentReasonId = x.UnemploymentReasonId,
+                        UnemploymentStatusName = x.UnemploymentReason.UnemploymentReasonName,
+                        SadatStatusId = x.SadatStatusId,
+                        SadatStatusName = x.SadatStatus.CaseTypeName,
+
+                    }).ToList()
+                    
+
+                }).FirstOrDefaultAsync();
+        }
+
+
+
+
         // فرم نمایش تصویب : اطلاعات هدر فرم و اطلاعات تصویب های انجام شده
         public async Task<CaseHeaderWithTasvibsDTO> GetCaseHeaderWithTasvibs(string caseNumber)
         {
