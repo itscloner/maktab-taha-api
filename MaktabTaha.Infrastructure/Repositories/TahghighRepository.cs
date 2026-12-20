@@ -126,7 +126,16 @@ namespace MaktabTaha.Infrastructure.Repositories
                     SecondMohagheghName = x.SecondMohaghegh.Firstname + " " + x.SecondMohaghegh.Lastname,
                     MohagheghIdeaId = x.MohagheghIdeaId,
                     MohagheghIdeaTitle = x.MohagheghIdea.Title,
-                    MohagheghDescription = x.MohagheghDescription
+                    MohagheghDescription = x.MohagheghDescription,
+
+                    TahghighAttachments = x.Attachments.Where(x => x.TahghighId == id).Select(a => new TahghighAttachments
+                    {
+                        AttachmentId = a.Id,
+                        TahghighId = a.TahghighId.Value,
+                        AttachmentType = a.AttachmentType,
+                        Attach = a.Attach,
+                    }).ToList()
+
                 }).FirstOrDefaultAsync();
         }
     }

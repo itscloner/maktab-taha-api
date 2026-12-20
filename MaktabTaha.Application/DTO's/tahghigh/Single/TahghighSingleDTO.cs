@@ -26,5 +26,15 @@ namespace MaktabTaha.Application.DTO_s.tahghigh.Single
         public int MohagheghIdeaId { get; set; }
         public string MohagheghIdeaTitle { get; set; }
         public string MohagheghDescription { get; set; }
+
+        public List<TahghighAttachments> TahghighAttachments { get; set; }
+    }
+
+    public class TahghighAttachments
+    {
+        public int AttachmentId { get; set; }
+        public int TahghighId { get; set; }
+        public string AttachmentType { get; set; }
+        public byte[] Attach { get; set; }
     }
 }
