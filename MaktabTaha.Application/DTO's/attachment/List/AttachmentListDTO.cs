@@ -17,6 +17,8 @@ namespace MaktabTaha.Application.DTO_s.attachment.List
         public int? TahghighId { get; set; }
         public int? DonorId { get; set; }
         public int? TasvibId { get; set; }
+        public int? OnvaniPageId { get; set; }
+
 
     }
 }

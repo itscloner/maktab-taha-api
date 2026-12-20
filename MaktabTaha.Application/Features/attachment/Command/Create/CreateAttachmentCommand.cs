@@ -1,4 +1,4 @@
-﻿using MaktabTaha.Application.Helpers;
+﻿    using MaktabTaha.Application.Helpers;
 using MaktabTaha.Domain.Entites;
 using MediatR;
 using Microsoft.AspNetCore.Http;
@@ -15,6 +15,8 @@ namespace MaktabTaha.Application.Features.attachment.Command.Create
         public int? TahghighId { get; set; }
         public int? DonorId { get; set; }
         public int? TasvibId { get; set; }
+        public int? OnvaniPageId { get; set; }
+
 
     }
 }

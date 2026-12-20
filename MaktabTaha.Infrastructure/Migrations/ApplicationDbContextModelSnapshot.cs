@@ -60,7 +60,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int?>("MoshaverehId")
                         .HasColumnType("int");
 
-                    b.Property<int>("OnvaniPageId")
+                    b.Property<int?>("OnvaniPageId")
                         .HasColumnType("int");
 
                     b.Property<int?>("PersonId")
@@ -2435,11 +2435,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .WithMany("Attachments")
                         .HasForeignKey("MoshaverehId");
 
-                    b.HasOne("MaktabTaha.Domain.Entites.CaseDonorHelpsTasvib", "OnvaniPage")
+                    b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
                         .WithMany()
                         .HasForeignKey("OnvaniPageId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MaktabTaha.Domain.Entites.Person", "Person")
                         .WithMany()

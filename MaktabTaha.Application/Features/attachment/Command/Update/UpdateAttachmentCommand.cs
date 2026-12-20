@@ -21,6 +21,8 @@ namespace MaktabTaha.Application.Features.attachment.Command.Update
         public int? TahghighId { get; set; }
         public int? DonorId { get; set; }
         public int? TasvibId { get; set; }
+        public int? OnvaniPageId { get; set; }
+
 
 
     }
