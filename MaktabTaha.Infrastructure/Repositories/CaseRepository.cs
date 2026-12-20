@@ -207,8 +207,16 @@ namespace MaktabTaha.Infrastructure.Repositories
                                         SupervisorLastName = x.CasePersons
                                                                     .Where(x => x.RelationId == 1)
                                                                     .Select(x => x.Person.LastName).FirstOrDefault(),
+                                        SupervisorFullName = x.CasePersons
+                                                                    .Where(x => x.RelationId == 1)
+                                                                    .Select(x => x.Person.FirstName).FirstOrDefault() + " " + x.CasePersons
+                                                                    .Where(x => x.RelationId == 1)
+                                                                    .Select(x => x.Person.LastName).FirstOrDefault(),
+
                                         HouseHeadStatusId = x.HouseHeadStatusId,
-                                        CaseStageId = x.CaseStageId
+                                        HouseHeadStatusName = x.HouseHeadStatus.Name,
+                                        CaseStageId = x.CaseStageId,
+                                        CaseStageName = x.CaseStage.CaseStageDesc
                                     })
                                     .FirstOrDefaultAsync();
         }
