@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using MaktabTaha.Application.DTO_s.attachment.List;
+using MaktabTaha.Application.DTO_s.attachment.Single;
 using MaktabTaha.Application.DTO_s.caseDesc.Single;
 using MaktabTaha.Application.DTO_s.caseDonorHelps.Create;
 using MaktabTaha.Application.DTO_s.caseDonorHelps.List;
@@ -22,6 +24,7 @@ using MaktabTaha.Application.DTO_s.tahghigh.Update;
 using MaktabTaha.Application.DTO_s.tasvib.Update;
 using MaktabTaha.Application.DTO_s.users.list;
 using MaktabTaha.Application.DTO_s.users.single;
+using MaktabTaha.Application.Features.attachment.Command.Create;
 using MaktabTaha.Application.Features.attachment.Command.Update;
 using MaktabTaha.Application.Features.attachment.Query.List;
 using MaktabTaha.Application.Features.attachment.Query.Single;
@@ -258,8 +261,8 @@ namespace MaktabTaha.Application.Profiles
             // Attachment
             CreateMap<UpdateAttachmentCommand, Attachments>()
                 .ForMember(dest => dest.Attach, opt => opt.Ignore());
-            CreateMap<Attachments, GetAttachmentListCommand>();
-            CreateMap<Attachments, GetSingleAttachmentCommand>();
+            CreateMap<Attachments, AttachmentListDTO>();
+            CreateMap<Attachments, AttachmentSingleDTO>();
 
             // Case
             CreateMap<CreateCaseCommand, Case>();
