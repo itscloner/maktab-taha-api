@@ -314,7 +314,77 @@ namespace MaktabTaha.Application.Profiles
             // Donor
             CreateMap<CreateDonorCommand, Donor>();
             CreateMap<UpdateDonorCommand, Donor>();
-            CreateMap<Donor, DonorSingleDTO>();
+            CreateMap<Donor, DonorSingleDTO>()
+
+                .ForMember(dest => dest.BirthProvinceName,
+                    opt => opt.MapFrom(src => src.BirthProvince != null
+                        ? src.BirthProvince.ProvinceName : null))
+
+                .ForMember(dest => dest.BirthCityName,
+                    opt => opt.MapFrom(src => src.BirthCity != null
+                        ? src.BirthCity.CityName : null))
+
+                .ForMember(dest => dest.NationalityName,
+                    opt => opt.MapFrom(src => src.Nationality != null
+                        ? src.Nationality.NationalityName : null))
+
+                .ForMember(dest => dest.GenderName,
+                    opt => opt.MapFrom(src => src.Gender != null
+                        ? src.Gender.GenderName : null))
+
+                .ForMember(dest => dest.MaritalStatusName,
+                    opt => opt.MapFrom(src => src.MaritalStatus != null
+                        ? src.MaritalStatus.MaritalStatusName : null))
+
+                .ForMember(dest => dest.ReligonName,
+                    opt => opt.MapFrom(src => src.Religon != null
+                        ? src.Religon.ReligonName : null))
+
+                .ForMember(dest => dest.DonorTypeName,
+                    opt => opt.MapFrom(src => src.DonorType != null
+                        ? src.DonorType.DonorTypeName : null))
+
+                .ForMember(dest => dest.JobName,
+                    opt => opt.MapFrom(src => src.Job != null
+                        ? src.Job.JobName : null))
+
+                .ForMember(dest => dest.EducationLevelName,
+                    opt => opt.MapFrom(src => src.EducationLevel != null
+                        ? src.EducationLevel.EducationLevelName : null))
+
+                .ForMember(dest => dest.EducationStatusName,
+                    opt => opt.MapFrom(src => src.EducationStatus != null
+                        ? src.EducationStatus.EducationStatusName : null))
+
+                .ForMember(dest => dest.HouseProvinceName,
+                    opt => opt.MapFrom(src => src.HouseProvince != null
+                        ? src.HouseProvince.ProvinceName : null))
+
+                .ForMember(dest => dest.HouseCityName,
+                    opt => opt.MapFrom(src => src.HouseCity != null
+                        ? src.HouseCity.CityName : null))
+
+                .ForMember(dest => dest.CharityMainRoleName,
+                    opt => opt.MapFrom(src => src.CharityMainRole != null
+                        ? src.CharityMainRole.CharityMainRoleName : null))
+
+                .ForMember(dest => dest.ReferrerFirstName,
+                    opt => opt.MapFrom(src => src.Referrer != null
+                        ? src.Referrer.Firstname : null))
+
+                .ForMember(dest => dest.ReferrerLastName,
+                    opt => opt.MapFrom(src => src.Referrer != null
+                        ? src.Referrer.Lastname : null))
+
+                .ForMember(dest => dest.ReferrerFullName,
+                    opt => opt.MapFrom(src => src.Referrer != null
+                        ? src.Referrer.Firstname + " " + src.Referrer.Lastname : null))
+
+                .ForMember(dest => dest.CharityReferralSourceName,
+                    opt => opt.MapFrom(src => src.CharityReferralSource != null
+                        ? src.CharityReferralSource.CharityReferralSourceName : null));
+
+
 
 
             // Tasvib

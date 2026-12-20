@@ -27,11 +27,12 @@ namespace MaktabTaha.Application.Features.donor.Query.Single
         {
             var operation = new OperationResult<DonorSingleDTO>();
 
-            var donor = await _donorRepository.FirstOrDefault(x => x.Id == request.Id);
+            var donor = await _donorRepository.ProjectToFirstOrDefaultAsync<DonorSingleDTO>(x => x.Id == request.Id,
+                                                                                            _mapper.ConfigurationProvider);
             if (donor == null) return operation.Failure("خیر یافت نشد");
 
-            var mappedData = _mapper.Map<DonorSingleDTO>(donor);
-            return operation.Succedded(mappedData);
+
+            return operation.Succedded(donor);
         }
     }
 }

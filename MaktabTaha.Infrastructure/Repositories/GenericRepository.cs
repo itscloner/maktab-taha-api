@@ -1,4 +1,6 @@
-﻿using MaktabTaha.Application.Interfaces;
+﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using MaktabTaha.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -63,6 +65,18 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .IgnoreQueryFilters()
                 .AsNoTracking()
                 .FirstOrDefaultAsync(expression);
+        }
+
+        public async Task<TDestination?> ProjectToFirstOrDefaultAsync<TDestination>(
+            Expression<Func<T, bool>> expression,
+            IConfigurationProvider configuration)
+        {
+            return await _context.Set<T>()
+                .IgnoreQueryFilters()
+                .AsNoTracking()
+                .Where(expression)
+                .ProjectTo<TDestination>(configuration)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<T> FirstOrDefaultWithTrack(Expression<Func<T, bool>> expression)

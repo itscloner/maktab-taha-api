@@ -1,4 +1,5 @@
-﻿using System.Linq.Expressions;
+﻿using AutoMapper;
+using System.Linq.Expressions;
 
 namespace MaktabTaha.Application.Interfaces
 {
@@ -17,5 +18,8 @@ namespace MaktabTaha.Application.Interfaces
         Task<T> FirstOrDefault(Expression<Func<T, bool>> expression);
         Task<T> SingleOrDefault(Expression<Func<T, bool>> expression);
         Task<T> FirstOrDefaultWithTrack(Expression<Func<T, bool>> expression);
+        Task<TDestination?> ProjectToFirstOrDefaultAsync<TDestination>(
+            Expression<Func<T, bool>> expression,
+            IConfigurationProvider configuration);
     }
 }
