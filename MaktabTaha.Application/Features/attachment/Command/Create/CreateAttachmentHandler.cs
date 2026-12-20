@@ -35,6 +35,12 @@ namespace MaktabTaha.Application.Features.attachment.Command.Create
                 AttachmentType = request.AttachmentType,
                 Attach = memoryStream.ToArray(),
                 PersonId = request.PersonId,
+                CaseId = request.CaseId,
+                MoshaverehId = request.MoshaverehId,
+                TahghighId = request.TahghighId,
+                DonorId = request.DonorId,
+                TasvibId = request.TasvibId,
+                OnvaniPageId = request.OnvaniPageId
             };
 
             await _repository.Create(attachment);

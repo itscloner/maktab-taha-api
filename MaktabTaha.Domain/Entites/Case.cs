@@ -52,7 +52,7 @@ namespace MaktabTaha.Domain.Entites
         public string AccountNumber { get; set; }
         public string IBAN { get; set; }
         public string CardNumber { get; set; }
-        public List<Attachments> Attachments { get; set; } = new List<Attachments>();
+        public List<Attachments> Attachments { get; set; }
 
         // اعضای تحت تکفل یا سرپرست
         [JsonIgnore]

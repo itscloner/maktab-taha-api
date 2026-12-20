@@ -62,6 +62,10 @@ namespace MaktabTaha.Domain.Entites
         public CharityReferralSource CharityReferralSource { get; set; }
         // خدمات قابل ارائه
         public string AvailableServices { get; set; }
+
+
+        public List<Attachments> Attachments { get; set; }
+
     }
 
 }

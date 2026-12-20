@@ -24,6 +24,6 @@ namespace MaktabTaha.Domain.Entites
         public Donor Moshaver { get; set; }
         public string MoshaverIdea { get; set; }
         public string MoshaverExplaination { get; set; }
-        public List<Attachments> Attachments { get; set; } = new List<Attachments>();
+        public List<Attachments> Attachments { get; set; }
     }
 }

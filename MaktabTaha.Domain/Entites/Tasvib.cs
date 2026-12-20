@@ -34,7 +34,11 @@ namespace MaktabTaha.Domain.Entites
         public ManagerTasvibStatus? ManagerTasvibStatus { get; set; }
         [JsonIgnore]
         public List<CaseDonorHelpsTasvib> CaseDonorHelpsTasvib { get; set; } = new List<CaseDonorHelpsTasvib>();
+
+
+        public List<Attachments> Attachments { get; set; }
+
     }
 
-    
+
 }

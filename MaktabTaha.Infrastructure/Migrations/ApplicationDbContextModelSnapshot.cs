@@ -42,9 +42,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int?>("CaseId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("CaseId1")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -66,13 +63,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int?>("PersonId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("PersonId1")
-                        .HasColumnType("int");
-
                     b.Property<int?>("TahghighId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("TahghighId1")
                         .HasColumnType("int");
 
                     b.Property<int?>("TasvibId")
@@ -85,8 +76,6 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.HasIndex("CaseId");
 
-                    b.HasIndex("CaseId1");
-
                     b.HasIndex("DonorId");
 
                     b.HasIndex("MoshaverehId");
@@ -95,11 +84,7 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.HasIndex("PersonId");
 
-                    b.HasIndex("PersonId1");
-
                     b.HasIndex("TahghighId");
-
-                    b.HasIndex("TahghighId1");
 
                     b.HasIndex("TasvibId");
 
@@ -2418,16 +2403,12 @@ namespace MaktabTaha.Infrastructure.Migrations
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Attachments", b =>
                 {
                     b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("CaseId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("MaktabTaha.Domain.Entites.Case", null)
-                        .WithMany("Attachments")
-                        .HasForeignKey("CaseId1");
-
                     b.HasOne("MaktabTaha.Domain.Entites.Donor", "Donor")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("DonorId")
                         .OnDelete(DeleteBehavior.NoAction);
 
@@ -2436,30 +2417,22 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasForeignKey("MoshaverehId");
 
                     b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("OnvaniPageId")
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MaktabTaha.Domain.Entites.Person", "Person")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("MaktabTaha.Domain.Entites.Person", null)
-                        .WithMany("Attachments")
-                        .HasForeignKey("PersonId1");
-
                     b.HasOne("MaktabTaha.Domain.Entites.Tahghigh", "Tahghigh")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("TahghighId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("MaktabTaha.Domain.Entites.Tahghigh", null)
-                        .WithMany("Attachments")
-                        .HasForeignKey("TahghighId1");
-
                     b.HasOne("MaktabTaha.Domain.Entites.Tasvib", "Tasvib")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("TasvibId")
                         .OnDelete(DeleteBehavior.NoAction);
 
@@ -3267,6 +3240,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Tasvibs");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.Donor", b =>
+                {
+                    b.Navigation("Attachments");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Moshavereh", b =>
                 {
                     b.Navigation("Attachments");
@@ -3274,6 +3252,8 @@ namespace MaktabTaha.Infrastructure.Migrations
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.OnvaniPage", b =>
                 {
+                    b.Navigation("Attachments");
+
                     b.Navigation("CaseDonorHelpsOnvani");
                 });
 
@@ -3305,6 +3285,8 @@ namespace MaktabTaha.Infrastructure.Migrations
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Tasvib", b =>
                 {
+                    b.Navigation("Attachments");
+
                     b.Navigation("CaseDonorHelpsTasvib");
                 });
 #pragma warning restore 612, 618

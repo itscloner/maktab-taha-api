@@ -19,38 +19,38 @@ namespace MaktabTaha.Infrastructure.Mapping.attachment
 
             builder.Property(x => x.PersonId);
             builder.HasOne(x => x.Person)
-                .WithMany()
+                .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.PersonId)
                 .OnDelete(DeleteBehavior.NoAction);
 
             builder.Property(x => x.CaseId);
             builder.HasOne(x => x.Case)
-                .WithMany()
+                .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.CaseId)
                 .OnDelete(DeleteBehavior.NoAction);
 
             builder.Property(x => x.TahghighId);
             builder.HasOne(x => x.Tahghigh)
-                .WithMany()
+                .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.TahghighId)
                 .OnDelete(DeleteBehavior.NoAction);
 
             builder.Property(x => x.DonorId);
             builder.HasOne(x => x.Donor)
-                .WithMany()
+                .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.DonorId)
                 .OnDelete(DeleteBehavior.NoAction);
 
             builder.Property(x => x.TasvibId);
             builder.HasOne(x => x.Tasvib)
-                .WithMany()
+                .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.TasvibId)
                 .OnDelete(DeleteBehavior.NoAction);
 
 
             builder.Property(x => x.OnvaniPageId);
             builder.HasOne(x => x.OnvaniPage)
-                .WithMany()
+                .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.OnvaniPageId)
                 .OnDelete(DeleteBehavior.NoAction);
         }

@@ -56,7 +56,7 @@ namespace MaktabTaha.Domain.Entites
         // وضعیت سادات
         public int SadatStatusId { get; set; }
         public CaseType SadatStatus { get; set; }
-        public List<Attachments> Attachments { get; set; } = new List<Attachments>();
+        public List<Attachments> Attachments { get; set; }
 
         public ICollection<CasePerson> CasePersons { get; set; } = new List<CasePerson>();
 

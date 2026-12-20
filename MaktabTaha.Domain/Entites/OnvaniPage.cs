@@ -36,5 +36,9 @@ namespace MaktabTaha.Domain.Entites
         [JsonIgnore]
         public List<CaseDonorHelpsOnvani> CaseDonorHelpsOnvani { get; set; } = new List<CaseDonorHelpsOnvani>();
 
+
+        public List<Attachments> Attachments { get; set; }
+
+
     }
 }
