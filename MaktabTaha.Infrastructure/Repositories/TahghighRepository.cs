@@ -33,7 +33,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         {
             var query = _context.Tahghigh
                 .AsNoTracking()
-                .Where(x => x.Moshavereh.Case.CaseStageId == 3);
+                .Where(x => x.Moshavereh.Case.CaseStageId >= 3);
 
             if (!string.IsNullOrWhiteSpace(filters.CaseNumber))
             {
@@ -72,11 +72,14 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .Select(x => new
                 {
                     Tahghigh = x,
-                    Supervisor = x.Moshavereh.Case.CasePersons
+                    Supervisor = x.Moshavereh.Case.CasePersons,
+                    FirstMohaghegh = x.FirstMohaghegh,
+                    SecondMohaghegh = x.SecondMohaghegh
                 })
                 .Select(x => new TahghighListDTO
                 {
                     Id = x.Tahghigh.Id,
+                    MoshaverehId = x.Tahghigh.MoshaverehId,
                     CaseNumber = x.Tahghigh.CaseNumber ?? string.Empty,
 
                     SupervisorFirstName = x.Supervisor
@@ -89,7 +92,20 @@ namespace MaktabTaha.Infrastructure.Repositories
                                                     .Select(x => x.Person.LastName)
                                                     .SingleOrDefault() ?? string.Empty,
                     
-                    TahghighDate = x.Tahghigh.TahghighDate 
+                    TahghighDate = x.Tahghigh.TahghighDate,
+                    
+                    FirstMohagheghId = x.FirstMohaghegh.Id,
+                    FirstMohagheghFirstName = x.FirstMohaghegh.Firstname,
+                    FirstMohagheghLastName = x.FirstMohaghegh.Lastname,
+                    FirstMohagheghFullName = x.FirstMohaghegh.Firstname + " " + x.FirstMohaghegh.Lastname,
+                    
+                    SecondMohagheghId = x.SecondMohaghegh.Id,
+                    SecondMohagheghFirstName = x.SecondMohaghegh.Firstname,
+                    SecondMohagheghLastName = x.SecondMohaghegh.Lastname,
+                    SecondMohagheghFullName = x.SecondMohaghegh.Firstname + " " + x.SecondMohaghegh.Lastname,
+
+                    MohagheghIdeaId = x.Tahghigh.MohagheghIdeaId,
+                    MohagheghIdeaTitle = x.Tahghigh.MohagheghIdea.Title
                 }).ToListAsync();
         }
 
@@ -105,8 +121,11 @@ namespace MaktabTaha.Infrastructure.Repositories
                     CaseNumber = x.CaseNumber,
                     ClientDescription = x.ClientDescription,
                     FirstMohagheghId = x.FirstMohagheghId,
+                    FirstMohagheghName = x.FirstMohaghegh.Firstname + " " + x.FirstMohaghegh.Lastname,
                     SecondMohagheghId = x.SecondMohagheghId,
+                    SecondMohagheghName = x.SecondMohaghegh.Firstname + " " + x.SecondMohaghegh.Lastname,
                     MohagheghIdeaId = x.MohagheghIdeaId,
+                    MohagheghIdeaTitle = x.MohagheghIdea.Title,
                     MohagheghDescription = x.MohagheghDescription
                 }).FirstOrDefaultAsync();
         }

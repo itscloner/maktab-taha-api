@@ -24,6 +24,7 @@ namespace MaktabTaha.Application.DTO_s.tahghigh.Single
         public string SecondMohagheghName { get; set; }
 
         public int MohagheghIdeaId { get; set; }
+        public string MohagheghIdeaTitle { get; set; }
         public string MohagheghDescription { get; set; }
     }
 }
