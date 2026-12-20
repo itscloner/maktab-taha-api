@@ -26,8 +26,8 @@ namespace MaktabTaha.Infrastructure.Mapping.onvaniPage
 
             builder.Property(x => x.RequestTypeId);
             builder.HasOne(x => x.RequestType)
-                .WithOne()
-                .HasForeignKey<OnvaniPage>(x => x.RequestTypeId)
+                .WithMany()
+                .HasForeignKey(x => x.RequestTypeId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.HelpMoney);

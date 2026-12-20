@@ -1778,8 +1778,7 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.HasIndex("MoshaverId");
 
-                    b.HasIndex("RequestTypeId")
-                        .IsUnique();
+                    b.HasIndex("RequestTypeId");
 
                     b.HasIndex("TasvibStatusId");
 
@@ -2853,8 +2852,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.RequestType", "RequestType")
-                        .WithOne()
-                        .HasForeignKey("MaktabTaha.Domain.Entites.OnvaniPage", "RequestTypeId")
+                        .WithMany()
+                        .HasForeignKey("RequestTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
