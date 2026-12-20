@@ -5,6 +5,7 @@ using MaktabTaha.Application.Profiles;
 using MaktabTaha.Domain.Common;
 using MaktabTaha.Infrastructure.Repositories;
 using MaktabTaha.Infrastructure.Repositories.baseEntities;
+using MaktabTaha.Infrastructure.Repositories.BaseEntities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -76,6 +77,7 @@ namespace MaktabTaha.Infrastructure
             services.AddTransient<ICaseDonorHelpsOnvaniRepository, CaseDonorHelpsOnvaniRepository>();
             services.AddTransient<ILifePensionRepository, LifePensionRepository>();
             services.AddTransient<ILifePensionPayRepository, LifePensionPayRepository>();
+            services.AddTransient<ITasvibStatusRepository, TasvibStatusRepository>();
 
 
 

@@ -133,6 +133,7 @@
     <Folder Include="Features\baseEntities\skill\Command\Delete\" />
     <Folder Include="Features\baseEntities\skill\Command\Update\" />
     <Folder Include="Features\baseEntities\skill\Query\Single\" />
+    <Folder Include="Features\baseEntities\tasvibStatus\Command\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Create\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Delete\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Update\" />
