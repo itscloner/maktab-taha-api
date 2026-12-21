@@ -197,26 +197,110 @@ namespace MaktabTaha.Infrastructure.Repositories
         {
             return await _context.CaseBNF
                                     .AsNoTracking()
-                                    .Where(x => x.CaseNumber == caseNumber)
-                                    .Select(x => new CaseMoshaverehSingleDTO
+                                    .Where(c => c.CaseNumber == caseNumber)
+                                    .Select(c => new {
+                                        Case = c,
+                                        Supervisor = c.CasePersons.Where(x => x.RelationId == 1)
+                                                                  .Select(x => x.Person)
+                                                                  .SingleOrDefault()
+                                    })
+                                    .Select(c => new CaseMoshaverehSingleDTO
                                     {
-                                        Id = x.Id,
-                                        SupervisorFirstName = x.CasePersons
-                                                                    .Where(x => x.RelationId == 1)
-                                                                    .Select(x => x.Person.FirstName).FirstOrDefault(),
-                                        SupervisorLastName = x.CasePersons
-                                                                    .Where(x => x.RelationId == 1)
-                                                                    .Select(x => x.Person.LastName).FirstOrDefault(),
-                                        SupervisorFullName = x.CasePersons
-                                                                    .Where(x => x.RelationId == 1)
-                                                                    .Select(x => x.Person.FirstName).FirstOrDefault() + " " + x.CasePersons
-                                                                    .Where(x => x.RelationId == 1)
-                                                                    .Select(x => x.Person.LastName).FirstOrDefault(),
+                                        Id = c.Case.Id,
+                                        SupervisorFirstName = c.Supervisor.FirstName,
+                                        SupervisorLastName = c.Supervisor.LastName,
+                                        SupervisorFullName = c.Supervisor.FirstName + " " + c.Supervisor.LastName,
 
-                                        HouseHeadStatusId = x.HouseHeadStatusId,
-                                        HouseHeadStatusName = x.HouseHeadStatus.Name,
-                                        CaseStageId = x.CaseStageId,
-                                        CaseStageName = x.CaseStage.CaseStageDesc
+                                        HouseHeadStatusId = c.Case.HouseHeadStatusId,
+                                        HouseHeadStatusName = c.Case.HouseHeadStatus.Name,
+                                        CaseStageId = c.Case.CaseStageId,
+                                        CaseStageName = c.Case.CaseStage.CaseStageDesc,
+
+                                        CaseNumber = c.Case.CaseNumber,
+                                        RequestId = c.Case.RequestId,
+                                        CaseTypeId = c.Case.CaseTypeId,
+                                        CaseTypeName = c.Case.CaseType.CaseTypeName,
+                                        PrivatenessStatusId = c.Case.PrivatenessStatusId,
+                                        PrivatenessStatusName = c.Case.PrivatenessStatus.PrivatenessStatusName,
+
+                                        ReferrerId = c.Case.ReferrerId,
+                                        ReferrerName = c.Case.Referrer.Firstname + " " + c.Case.Referrer.Lastname,
+                                        ProvinceId = c.Case.ProvinceId,
+                                        ProvinceName = c.Case.Province.ProvinceName,
+                                        CityId = c.Case.CityId,
+                                        CityName = c.Case.City.CityName,
+                                        AddressDesc = c.Case.AddressDesc,
+                                        PostalCode = c.Case.PostalCode,
+                                        AreaId = c.Case.AreaId,
+                                        AreaName = c.Case.Area.AreaName,
+                                        Latitude = c.Case.Latitude,
+                                        Longitude = c.Case.Longitude,
+                                        PhoneNumber = c.Case.PhoneNumber,
+                                        HomeNumber = c.Case.HomeNumber,
+                                        AccountName = c.Case.AccountName,
+                                        BankId = c.Case.BankId,
+                                        BankName = c.Case.Bank.BankName,
+                                        BankBranchCode = c.Case.BankBranchCode,
+                                        BankBranchName = c.Case.BankBranchName,
+                                        AccountNumber = c.Case.AccountNumber,
+                                        IBAN = c.Case.IBAN,
+                                        CardNumber = c.Case.CardNumber,
+
+                                        ActiveStatusName = c.Case.ActiveStatus.ToString(),
+
+                                        CaseDetailPersons = c.Case.CasePersons.Select(x => x.Person)
+                                            .Select(x => new CaseDetailPersons
+                                            {
+                                                NationalCode = x.NationalCode,
+                                                FirstName = x.FirstName,
+                                                LastName = x.LastName,
+                                                NickName = x.NickName,
+                                                FatherName = x.FatherName,
+                                                MotherName = x.MotherName,
+                                                Mobile = x.Mobile,
+                                                HomeNumber = x.HomeNumber,
+                                                GenderId = x.GenderId,
+                                                GenderName = x.Gender.GenderName,
+                                                BirthDate = x.BirthDate,
+                                                ShenasnamehNumber = x.ShenasnamehNumber,
+                                                ShenasnamehSeries = x.ShenasnamehSeries,
+                                                BirthProvinceId = x.BirthProvinceId,
+                                                BirthProvinceName = x.BirthProvince.ProvinceName,
+                                                BirthCityId = x.BirthCityId,
+                                                BirthCityName = x.BirthCity.CityName,
+                                                MaritalStatusId = x.MaritalStatusId,
+                                                MaritalStatusName = x.MaritalStatus.MaritalStatusName,
+                                                NationalityId = x.NationalityId,
+                                                NationalityName = x.Nationality.NationalityName,
+                                                ReligonId = x.ReligonId,
+                                                ReligonName = x.Religon.ReligonName,
+                                                JobId = x.JobId,
+                                                JobName = x.Job.JobName,
+                                                SkillId = x.SkillId,
+                                                SkillName = x.Skill.SkillName,
+                                                Interest = x.Interest,
+                                                Wish = x.Wish,
+                                                DependancyStatusId = x.DependancyStatusId,
+                                                DependencyStatusName = x.DependancyStatus.DependencyStatusName,
+                                                EducationLevelId = x.EducationLevelId,
+                                                EducationLevelName = x.EducationLevel.EducationLevelName,
+                                                EducationStatusId = x.EducationStatusId,
+                                                EducationStatusName = x.EducationStatus.EducationStatusName,
+                                                AverageScore = x.AverageScore,
+                                                OrphanStatusId = x.OrphanStatusId,
+                                                OrphanStatusName = x.OrphanStatus.OrphanStatusName,
+                                                Income = x.Income,
+                                                IncomeDesc = x.IncomeDesc,
+                                                PhysicalStatusId = x.PhysicalStatusId,
+                                                PhysicalStatusName = x.PhysicalStatus.PhysicalStatusName,
+                                                SicknessType = x.SicknessType,
+                                                EmploymentStatusId = x.EmploymentStatusId,
+                                                EmploymentStatusName = x.EmploymentStatus.EmploymentStatusName,
+                                                UnemploymentReasonId = x.UnemploymentReasonId,
+                                                UnemploymentStatusName = x.UnemploymentReason.UnemploymentReasonName,
+                                                SadatStatusId = x.SadatStatusId,
+                                                SadatStatusName = x.SadatStatus.CaseTypeName
+                                            }).ToList()
                                     })
                                     .FirstOrDefaultAsync();
         }
