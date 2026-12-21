@@ -1,6 +1,7 @@
 ﻿using MaktabTaha.Application.DTO_s.lifePension.List;
 using MaktabTaha.Application.DTO_s.lifePension.Search;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -43,21 +44,30 @@ namespace MaktabTaha.Infrastructure.Repositories
                                     x.LivePensionStatus == Filters.LifePensionStatusEnum.Value);
             }
 
-            if (Filters.StartDate.HasValue)
+
+            if (!string.IsNullOrWhiteSpace(Filters.StartDate))
             {
-                var startDate = Filters.StartDate.Value.Date;
+                var startDate = PersianDateHelper.Normalize(Filters.StartDate);
 
                 query = query.Where(x =>
-                    x.StartDate>= startDate);
+                    PersianDateHelper.Compare(x.StartDate, startDate) >= 0);
             }
 
-            if (Filters.FinishDate.HasValue)
+            if (!string.IsNullOrWhiteSpace(Filters.FinishDate))
             {
-                var finishDate = Filters.FinishDate.Value.Date.AddDays(1);
+                var finishDate = PersianDateHelper.Normalize(Filters.FinishDate);
 
                 query = query.Where(x =>
-                    x.FinishDate < finishDate);
+                    PersianDateHelper.Compare(x.FinishDate, finishDate) <= 0);
             }
+
+            //if (Filters.FinishDate.HasValue)
+            //{
+            //    var finishDate = Filters.FinishDate.Value.Date.AddDays(1);
+
+            //    query = query.Where(x =>
+            //        x.FinishDate <= finishDate);
+            //}
 
             return await query
                 .OrderByDescending(x => x.CreatedDate)

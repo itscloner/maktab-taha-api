@@ -14,7 +14,7 @@ namespace MaktabTaha.Application.DTO_s.lifePension.List
         public string SupervisorFullName { get; set; }
         public decimal PensionMoney { get; set; }
         public DateTime TasvibDate { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime FinishDate { get; set; }
+        public string StartDate { get; set; }
+        public string FinishDate { get; set; }
     }
 }

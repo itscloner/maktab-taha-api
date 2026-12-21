@@ -32,8 +32,14 @@ namespace MaktabTaha.Infrastructure.Mapping.lifePension
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Property(x => x.MonthlyMoneyAmount);
-            builder.Property(x => x.StartDate);
-            builder.Property(x => x.FinishDate);
+
+            builder.Property(x => x.StartDate)
+                .HasColumnType("varchar(10)")
+                .HasMaxLength(10);
+
+            builder.Property(x => x.FinishDate)
+                .HasColumnType("varchar(10)")
+                .HasMaxLength(10);
 
             builder.Property(x => x.LivePensionStatus)
                 .HasConversion(

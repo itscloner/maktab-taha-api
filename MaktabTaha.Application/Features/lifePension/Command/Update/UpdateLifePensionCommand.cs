@@ -8,7 +8,7 @@ namespace MaktabTaha.Application.Features.lifePension.Command.Update
     public class UpdateLifePensionCommand : IRequest<OperationResult<LifePension>>
     {
         public int Id { get; set; }
-        public DateTime? FinishDate { get; set; }
+        public string? FinishDate { get; set; }
         public LifePensionStatusEnum? LivePensionStatus { get; set; }
         public string? NotActiveReason { get; set; }
 

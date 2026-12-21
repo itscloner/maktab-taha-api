@@ -2,6 +2,7 @@
 using MaktabTaha.Application.DTO_s.lifePensionPay.List;
 using MaktabTaha.Application.DTO_s.lifePensionPay.Search;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -36,38 +37,45 @@ namespace MaktabTaha.Infrastructure.Repositories
 
             if (Filters.Year != null)
             {
-                query = query.Where(x => x.StartDate.Year != null &&
-                                    x.StartDate.Year == Filters.Year);
+                query = query.Where(x => PersianDateHelper.GetParts(x.StartDate).Year != null &&
+                                    PersianDateHelper.GetParts(x.StartDate).Year == Filters.Year);
             }
 
             if (Filters.Month != null)
             {
-                query = query.Where(x => x.StartDate.Month != null &&
-                                    x.StartDate.Month == Filters.Month);
+                query = query.Where(x => PersianDateHelper.GetParts(x.StartDate).Month != null &&
+                                    PersianDateHelper.GetParts(x.StartDate).Month == Filters.Month);
             }
 
-            return await query
+            return query
                 .OrderByDescending(x => x.CreatedDate)
                 .Select(x => new
                 {
                     LifePension = x,
+                    StartDate = x.StartDate, 
                     Supervisor = x.Case.CasePersons
-                                                .Where(x => x.RelationId == 1)
-                                                .Select(x => x.Person)
-                                                .SingleOrDefault()
+                        .Where(p => p.RelationId == 1)
+                        .Select(p => p.Person)
+                        .SingleOrDefault()
                 })
-                .Select(x => new LifePensionPayListDTO
+                .AsEnumerable()
+                .Select(x =>
                 {
-                    CaseNumber = x.LifePension.CaseNumber,
-                    SupervisorFirstName = x.Supervisor.FirstName,
-                    SupervisorLastName = x.Supervisor.LastName,
-                    SupervisorFullName = x.Supervisor.FirstName + " " + x.Supervisor.LastName,
-                    Money = x.LifePension.MonthlyMoneyAmount,
-                    Year = x.LifePension.StartDate.Year,
-                    Month = x.LifePension.StartDate.Month,
-                    Stage = x.LifePension.StartDate.Year * 100 + x.LifePension.StartDate.Month
+                    var date = PersianDateHelper.GetParts(x.StartDate);
 
-                }).ToListAsync();
+                    return new LifePensionPayListDTO
+                    {
+                        CaseNumber = x.LifePension.CaseNumber,
+                        SupervisorFirstName = x.Supervisor.FirstName,
+                        SupervisorLastName = x.Supervisor.LastName,
+                        SupervisorFullName = x.Supervisor.FirstName + " " + x.Supervisor.LastName,
+                        Money = x.LifePension.MonthlyMoneyAmount,
+                        Year = date.Year,
+                        Month = date.Month,
+                        Stage = date.Year * 100 + date.Month
+                    };
+                })
+                .ToList();
         }
 
         public async Task<List<LifePensionPay>> GetLifePensionPaysForNotPaid(int lifePensionId)

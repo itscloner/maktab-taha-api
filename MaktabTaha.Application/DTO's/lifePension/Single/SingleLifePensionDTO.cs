@@ -14,8 +14,8 @@ namespace MaktabTaha.Application.DTO_s.lifePension.Single
         public int TasvibId { get; set; }
         public string CaseNumber { get; set; }
         public decimal MonthlyMoneyAmount { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime FinishDate { get; set; }
+        public string StartDate { get; set; }
+        public string FinishDate { get; set; }
         public LifePensionStatusEnum LivePensionStatus { get; set; }
         public string LifePensionStatusName { get; set; }
         public string? NotActiveReason { get; set; }

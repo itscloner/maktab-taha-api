@@ -1,6 +1,7 @@
 ﻿using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using MediatR;
@@ -61,8 +62,13 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                         TasvibId = tasvib.Id,
                                         CaseNumber = tasvib.CaseNumber,
                                         MonthlyMoneyAmount = group.Sum(x => x.MoneyAmount),
-                                        StartDate = group.First().FromDate.Value,
-                                        FinishDate = group.First().ToDate.Value,
+                                        StartDate = PersianDateHelper.FromGregorianDateTime(
+                                            group.First().FromDate.Value
+                                        ),
+
+                                        FinishDate = PersianDateHelper.FromGregorianDateTime(
+                                            group.First().ToDate.Value
+                                        ),
                                         LivePensionStatus = LifePensionStatusEnum.Active,
                                     };
                                     await _lifePensionRepository.CreateNoSave(lifePension);
