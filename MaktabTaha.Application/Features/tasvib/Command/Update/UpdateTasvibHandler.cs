@@ -20,7 +20,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Update
         public async Task<OperationResult<UpdateTasvibDTO>> Handle(UpdateTasvibCommand request, CancellationToken cancellationToken)
         {
             var operation = new OperationResult<UpdateTasvibDTO>();
-            var tasvib = await _repository.FirstOrDefaultWith(request.CaseNumber);
+            var tasvib = await _repository.FirstOrDefaultWith(x => x.CaseNumber == request.CaseNumber);
             
             if (tasvib != null) return operation.Failure("فرم تصویب یافت نشد.");
             

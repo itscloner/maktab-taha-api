@@ -31,7 +31,7 @@ namespace MaktabTaha.Application.Features.moshavereh.Command.Create
             var caseDesc = await _caseRepository.FirstOrDefaultWithTrack(x => x.CaseNumber == request.CaseNumber);
             if (caseDesc == null) return operation.Failure("پرونده وجود ندارد");
 
-            if (caseDesc.CaseStageId == 2) return operation.Failure("ثبت مشاوره قبلا انجام شده است");
+            if (caseDesc.CaseStageId != 2) return operation.Failure("پرونده در مرحله مناسب برای ثبت مشاوره نیست");
 
             var mappedData = _mapper.Map<Moshavereh>(request);
 

@@ -32,7 +32,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Create
             var caseBnf = await _caseRepository.FirstOrDefaultWithTrack(x => x.CaseNumber == request.CaseNumber);
             if (caseBnf == null) return operation.Failure("پرونده‌ای وجود ندارد");
 
-            if (caseBnf.CaseStageId != 3) return operation.Failure("پرونده در مرحله تحقیق نمیباشد");
+            if (caseBnf.CaseStageId != 3) return operation.Failure("پرونده در مرحله مناسب برای ثبت تصویب نیست");
 
             var mappedData = _mapper.Map<Tasvib>(request);
 
@@ -65,7 +65,6 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Create
                     }
                     , cancellationToken);
 
-                caseBnf.CaseStageId = 4;
                 await _caseRepository.Update(caseBnf);
                 return operation.Succedded(mappedData);
             }

@@ -23,7 +23,7 @@ namespace MaktabTaha.Application.Features.caseDonorHelps.Command.Create
         public async Task<OperationResult<CaseDonorHelpsTasvib>> Handle(CreateCaseDonorHelpsForTasvibCommand request, CancellationToken cancellationToken)
         {
             var operation = new OperationResult<CaseDonorHelpsTasvib>();
-            var tasvib = await _tasvibRepository.FirstOrDefaultWith(request.CaseNumber);
+            var tasvib = await _tasvibRepository.FirstOrDefaultWith(x => x.CaseNumber == request.CaseNumber);
             if (tasvib == null) return operation.Failure("فرم تصویب یافت نشد");
 
             if (tasvib.Case.CaseStageId != 4) return operation.Failure("پرونده در مرحله تصویب نمی‌باشد");

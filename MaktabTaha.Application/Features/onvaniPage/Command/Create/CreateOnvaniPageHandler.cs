@@ -34,6 +34,7 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.Create
             //if (caseBnf.ActiveStatus != CaseActiveStatus.Active) return operation.Failure("پرونده فعال نمیباشد");
             if (caseBnf == null) return operation.Failure("پرونده موجود نمیباشد");
             if ((int)caseBnf.ActiveStatus != 1) return operation.Failure("پرونده فعال نمیباشد");
+            if (caseBnf.CaseStageId < 4) return operation.Failure("پرونده در مرحله تصویب نمیباشد و نمیتواند برگه عنوانی داشته باشد");
 
 
             var mappedData = _mapper.Map<OnvaniPage>(request);

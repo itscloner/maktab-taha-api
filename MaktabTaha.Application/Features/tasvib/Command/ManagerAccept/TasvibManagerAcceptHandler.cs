@@ -5,6 +5,7 @@ using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using MediatR;
+using OfficeOpenXml.Drawing.Slicer.Style;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,8 +31,10 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
         public async Task<OperationResult<Tasvib>> Handle(TasvibManagerAcceptCommand request, CancellationToken cancellationToken)
         {
             var operation = new OperationResult<Tasvib>();
-            var tasvib = await _tasvibRepository.FirstOrDefaultWithTrack(x => x.Id == request.Id);
+            var tasvib = await _tasvibRepository.FirstOrDefaultWith(x => x.Id == request.Id);
             if (tasvib == null) return operation.Failure("فرم تصویب یافت نشد");
+            if (tasvib.ManagerTasvibStatusId != 1) return operation.Failure("فرم تصویب قبلا توسط مدیر تایید شده است");
+
 
             var helps = await _caseDonorHelpsTasvibRepository.GetHelpsForManagerTasvib(request.Id);
 
@@ -40,8 +43,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                 await _unitOfWork.ExecuteInTransactionAsync(
                     async ct =>
                     {
-                        if (tasvib.ManagerTasvibStatusId == 1)
-                        {
+                        
                             var groupedHelps = helps.GroupBy(x => x.RequestTypeId);
                             foreach(var group in groupedHelps)
                             {
@@ -75,9 +77,9 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
 
                                 }
                             }
-                        }
+                        
                         tasvib.ManagerTasvibStatusId = request.ManagerTasvibStatusId;
-
+                        tasvib.Case.CaseStageId = 4;
                         await _unitOfWork.SaveChangesAsync(ct);
 
                     },

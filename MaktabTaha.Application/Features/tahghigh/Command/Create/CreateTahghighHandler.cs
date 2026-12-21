@@ -29,7 +29,7 @@ namespace MaktabTaha.Application.Features.tahghigh.Command.Create
         {
             var operation = new OperationResult<Tahghigh>();
             var caseBnf = await _caseRepository.SingleOrDefault(x => x.CaseNumber == request.CaseNumber);
-            if (caseBnf.CaseStageId != 2) return operation.Failure("ثبت تحقیق قبلا انجام شده است"); 
+            if (caseBnf.CaseStageId != 2) return operation.Failure("پرونده در مرحله مناسب برای ثبت تحقیق نیست");
 
             var mappedData = _mapper.Map<Tahghigh>(request);
 

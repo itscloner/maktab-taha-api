@@ -4,6 +4,7 @@ using MaktabTaha.Application.DTO_s.tasvib.TasvibDetails;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace MaktabTaha.Infrastructure.Repositories
 {
@@ -15,11 +16,11 @@ namespace MaktabTaha.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<Tasvib> FirstOrDefaultWith(string caseNumber)
+        public async Task<Tasvib> FirstOrDefaultWith(Expression<Func<Tasvib, bool>> expression)
         {
             return await _context.Tasvib
                 .Include(x => x.Case)
-                .FirstOrDefaultAsync(x => x.CaseNumber == caseNumber);
+                .FirstOrDefaultAsync(expression);
         }
 
 

@@ -31,7 +31,7 @@ namespace MaktabTaha.Application.Features.caseDonorHelps.Command.Update
             var caseDonorHelps = await _caseDonorHelpsRepository.FirstOrDefault(x => x.Id == request.Id);
             if (caseDonorHelps == null) return operation.Failure("کمک پرونده یافت نشد");
 
-            var tasvib = await _tasvibRepository.FirstOrDefaultWith(request.CaseNumber);
+            var tasvib = await _tasvibRepository.FirstOrDefaultWith(x => x.CaseNumber == request.CaseNumber);
             if (tasvib == null) return operation.Failure("فرم تصویب یافت نشد");
 
             if (tasvib.Case.CaseStageId != 4) return operation.Failure("پرونده در مرحله تصویب نمی‌باشد");
