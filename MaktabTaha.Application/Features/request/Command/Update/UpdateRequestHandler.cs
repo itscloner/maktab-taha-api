@@ -28,6 +28,8 @@ namespace MaktabTaha.Application.Features.request.Command.Update
 
             var initialRequest = await _repository.FirstOrDefault(x => x.Id == request.Id);
             if (initialRequest == null) return operation.Failure("درخواست اولیه موجود نمیباشد");
+            if (initialRequest.RequestStatusId == 3) return operation.Failure("درخواست اولیه بعد از تایید دیگر امکان ویرایش ندارد");
+
             _mapper.Map(request, initialRequest);
             await _repository.Update(initialRequest);
             return operation.Succedded(initialRequest);
