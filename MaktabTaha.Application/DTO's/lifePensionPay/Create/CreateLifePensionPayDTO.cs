@@ -3,7 +3,7 @@
     public class CreateLifePensionPayDTO
     {
         public int LifePensionId { get; set; }
-        public DateTime PayDate { get; set; }
+        public string PayDate { get; set; }
         public string CaseNumber { get; set; }
         public decimal Money { get; set; }
         public int Year { get; set; }

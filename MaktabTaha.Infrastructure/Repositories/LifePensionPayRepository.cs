@@ -23,6 +23,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .Where(x => x.LivePensionStatus == LifePensionStatusEnum.Active)
                 .AsNoTracking();
 
+
             if (Filters.CaseNumberFrom != null)
             {
                 query = query.Where(x => x.CaseNumber != null &&
@@ -35,24 +36,21 @@ namespace MaktabTaha.Infrastructure.Repositories
                                     Filters.CaseNumberTo >= Convert.ToInt32(x.CaseNumber));
             }
 
-            if (Filters.Year != null)
-            {
-                query = query.Where(x => PersianDateHelper.GetParts(x.StartDate).Year != null &&
-                                    PersianDateHelper.GetParts(x.StartDate).Year == Filters.Year);
-            }
 
-            if (Filters.Month != null)
-            {
-                query = query.Where(x => PersianDateHelper.GetParts(x.StartDate).Month != null &&
-                                    PersianDateHelper.GetParts(x.StartDate).Month == Filters.Month);
-            }
+
+            var stage = $"{Filters.Year:0000}/{Filters.Month:00}";
+
+            query = query.Where(x =>
+                string.Compare(x.StartDate.Substring(0, 7), stage) <= 0 &&
+                string.Compare(x.FinishDate.Substring(0, 7), stage) >= 0
+            );
+        
 
             return query
                 .OrderByDescending(x => x.CreatedDate)
                 .Select(x => new
                 {
                     LifePension = x,
-                    StartDate = x.StartDate, 
                     Supervisor = x.Case.CasePersons
                         .Where(p => p.RelationId == 1)
                         .Select(p => p.Person)
@@ -61,7 +59,6 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .AsEnumerable()
                 .Select(x =>
                 {
-                    var date = PersianDateHelper.GetParts(x.StartDate);
 
                     return new LifePensionPayListDTO
                     {
@@ -70,9 +67,9 @@ namespace MaktabTaha.Infrastructure.Repositories
                         SupervisorLastName = x.Supervisor.LastName,
                         SupervisorFullName = x.Supervisor.FirstName + " " + x.Supervisor.LastName,
                         Money = x.LifePension.MonthlyMoneyAmount,
-                        Year = date.Year,
-                        Month = date.Month,
-                        Stage = date.Year * 100 + date.Month
+                        Year = Filters.Year,
+                        Month = Filters.Month,
+                        Stage = Filters.Year * 100 + Filters.Month
                     };
                 })
                 .ToList();

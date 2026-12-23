@@ -16,7 +16,9 @@ namespace MaktabTaha.Infrastructure.Mapping.lifePensionPay
                 .HasForeignKey(x => x.LifePensionId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            builder.Property(x => x.PayDate);
+            builder.Property(x => x.PayDate)
+                .HasColumnType("varchar(10)")
+                .HasMaxLength(10);
 
             builder.Property(x => x.CaseNumber);
             builder.HasOne(x => x.Case)

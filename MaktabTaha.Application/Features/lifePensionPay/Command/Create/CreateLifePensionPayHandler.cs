@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
 using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using MediatR;
@@ -21,7 +22,6 @@ namespace MaktabTaha.Application.Features.lifePensionPay.Command.Create
         public async Task<OperationResult<bool>> Handle(CreateLifePensionPayCommand request, CancellationToken cancellationToken)
         {
             var operation = new OperationResult<bool>();
-            var currentStage = DateTime.Now.Year * 100 + DateTime.Now.Month;
             var requestCount = request.CreateList.Count;
             var paidCount = 0;
 
@@ -31,13 +31,13 @@ namespace MaktabTaha.Application.Features.lifePensionPay.Command.Create
                 var lifePensionPays = await _LifePensionPayRepository.GetLifePensionPaysForNotPaid(item.LifePensionId);
                 var PaidLifePension = lifePensionPays.Any(x => x.Stage == item.Stage);
 
-                if ((item.Stage == currentStage) && lifePension.LivePensionStatus == LifePensionStatusEnum.Active && !PaidLifePension)
+                if (lifePension.LivePensionStatus == LifePensionStatusEnum.Active && !PaidLifePension)
                 {
                     
                     var lifePensionPay = new LifePensionPay
                     {
                         LifePensionId = item.LifePensionId,
-                        PayDate = DateTime.Now,
+                        PayDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
                         CaseNumber = item.CaseNumber,
                         MonthlyMoneyAmount = item.Money,
                         Year = item.Year,

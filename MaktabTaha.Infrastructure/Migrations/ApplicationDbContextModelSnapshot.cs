@@ -1632,8 +1632,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<decimal>("MonthlyMoneyAmount")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("PayDate")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("PayDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<int>("Stage")
                         .HasColumnType("int");

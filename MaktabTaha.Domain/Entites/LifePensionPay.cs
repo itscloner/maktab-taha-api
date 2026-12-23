@@ -8,7 +8,7 @@ namespace MaktabTaha.Domain.Entites
         // Id این جدول شماره مستمری پرداخت است
         public int LifePensionId { get; set; } // شماره مستمری
         public LifePension LifePension { get; set; }
-        public DateTime PayDate { get; set; }
+        public string PayDate { get; set; }
         public string CaseNumber { get; set; }
         public Case Case { get; set; }
         public decimal MonthlyMoneyAmount { get; set; }
