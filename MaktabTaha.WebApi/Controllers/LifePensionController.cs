@@ -1,8 +1,10 @@
 ﻿using MaktabTaha.Application.DTO_s.lifePension.Search;
 using MaktabTaha.Application.DTO_s.tahghigh.Search;
+using MaktabTaha.Application.Features.lifePension.Command.Delete;
 using MaktabTaha.Application.Features.lifePension.Command.Update;
 using MaktabTaha.Application.Features.lifePension.Query.List;
 using MaktabTaha.Application.Features.lifePension.Query.Single;
+using MaktabTaha.Application.Features.lifePensionPay.Command.Delete;
 using MaktabTaha.Application.Features.tahghigh.Query.List;
 using MaktabTaha.Application.Features.tahghigh.Query.Single;
 using MaktabTaha.Application.Features.tasvib.Command.Update;
@@ -35,6 +37,13 @@ namespace MaktabTaha.WebApi.Controllers
         public async Task<IActionResult> GetSingleLifePension(int id)
         {
             return Ok(await Mediator.Send(new GetSingleLifePensionCommand { Id = id }));
+        }
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteLifePension(int id)
+        {
+            return Ok(await Mediator.Send(new DeleteLifePensionCommand { Id = id }));
         }
     }
 }

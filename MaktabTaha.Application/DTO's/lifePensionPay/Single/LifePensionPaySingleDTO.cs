@@ -1,12 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MaktabTaha.Domain.Entites;
 
 namespace MaktabTaha.Application.DTO_s.lifePensionPay.Single
 {
-    internal class LifePensionPaySingleDTO
+    public class LifePensionPaySingleDTO
     {
+        public int Id { get; set; }
+        public int LifePensionId { get; set; } // شماره مستمری
+        public string PayDate { get; set; }
+        public string CaseNumber { get; set; }
+        public decimal MonthlyMoneyAmount { get; set; }
+        public int Year { get; set; }
+        public int Month { get; set; }
+        public int Stage { get; set; }
+
     }
 }

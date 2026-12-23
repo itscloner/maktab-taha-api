@@ -10,6 +10,7 @@ using MaktabTaha.Application.DTO_s.casePerson.List;
 using MaktabTaha.Application.DTO_s.casePerson.Single;
 using MaktabTaha.Application.DTO_s.donor.Single;
 using MaktabTaha.Application.DTO_s.lifePension.Single;
+using MaktabTaha.Application.DTO_s.lifePensionPay.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Update;
 using MaktabTaha.Application.DTO_s.onvaniPage.SingleForTasvib;
@@ -40,6 +41,7 @@ using MaktabTaha.Application.Features.casePerson.Command.Update;
 using MaktabTaha.Application.Features.donor.Command.Create;
 using MaktabTaha.Application.Features.donor.Command.Update;
 using MaktabTaha.Application.Features.lifePension.Command.Update;
+using MaktabTaha.Application.Features.lifePensionPay.Command.Update;
 using MaktabTaha.Application.Features.moshavereh.Command.Create;
 using MaktabTaha.Application.Features.moshavereh.Command.Update;
 using MaktabTaha.Application.Features.onvaniPage.Command.Approve;
@@ -432,6 +434,11 @@ namespace MaktabTaha.Application.Profiles
                             : "غیرفعال"
                     )
                 );
+
+
+            //LifePensionPay
+            CreateMap<LifePensionPay, LifePensionPaySingleDTO>();
+            CreateMap<UpdateLifePensionPayCommand, LifePensionPay>();
         }
     }
 }
