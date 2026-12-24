@@ -10,6 +10,7 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.Single
     public class CaseMoshaverehSingleDTO
     {
         public int Id { get; set; }
+        public int SupervisorId { get; set; }
         public string SupervisorFirstName { get; set; }
         public string SupervisorLastName { get; set; }
         public string SupervisorFullName { get; set; }

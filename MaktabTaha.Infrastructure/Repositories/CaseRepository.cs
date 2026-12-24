@@ -63,6 +63,7 @@ namespace MaktabTaha.Infrastructure.Repositories
 
                     CaseDetailPersons = c.CasePersons.Select(x => x.Person).Select(x => new CaseDetailPersons
                     {
+                        Id = x.Id,
                         NationalCode = x.NationalCode,
                         FirstName = x.FirstName,
                         LastName = x.LastName,
@@ -207,6 +208,7 @@ namespace MaktabTaha.Infrastructure.Repositories
                                     .Select(c => new CaseMoshaverehSingleDTO
                                     {
                                         Id = c.Case.Id,
+                                        SupervisorId = c.Supervisor.Id,
                                         SupervisorFirstName = c.Supervisor.FirstName,
                                         SupervisorLastName = c.Supervisor.LastName,
                                         SupervisorFullName = c.Supervisor.FirstName + " " + c.Supervisor.LastName,
