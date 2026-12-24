@@ -1,5 +1,9 @@
-﻿using MaktabTaha.Application.Features.medicalPension.Command.Delete;
+﻿using MaktabTaha.Application.DTO_s.medicalPension.Search;
+using MaktabTaha.Application.Features.lifePension.Query.Single;
+using MaktabTaha.Application.Features.medicalPension.Command.Delete;
 using MaktabTaha.Application.Features.medicalPension.Command.Update;
+using MaktabTaha.Application.Features.medicalPension.Query.List;
+using MaktabTaha.Application.Features.medicalPension.Query.Single;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MaktabTaha.WebApi.Controllers
@@ -24,5 +28,18 @@ namespace MaktabTaha.WebApi.Controllers
         {
             return Ok(await Mediator.Send(new DeleteMedicalPensionCommand { Id = id }));
         }
+
+        [HttpGet("List")]
+        public async Task<IActionResult> GetAllMedicalPensions([FromQuery] SearchMedicalPensionDTO filters)
+        {
+            return Ok(await Mediator.Send(new GetSearchMedicalPensionListCommand { Filters = filters }));
+        }
+
+        [HttpGet("by-id/{id}")]
+        public async Task<IActionResult> GetSingleMedicalPension(int id)
+        {
+            return Ok(await Mediator.Send(new GetSingleMedicalPensionCommand { Id = id }));
+        }
+
     }
 }

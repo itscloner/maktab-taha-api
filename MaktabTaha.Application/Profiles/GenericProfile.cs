@@ -11,6 +11,8 @@ using MaktabTaha.Application.DTO_s.casePerson.Single;
 using MaktabTaha.Application.DTO_s.donor.Single;
 using MaktabTaha.Application.DTO_s.lifePension.Single;
 using MaktabTaha.Application.DTO_s.lifePensionPay.Single;
+using MaktabTaha.Application.DTO_s.medicalPension.List;
+using MaktabTaha.Application.DTO_s.medicalPension.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Single;
 using MaktabTaha.Application.DTO_s.Moshavereh.Update;
 using MaktabTaha.Application.DTO_s.onvaniPage.SingleForTasvib;
@@ -444,7 +446,15 @@ namespace MaktabTaha.Application.Profiles
 
             // MedicalPension
             CreateMap<UpdateMedicalPensionCommand, MedicalPension>();
-
+            CreateMap<MedicalPension, SingleMedicalPensionDTO>()
+                .ForMember(
+                    dest => dest.MedicalPensionStatus,
+                    opt => opt.MapFrom(src =>
+                        src.MedicalPensionStatus == MedicalPensionStatusEnum.Active
+                            ? "فعال"
+                            : "غیرفعال"
+                    )
+                );
         }
     }
 }
