@@ -42,6 +42,7 @@ using MaktabTaha.Application.Features.donor.Command.Create;
 using MaktabTaha.Application.Features.donor.Command.Update;
 using MaktabTaha.Application.Features.lifePension.Command.Update;
 using MaktabTaha.Application.Features.lifePensionPay.Command.Update;
+using MaktabTaha.Application.Features.medicalPension.Command.Update;
 using MaktabTaha.Application.Features.moshavereh.Command.Create;
 using MaktabTaha.Application.Features.moshavereh.Command.Update;
 using MaktabTaha.Application.Features.onvaniPage.Command.Approve;
@@ -439,6 +440,11 @@ namespace MaktabTaha.Application.Profiles
             //LifePensionPay
             CreateMap<LifePensionPay, LifePensionPaySingleDTO>();
             CreateMap<UpdateLifePensionPayCommand, LifePensionPay>();
+
+
+            // MedicalPension
+            CreateMap<UpdateMedicalPensionCommand, MedicalPension>();
+
         }
     }
 }
