@@ -24,5 +24,13 @@ namespace MaktabTaha.Infrastructure.Repositories
                 .Where(x => x.OnvaniPageId == id)
                 .ToListAsync();
         }
+
+        public async Task<List<CaseDonorHelpsOnvani>> GetHelpsForManagerOnvani(int OnvaniPageId)
+        {
+            return await _context.CaseDonorHelpsOnvani
+            .Where(x => x.OnvaniPageId == OnvaniPageId)
+            .AsNoTracking()
+            .ToListAsync();
+        }
     }
 }

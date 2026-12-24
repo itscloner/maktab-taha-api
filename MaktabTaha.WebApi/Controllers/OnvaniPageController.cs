@@ -35,7 +35,7 @@ namespace MaktabTaha.WebApi.Controllers
             return Ok(await Mediator.Send(command));
         }
 
-        [HttpPost("Manager-Accept")]
+        [HttpPost("Manager-Accept/MedicalPension")]
         public async Task<IActionResult> ManagerAcceptOnvaniPage(OnvaniPageManagerAcceptCommand command)
         {
             return Ok(await Mediator.Send(command));

@@ -9,6 +9,7 @@ using OfficeOpenXml.Drawing.Slicer.Style;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -20,12 +21,14 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
         private readonly ILifePensionRepository _lifePensionRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICaseDonorHelpsTasvibRepository _caseDonorHelpsTasvibRepository;
-        public TasvibManagerAcceptHandler(ITasvibRepository tasvibRepository, ILifePensionRepository lifePensionRepository, IUnitOfWork unitOfWork, ICaseDonorHelpsTasvibRepository caseDonorHelpsTasvibRepository)
+        private readonly IMedicalPensionRepository _medicalPensionRepository;
+        public TasvibManagerAcceptHandler(ITasvibRepository tasvibRepository, ILifePensionRepository lifePensionRepository, IUnitOfWork unitOfWork, ICaseDonorHelpsTasvibRepository caseDonorHelpsTasvibRepository, IMedicalPensionRepository medicalPensionRepository)
         {
             _tasvibRepository = tasvibRepository;
             _lifePensionRepository = lifePensionRepository;
             _unitOfWork = unitOfWork;
             _caseDonorHelpsTasvibRepository = caseDonorHelpsTasvibRepository;
+            _medicalPensionRepository = medicalPensionRepository;
         }
 
         public async Task<OperationResult<Tasvib>> Handle(TasvibManagerAcceptCommand request, CancellationToken cancellationToken)
@@ -58,7 +61,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                     }
 
 
-                                    var lifePension = new LifePension
+                                var lifePension = new LifePension
                                     {
                                         TasvibDate = tasvib.TasvibDate,
                                         TasvibId = tasvib.Id,
@@ -76,6 +79,28 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                     await _lifePensionRepository.CreateNoSave(lifePension);
 
                                 }
+
+                                else if (group.Key == 2) // مستمری درمان
+                                {
+
+                                    var medicalPension = new MedicalPension
+                                    {
+                                        ApproveDate = PersianDateHelper.FromGregorianDateTime(tasvib.TasvibDate),
+                                        TasvibId = tasvib.Id,
+                                        CaseNumber = tasvib.CaseNumber,
+                                        MonthlyMoneyAmount = group.Sum(x => x.MoneyAmount),
+                                        StartDate = PersianDateHelper.FromGregorianDateTime(
+                                            group.First().FromDate.Value
+                                        ),
+
+                                        FinishDate = PersianDateHelper.FromGregorianDateTime(
+                                            group.First().ToDate.Value
+                                        ),
+                                        MedicalPensionStatus = MedicalPensionStatusEnum.Active
+                                    };
+                                    await _medicalPensionRepository.CreateNoSave(medicalPension);
+                                }
+
                             }
                         
                         tasvib.ManagerTasvibStatusId = request.ManagerTasvibStatusId;

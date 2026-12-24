@@ -60,7 +60,7 @@ namespace MaktabTaha.WebApi.Controllers
             return Ok(await Mediator.Send(new GetTasvibDetailsCommand { Id = id }));
         }
 
-        [HttpPost("ManagerAccept-LifePension")]
+        [HttpPost("ManagerAccept/LifePension-MedicalPension")]
         public async Task<IActionResult> ManagerAcceptLifePension(TasvibManagerAcceptCommand command)
         {
             return Ok(await Mediator.Send(command));

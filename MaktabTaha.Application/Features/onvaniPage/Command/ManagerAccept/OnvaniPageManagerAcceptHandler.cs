@@ -1,39 +1,90 @@
 ﻿using AutoMapper;
 using MaktabTaha.Application.Helpers;
+using MaktabTaha.Application.Interfaces;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
+using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
 {
     public class OnvaniPageManagerAcceptHandler : IRequestHandler<OnvaniPageManagerAcceptCommand, OperationResult<OnvaniPage>>
     {
-        private readonly IOnvaniPageRepository _repository;
+        private readonly IOnvaniPageRepository _onvaniPageRepository;
         private readonly IMapper _mapper;
+        private readonly IMedicalPensionRepository _medicalPensionRepository;
+        private readonly ICaseDonorHelpsOnvaniRepository _caseDonorHelpsOnvaniRepository;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public OnvaniPageManagerAcceptHandler(IOnvaniPageRepository repository, IMapper mapper)
+        public OnvaniPageManagerAcceptHandler(IOnvaniPageRepository repository, IMapper mapper, IMedicalPensionRepository medicalPensionRepository, ICaseDonorHelpsOnvaniRepository caseDonorHelpsOnvaniRepository, IUnitOfWork unitOfWork)
         {
-            _repository = repository;
+            _onvaniPageRepository = repository;
             _mapper = mapper;
+            _medicalPensionRepository = medicalPensionRepository;
+            _caseDonorHelpsOnvaniRepository = caseDonorHelpsOnvaniRepository;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<OperationResult<OnvaniPage>> Handle(OnvaniPageManagerAcceptCommand request, CancellationToken cancellationToken)
         {
             var operation = new OperationResult<OnvaniPage>();
-            var onvaniPage = await _repository.FirstOrDefaultWithTrack(x => x.Id == request.Id);
+            var onvaniPage = await _onvaniPageRepository.FirstOrDefaultWithTrack(x => x.Id == request.Id);
             if (onvaniPage == null) return operation.Failure("برگه عنوانی یافت نشد");
-
             if (onvaniPage.ManagerTasvibStatusId == 2) return operation.Failure("برگه عنوانی توسط مدیر تایید شده است");
+            if (onvaniPage.TasvibStatusId != 2) return operation.Failure("برگه عنوانی تصویب نشده است و نمیتواند تایید مدیر شود");
 
-            _mapper.Map(request, onvaniPage);
-            await _repository.SaveChanges();
-            return operation.Succedded(onvaniPage);
+
+
+            var helps = await _caseDonorHelpsOnvaniRepository.GetHelpsForManagerOnvani(request.Id);
+
+            try
+            {
+                await _unitOfWork.ExecuteInTransactionAsync(
+                    async ct =>
+                    {
+                        var groupedHelps = helps.GroupBy(x => x.RequestTypeId);
+                        foreach (var group in groupedHelps)
+                        {
+                            if (group.Key == 2) // مستمری درمان
+                            {
+
+                                var medicalPension = new MedicalPension
+                                {
+                                    ApproveDate = PersianDateHelper.FromGregorianDateTime(onvaniPage.RequestDate),
+                                    OnvaniPageId = onvaniPage.Id,
+                                    CaseNumber = onvaniPage.CaseNumber,
+                                    MonthlyMoneyAmount = group.Sum(x => x.MoneyAmount),
+                                    StartDate = PersianDateHelper.FromGregorianDateTime(
+                                        group.First().FromDate.Value
+                                    ),
+
+                                    FinishDate = PersianDateHelper.FromGregorianDateTime(
+                                        group.First().ToDate.Value
+                                    ),
+                                    MedicalPensionStatus = MedicalPensionStatusEnum.Active
+                                };
+                                await _medicalPensionRepository.CreateNoSave(medicalPension);
+                            }
+                        }
+
+                        onvaniPage.ManagerTasvibStatusId = request.ManagerTasvibStatusId;
+                        await _unitOfWork.SaveChangesAsync(ct);
+                    },
+                    cancellationToken);
+
+                return operation.Succedded(onvaniPage);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return operation.Failure("خطا در ثبت تایید مدیر در برگه عنوانی و کمک های مربوط به آن پرونده. هیچ یک از عملیات ها انجام نمیشوند " + ex.Message);
+
+            }
+
         }
     }
 }

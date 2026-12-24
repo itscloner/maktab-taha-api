@@ -10,6 +10,8 @@ namespace MaktabTaha.Application.Interfaces.Repositories
     public interface ICaseDonorHelpsOnvaniRepository : IGenericRepository<int, CaseDonorHelpsOnvani>
     {
         Task<List<CaseDonorHelpsOnvani>> GetAllCaseHelpsOnvani(int id);
+        Task<List<CaseDonorHelpsOnvani>> GetHelpsForManagerOnvani(int OnvaniPageId);
+
 
     }
 }
