@@ -21,10 +21,9 @@ namespace MaktabTaha.Application.Features.baseEntities.attachment.Query.List
         {
             var operation = new OperationResult<List<AttachmentListDTO>>();
 
-            var Attachments = await _repository.List();
+            var Attachments = await _repository.SearchAttachmentList(request.Filters);
 
-            var mappedData = _mapper.Map<List<AttachmentListDTO>>(Attachments);
-            return operation.Succedded(mappedData);
+            return operation.Succedded(Attachments);
         }
     }
 }

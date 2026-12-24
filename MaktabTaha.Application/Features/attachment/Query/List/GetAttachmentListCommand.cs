@@ -1,4 +1,5 @@
 ﻿using MaktabTaha.Application.DTO_s.attachment.List;
+using MaktabTaha.Application.DTO_s.attachment.Search;
 using MaktabTaha.Application.Helpers;
 using MediatR;
 using System;
@@ -11,5 +12,6 @@ namespace MaktabTaha.Application.Features.attachment.Query.List
 {
     public class GetAttachmentListCommand : IRequest<OperationResult<List<AttachmentListDTO>>>
     {
+        public SearchAttachmentDTO Filters { get; set; }
     }
 }

@@ -1,8 +1,11 @@
-﻿using MaktabTaha.Application.Features.attachment.Command.Create;
+﻿using MaktabTaha.Application.DTO_s.attachment.Search;
+using MaktabTaha.Application.DTO_s.caseDesc.Search;
+using MaktabTaha.Application.Features.attachment.Command.Create;
 using MaktabTaha.Application.Features.attachment.Command.Delete;
 using MaktabTaha.Application.Features.attachment.Command.Update;
 using MaktabTaha.Application.Features.attachment.Query.List;
 using MaktabTaha.Application.Features.attachment.Query.Single;
+using MaktabTaha.Application.Features.caseDesc.Query.List;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MaktabTaha.WebApi.Controllers
@@ -19,11 +22,11 @@ namespace MaktabTaha.WebApi.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> AttachmentList()
+        public async Task<IActionResult> AttachmentList([FromQuery] SearchAttachmentDTO filters)
         {
-            var result = await Mediator.Send(new GetAttachmentListCommand());
-            return Ok(result);
+            return Ok(await Mediator.Send(new GetAttachmentListCommand { Filters = filters }));
         }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetAttachmentById(int id)
         {
