@@ -78,6 +78,7 @@ namespace MaktabTaha.Infrastructure
             services.AddTransient<ILifePensionRepository, LifePensionRepository>();
             services.AddTransient<ILifePensionPayRepository, LifePensionPayRepository>();
             services.AddTransient<ITasvibStatusRepository, TasvibStatusRepository>();
+            services.AddTransient<IMedicalPensionRepository, MedicalPensionRepository>();
 
 
 

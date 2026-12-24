@@ -56,6 +56,7 @@ namespace MaktabTaha.Infrastructure
         public DbSet<CaseDonorHelpsOnvani> CaseDonorHelpsOnvani { get; set; }
         public DbSet<LifePension> LifePension { get; set; }
         public DbSet<LifePensionPay> LifePensionPay { get; set; }
+        public DbSet<MedicalPension> MedicalPension { get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
