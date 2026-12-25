@@ -113,9 +113,11 @@ namespace MaktabTaha.Infrastructure.Repositories
                         UnemploymentStatusName = x.UnemploymentReason.UnemploymentReasonName,
                         SadatStatusId = x.SadatStatusId,
                         SadatStatusName = x.SadatStatus.CaseTypeName,
+                        RelationId = x.CasePersons.Where(c => c.PersonId == x.Id).Select(x => x.RelationId).FirstOrDefault(),
+                        RelationName = x.CasePersons.Where(c => c.PersonId == x.Id).Select(x => x.Relation.RelationName).FirstOrDefault()
 
                     }).ToList()
-                    
+
 
                 }).FirstOrDefaultAsync();
         }

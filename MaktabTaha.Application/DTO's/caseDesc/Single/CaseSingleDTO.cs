@@ -109,6 +109,9 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.Single
         // وضعیت سادات
         public int SadatStatusId { get; set; }
         public string SadatStatusName { get; set; }
+
+        public int RelationId { get; set; }
+        public string RelationName { get; set; }
     }
 
 }
