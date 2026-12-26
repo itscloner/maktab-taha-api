@@ -23,5 +23,8 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.List
         public int PrivatenessStatusId { get; set; }
         public string PrivatenessStatusName { get; set; }
 
+        public int CaseStageId { get; set; }
+        public string CaseStageDesc { get; set; }
+
     }
 }

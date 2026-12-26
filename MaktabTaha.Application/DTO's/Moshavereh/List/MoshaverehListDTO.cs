@@ -21,6 +21,10 @@ namespace MaktabTaha.Application.DTO_s.Moshavereh.List
         public string MoshaverLastName { get; set; }
         public string MoshaverFullName { get; set; }
 
+        public int CaseStageId { get; set; }
+        public string CaseStageDesc { get; set; }
+
+
 
     }
 }

@@ -31,7 +31,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         public async Task<List<MoshaverehListDTO>> SearchMoshaverehList(MoshaverehSearchDTO filters)
         {
             var query = _context.Moshavereh
-                .Where(x => x.Case.CaseStageId >= 2)
+                .Where(x => x.Case.CaseStageId == 2)
                 .AsNoTracking()
                 .AsQueryable();
 
@@ -85,7 +85,10 @@ namespace MaktabTaha.Infrastructure.Repositories
                     MoshaverIdea = x.Moshavereh.MoshaverIdea,
                     MoshaverFirstName = x.Moshavereh.Moshaver.Firstname,
                     MoshaverLastName = x.Moshavereh.Moshaver.Lastname,
-                    MoshaverFullName = x.Moshavereh.Moshaver.Firstname + " " + x.Moshavereh.Moshaver.Lastname
+                    MoshaverFullName = x.Moshavereh.Moshaver.Firstname + " " + x.Moshavereh.Moshaver.Lastname,
+
+                    CaseStageId = x.Moshavereh.Case.CaseStageId,
+                    CaseStageDesc = x.Moshavereh.Case.CaseStage.CaseStageDesc
                 }).ToListAsync();
         }
 

@@ -28,5 +28,9 @@ namespace MaktabTaha.Application.DTO_s.tahghigh.List
         public int MohagheghIdeaId { get; set; }
         public string MohagheghIdeaTitle { get; set; }
 
+        public int CaseStageId { get; set; }
+        public string CaseStageDesc { get; set; }
+
+
     }
 }

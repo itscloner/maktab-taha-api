@@ -23,5 +23,9 @@ namespace MaktabTaha.Application.DTO_s.tasvib.ListCaseOfTasvib
         //وضعیت تایید مدیر
         public int? ManagerTasvibStatusId { get; set; }
         public string ManagerTasvibStatusName { get; set; }
+
+        public int CaseStageId { get; set; }
+        public string CaseStageDesc { get; set; }
+
     }
 }

@@ -407,7 +407,10 @@ namespace MaktabTaha.Infrastructure.Repositories
                     CaseTypeName = x.Case.CaseType.CaseTypeName,
 
                     PrivatenessStatusId = x.Case.PrivatenessStatusId,
-                    PrivatenessStatusName = x.Case.PrivatenessStatus.PrivatenessStatusName
+                    PrivatenessStatusName = x.Case.PrivatenessStatus.PrivatenessStatusName,
+
+                    CaseStageId = x.Case.CaseStageId,
+                    CaseStageDesc = x.Case.CaseStage.CaseStageDesc
                 }).ToListAsync();
         }
     }

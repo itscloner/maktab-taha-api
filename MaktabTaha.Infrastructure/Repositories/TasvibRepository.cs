@@ -125,7 +125,10 @@ namespace MaktabTaha.Infrastructure.Repositories
                                 TasvibStatusId = x.TasvibStatusId,
                                 TasvibStatusName = x.TasvibStatus.Title,
                                 ManagerTasvibStatusId = x.ManagerTasvibStatusId,
-                                ManagerTasvibStatusName = x.ManagerTasvibStatus.Title
+                                ManagerTasvibStatusName = x.ManagerTasvibStatus.Title,
+
+                                CaseStageId = x.Case.CaseStageId,
+                                CaseStageDesc = x.Case.CaseStage.CaseStageDesc
 
                             }).ToListAsync();
 
