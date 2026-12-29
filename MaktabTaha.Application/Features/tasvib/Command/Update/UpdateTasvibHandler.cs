@@ -2,11 +2,12 @@
 using MaktabTaha.Application.DTO_s.tasvib.Update;
 using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Entites;
 using MediatR;
 
 namespace MaktabTaha.Application.Features.tasvib.Command.Update
 {
-    public class UpdateTasvibHandler : IRequestHandler<UpdateTasvibCommand, OperationResult<UpdateTasvibDTO>>
+    public class UpdateTasvibHandler : IRequestHandler<UpdateTasvibCommand, OperationResult<Tasvib>>
     {
         private readonly ITasvibRepository _repository;
         private readonly IMapper _mapper;
@@ -17,9 +18,9 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Update
             _mapper = mapper;
         }
 
-        public async Task<OperationResult<UpdateTasvibDTO>> Handle(UpdateTasvibCommand request, CancellationToken cancellationToken)
+        public async Task<OperationResult<Tasvib>> Handle(UpdateTasvibCommand request, CancellationToken cancellationToken)
         {
-            var operation = new OperationResult<UpdateTasvibDTO>();
+            var operation = new OperationResult<Tasvib>();
             var tasvib = await _repository.FirstOrDefaultWith(x => x.CaseNumber == request.CaseNumber);
             
             if (tasvib == null) return operation.Failure("فرم تصویب یافت نشد.");
@@ -31,8 +32,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Update
             _mapper.Map(request, tasvib);
             await _repository.Update(tasvib);
 
-            var mappedData = _mapper.Map<UpdateTasvibDTO>(tasvib);
-            return operation.Succedded(mappedData);
+            return operation.Succedded(tasvib);
         }
     }
 }

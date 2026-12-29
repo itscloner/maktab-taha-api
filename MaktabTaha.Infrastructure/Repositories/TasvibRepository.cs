@@ -21,6 +21,7 @@ namespace MaktabTaha.Infrastructure.Repositories
         {
             return await _context.Tasvib
                 .Include(x => x.Case)
+                .OrderByDescending(x => x.TasvibDate)
                 .FirstOrDefaultAsync(expression);
         }
 
