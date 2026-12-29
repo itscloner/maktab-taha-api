@@ -22,7 +22,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Update
             var operation = new OperationResult<UpdateTasvibDTO>();
             var tasvib = await _repository.FirstOrDefaultWith(x => x.CaseNumber == request.CaseNumber);
             
-            if (tasvib != null) return operation.Failure("فرم تصویب یافت نشد.");
+            if (tasvib == null) return operation.Failure("فرم تصویب یافت نشد.");
             
             if (tasvib.Case.CaseStageId != 4) return operation.Failure("پرونده در مرحله تصویب نمی‌باشد");
 
