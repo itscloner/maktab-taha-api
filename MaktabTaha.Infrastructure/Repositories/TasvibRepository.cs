@@ -3,6 +3,7 @@ using MaktabTaha.Application.DTO_s.tasvib.Search;
 using MaktabTaha.Application.DTO_s.tasvib.TasvibDetails;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
+using MaktabTaha.Domain.Entites.BaseEntities.Enums;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
@@ -76,7 +77,7 @@ namespace MaktabTaha.Infrastructure.Repositories
             // لیست پرونده های تصویب
 
             var query = _context.Tasvib
-                .Where(x => x.Case.CaseStageId == 4)
+                .Where(x => x.TasvibStatusId == 2)
                 .AsNoTracking();
 
             if (!string.IsNullOrWhiteSpace(filters.CaseNumber))
