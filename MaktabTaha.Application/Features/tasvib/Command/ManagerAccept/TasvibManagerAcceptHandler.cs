@@ -104,21 +104,21 @@ namespace MaktabTaha.Application.Features.tasvib.Command.ManagerAccept
                                     await _medicalPensionRepository.CreateNoSave(medicalPension);
                                 }
 
-                                else if (group.Key == 3)
-                                {
-                                    var medicalTemporary = new MedicalTemporary
-                                    {
-                                        TasvibId = tasvib.Id,
-                                        CaseNumber = tasvib.CaseNumber,
-                                        ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
-                                        MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
-                                        PatientNationalCode = group.SelectMany(x => x.Case.CasePersons.Select(x => x.Person.NationalCode)).FirstOrDefault(),
-                                        MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
-                                        MedicalTemporaryStatus = ActiveStatusEnum.Active,
-                                        MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
-                                    };
-                                    await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
-                                }
+                                //else if (group.Key == 3)
+                                //{
+                                //    var medicalTemporary = new MedicalTemporary
+                                //    {
+                                //        TasvibId = tasvib.Id,
+                                //        CaseNumber = tasvib.CaseNumber,
+                                //        ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
+                                //        MoneyAmount = group.Select(x => x.MoneyAmount).FirstOrDefault(),
+                                //        PatientNationalCode = group.SelectMany(x => x.Case.CasePersons.Select(x => x.Person.NationalCode)).FirstOrDefault(),
+                                //        MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
+                                //        MedicalTemporaryStatus = ActiveStatusEnum.Active,
+                                //        MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
+                                //    };
+                                //    await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
+                                //}
 
                             }
                         

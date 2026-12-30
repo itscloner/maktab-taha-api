@@ -70,22 +70,22 @@ namespace MaktabTaha.Application.Features.onvaniPage.Command.ManagerAccept
                                 await _medicalPensionRepository.CreateNoSave(medicalPension);
                             }
 
-                            if (group.Key == 3) // درمان مقطعی 
-                            {
-                                var medicalTemporary = new MedicalTemporary
-                                {
-                                    OnvaniPageId = onvaniPage.Id,
-                                    CaseNumber = onvaniPage.CaseNumber,
-                                    ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
-                                    MoneyAmount = group.Where(x => x.OnvaniPageId == onvaniPage.Id).Select(x => x.MoneyAmount).FirstOrDefault(),
-                                    PatientNationalCode = group.SelectMany(x => x.Case.CasePersons.Select(x => x.Person.NationalCode)).FirstOrDefault(),
-                                    MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
-                                    MedicalTemporaryStatus = ActiveStatusEnum.Active,
-                                    MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
+                            //if (group.Key == 3) // درمان مقطعی 
+                            //{
+                            //    var medicalTemporary = new MedicalTemporary
+                            //    {
+                            //        OnvaniPageId = onvaniPage.Id,
+                            //        CaseNumber = onvaniPage.CaseNumber,
+                            //        ApproveDate = PersianDateHelper.FromGregorianDateTime(DateTime.Now),
+                            //        MoneyAmount = group.Where(x => x.OnvaniPageId == onvaniPage.Id).Select(x => x.MoneyAmount).FirstOrDefault(),
+                            //        PatientNationalCode = group.SelectMany(x => x.Case.CasePersons.Select(x => x.Person.NationalCode)).FirstOrDefault(),
+                            //        MedicalCostTypesId = group.Select(x => x.MedicalCostTypesId).FirstOrDefault(),
+                            //        MedicalTemporaryStatus = ActiveStatusEnum.Active,
+                            //        MedicalTemporaryPayStatus = PayStatusEnum.WaitingPayment
 
-                                };
-                                await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
-                            }
+                            //    };
+                            //    await _medicalTemporaryRepository.CreateNoSave(medicalTemporary);
+                            //}
                         }
 
                         onvaniPage.ManagerTasvibStatusId = request.ManagerTasvibStatusId;

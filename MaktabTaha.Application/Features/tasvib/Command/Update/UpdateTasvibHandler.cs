@@ -25,7 +25,7 @@ namespace MaktabTaha.Application.Features.tasvib.Command.Update
             
             if (tasvib == null) return operation.Failure("فرم تصویب یافت نشد.");
             
-            if (tasvib.Case.CaseStageId != 4) return operation.Failure("پرونده در مرحله تصویب نمی‌باشد");
+            if (tasvib.Case.CaseStageId != 3) return operation.Failure("پرونده در مرحله مناسب نمی‌باشد");
 
             if (tasvib.ManagerTasvibStatusId == 2) return operation.Failure("این تصویب مورد تایید مدیر واقع شده است و امکان ویرایش ندارد.");
 
