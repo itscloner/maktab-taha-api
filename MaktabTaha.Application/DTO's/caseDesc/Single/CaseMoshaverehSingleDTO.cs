@@ -43,8 +43,8 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.Single
         public string AreaName { get; set; }
 
         //آدرس در نقشه
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
         public string PhoneNumber { get; set; }
         public string HomeNumber { get; set; }
 

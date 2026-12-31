@@ -54,12 +54,11 @@ namespace MaktabTaha.Application.Features.casePerson.Command.Create
 
             foreach (var item in request.PersonsInCase)
             {
-                var exists = await _repository.Exists(x => x.CaseId == request.CaseId
-                                                    && x.PersonId == item.PersonId);
+                var exists = await _repository.Exists(x => x.PersonId == item.PersonId);
 
                 if (exists)
                 {
-                    return operation.Failure("این شخص در این پرونده موجود است");
+                    return operation.Failure("این شخص در یک پرونده موجود است");
                 }
 
                 var casePerson = new CasePerson

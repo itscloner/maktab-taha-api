@@ -1147,7 +1147,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("CardNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1177,7 +1176,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("IBAN")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1187,10 +1185,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<double>("Latitude")
+                    b.Property<double?>("Latitude")
                         .HasColumnType("float");
 
-                    b.Property<double>("Longitude")
+                    b.Property<double?>("Longitude")
                         .HasColumnType("float");
 
                     b.Property<string>("PhoneNumber")
@@ -2152,21 +2150,17 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("HomeNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Income")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<decimal?>("Income")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("IncomeDesc")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Interest")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -2206,7 +2200,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("NickName")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -2223,17 +2216,14 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("ShenasnamehNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("ShenasnamehSeries")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("SicknessType")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -2247,7 +2237,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Wish")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -2268,6 +2257,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("JobId");
 
                     b.HasIndex("MaritalStatusId");
+
+                    b.HasIndex("NationalCode")
+                        .IsUnique();
 
                     b.HasIndex("NationalityId");
 

@@ -16,6 +16,8 @@ namespace MaktabTaha.Infrastructure.Mapping.person
         {
             builder.HasKey(x => x.Id);
             builder.Property(x => x.NationalCode).HasMaxLength(50);
+            builder.HasIndex(x => x.NationalCode).IsUnique();
+
             builder.Property(x => x.FirstName).HasMaxLength(50);
             builder.Property(x => x.LastName).HasMaxLength(50);
 

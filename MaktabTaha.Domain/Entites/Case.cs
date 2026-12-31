@@ -38,8 +38,8 @@ namespace MaktabTaha.Domain.Entites
         public Area Area { get; set; }
 
         //آدرس در نقشه
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
         public string PhoneNumber { get; set; }
         public string HomeNumber { get; set; }
 
@@ -50,8 +50,8 @@ namespace MaktabTaha.Domain.Entites
         public string BankBranchName { get; set; }
         public string BankBranchCode { get; set; }
         public string AccountNumber { get; set; }
-        public string IBAN { get; set; }
-        public string CardNumber { get; set; }
+        public string? IBAN { get; set; }
+        public string? CardNumber { get; set; }
         public List<Attachments> Attachments { get; set; }
 
         // اعضای تحت تکفل یا سرپرست

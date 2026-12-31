@@ -23,9 +23,7 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
         public string PostalCode { get; set; }
         public int AreaId { get; set; }
 
-        //آدرس در نقشه
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+
         public string PhoneNumber { get; set; }
         public string HomeNumber { get; set; }
 
@@ -35,8 +33,8 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
         public string BankBranchName { get; set; }
         public string BankBranchCode { get; set; }
         public string AccountNumber { get; set; }
-        public string IBAN { get; set; }
-        public string CardNumber { get; set; }
+        public string? IBAN { get; set; }
+        public string? CardNumber { get; set; }
 
         // مرحله پرونده
         public int CaseStageId { get; set; }

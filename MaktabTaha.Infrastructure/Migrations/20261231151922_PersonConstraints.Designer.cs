@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MaktabTaha.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261220124811_Changes")]
-    partial class Changes
+    [Migration("20261231151922_PersonConstraints")]
+    partial class PersonConstraints
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -45,9 +45,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int?>("CaseId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("CaseId1")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
@@ -69,13 +66,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int?>("PersonId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("PersonId1")
-                        .HasColumnType("int");
-
                     b.Property<int?>("TahghighId")
-                        .HasColumnType("int");
-
-                    b.Property<int?>("TahghighId1")
                         .HasColumnType("int");
 
                     b.Property<int?>("TasvibId")
@@ -88,8 +79,6 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.HasIndex("CaseId");
 
-                    b.HasIndex("CaseId1");
-
                     b.HasIndex("DonorId");
 
                     b.HasIndex("MoshaverehId");
@@ -98,11 +87,7 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.HasIndex("PersonId");
 
-                    b.HasIndex("PersonId1");
-
                     b.HasIndex("TahghighId");
-
-                    b.HasIndex("TahghighId1");
 
                     b.HasIndex("TasvibId");
 
@@ -692,6 +677,36 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.ToTable("MaritalStatus");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("MedicalCostTypesName")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MedicalCostTypes");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.BaseEntities.MohagheghIdea", b =>
                 {
                     b.Property<int>("Id")
@@ -1258,6 +1273,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("MedicalCostTypesId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("MoneyAmount")
                         .HasColumnType("decimal(18,2)");
 
@@ -1278,6 +1296,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("CaseNumber");
 
                     b.HasIndex("DonorId");
+
+                    b.HasIndex("MedicalCostTypesId");
 
                     b.HasIndex("OnvaniPageId");
 
@@ -1313,6 +1333,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("MedicalCostTypesId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("MoneyAmount")
                         .HasColumnType("decimal(18,2)");
 
@@ -1333,6 +1356,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("CaseNumber");
 
                     b.HasIndex("DonorId");
+
+                    b.HasIndex("MedicalCostTypesId");
 
                     b.HasIndex("RequestTypeId");
 
@@ -1355,14 +1380,14 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("DependancyStatusId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
-
-                    b.Property<int>("IsDependent")
-                        .HasColumnType("int");
 
                     b.Property<int>("PersonId")
                         .HasColumnType("int");
@@ -1376,6 +1401,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CaseId");
+
+                    b.HasIndex("DependancyStatusId");
 
                     b.HasIndex("PersonId");
 
@@ -1575,8 +1602,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime>("FinishDate")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("FinishDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
@@ -1595,8 +1624,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("StartDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<DateTime>("TasvibDate")
                         .HasColumnType("datetime2");
@@ -1646,8 +1677,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<decimal>("MonthlyMoneyAmount")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<DateTime>("PayDate")
-                        .HasColumnType("datetime2");
+                    b.Property<string>("PayDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<int>("Stage")
                         .HasColumnType("int");
@@ -1665,6 +1698,223 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("LifePensionId");
 
                     b.ToTable("LifePensionPay");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.MedicalPension", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ApproveDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("CaseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FinishDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("MedicalCostTypesId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MedicalPensionStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("MonthlyMoneyAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("NotActiveReason")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("OnvaniPageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StartDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int?>("TasvibId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseNumber");
+
+                    b.HasIndex("MedicalCostTypesId");
+
+                    b.HasIndex("OnvaniPageId");
+
+                    b.HasIndex("TasvibId");
+
+                    b.ToTable("MedicalPension");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.MedicalPensionPay", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CaseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MedicalPensionId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MonthlyMoneyAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("PayDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<int>("Stage")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseNumber");
+
+                    b.HasIndex("MedicalPensionId");
+
+                    b.ToTable("MedicalPensionPay");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.MedicalTemporary", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ApproveDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("BankCheck")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)");
+
+                    b.Property<string>("CaseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("MedicalCostTypesId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MedicalTemporaryPayStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MedicalTemporaryStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("MoneyAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("NotActiveReason")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("OnvaniPageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PatientNationalCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("PayDate")
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<string>("PayDescription")
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int?>("PayerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PeygiriNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("TasvibId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseNumber");
+
+                    b.HasIndex("MedicalCostTypesId");
+
+                    b.HasIndex("OnvaniPageId");
+
+                    b.HasIndex("PayerId");
+
+                    b.HasIndex("TasvibId");
+
+                    b.ToTable("MedicalTemporary");
                 });
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Moshavereh", b =>
@@ -1796,8 +2046,7 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.HasIndex("MoshaverId");
 
-                    b.HasIndex("RequestTypeId")
-                        .IsUnique();
+                    b.HasIndex("RequestTypeId");
 
                     b.HasIndex("TasvibStatusId");
 
@@ -1883,9 +2132,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("DependancyStatusId")
-                        .HasColumnType("int");
-
                     b.Property<int>("EducationLevelId")
                         .HasColumnType("int");
 
@@ -1909,21 +2155,17 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("HomeNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Income")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("IncomeDesc")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Interest")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1963,7 +2205,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("NickName")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1980,17 +2221,14 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("ShenasnamehNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("ShenasnamehSeries")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("SicknessType")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -2004,7 +2242,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Wish")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -2013,8 +2250,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("BirthCityId");
 
                     b.HasIndex("BirthProvinceId");
-
-                    b.HasIndex("DependancyStatusId");
 
                     b.HasIndex("EducationLevelId");
 
@@ -2027,6 +2262,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("JobId");
 
                     b.HasIndex("MaritalStatusId");
+
+                    b.HasIndex("NationalCode")
+                        .IsUnique();
 
                     b.HasIndex("NationalityId");
 
@@ -2421,16 +2659,12 @@ namespace MaktabTaha.Infrastructure.Migrations
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Attachments", b =>
                 {
                     b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("CaseId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("MaktabTaha.Domain.Entites.Case", null)
-                        .WithMany("Attachments")
-                        .HasForeignKey("CaseId1");
-
                     b.HasOne("MaktabTaha.Domain.Entites.Donor", "Donor")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("DonorId")
                         .OnDelete(DeleteBehavior.NoAction);
 
@@ -2439,30 +2673,22 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasForeignKey("MoshaverehId");
 
                     b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("OnvaniPageId")
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MaktabTaha.Domain.Entites.Person", "Person")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("PersonId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("MaktabTaha.Domain.Entites.Person", null)
-                        .WithMany("Attachments")
-                        .HasForeignKey("PersonId1");
-
                     b.HasOne("MaktabTaha.Domain.Entites.Tahghigh", "Tahghigh")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("TahghighId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.HasOne("MaktabTaha.Domain.Entites.Tahghigh", null)
-                        .WithMany("Attachments")
-                        .HasForeignKey("TahghighId1");
-
                     b.HasOne("MaktabTaha.Domain.Entites.Tasvib", "Tasvib")
-                        .WithMany()
+                        .WithMany("Attachments")
                         .HasForeignKey("TasvibId")
                         .OnDelete(DeleteBehavior.NoAction);
 
@@ -2590,6 +2816,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", "MedicalCostTypes")
+                        .WithMany()
+                        .HasForeignKey("MedicalCostTypesId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
                         .WithMany("CaseDonorHelpsOnvani")
                         .HasForeignKey("OnvaniPageId")
@@ -2605,6 +2836,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Case");
 
                     b.Navigation("Donor");
+
+                    b.Navigation("MedicalCostTypes");
 
                     b.Navigation("OnvaniPage");
 
@@ -2626,6 +2859,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", "MedicalCostTypes")
+                        .WithMany()
+                        .HasForeignKey("MedicalCostTypesId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.RequestType", "RequestType")
                         .WithMany()
                         .HasForeignKey("RequestTypeId")
@@ -2642,6 +2880,8 @@ namespace MaktabTaha.Infrastructure.Migrations
 
                     b.Navigation("Donor");
 
+                    b.Navigation("MedicalCostTypes");
+
                     b.Navigation("RequestType");
 
                     b.Navigation("Tasvib");
@@ -2652,6 +2892,12 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
                         .WithMany("CasePersons")
                         .HasForeignKey("CaseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.DependancyStatus", "DependancyStatus")
+                        .WithMany()
+                        .HasForeignKey("DependancyStatusId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -2668,6 +2914,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Case");
+
+                    b.Navigation("DependancyStatus");
 
                     b.Navigation("Person");
 
@@ -2836,6 +3084,99 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("LifePension");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.MedicalPension", b =>
+                {
+                    b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
+                        .WithMany()
+                        .HasForeignKey("CaseNumber")
+                        .HasPrincipalKey("CaseNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", "MedicalCostTypes")
+                        .WithMany()
+                        .HasForeignKey("MedicalCostTypesId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
+                        .WithMany()
+                        .HasForeignKey("OnvaniPageId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("MaktabTaha.Domain.Entites.Tasvib", "Tasvib")
+                        .WithMany()
+                        .HasForeignKey("TasvibId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Case");
+
+                    b.Navigation("MedicalCostTypes");
+
+                    b.Navigation("OnvaniPage");
+
+                    b.Navigation("Tasvib");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.MedicalPensionPay", b =>
+                {
+                    b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
+                        .WithMany()
+                        .HasForeignKey("CaseNumber")
+                        .HasPrincipalKey("CaseNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.MedicalPension", "MedicalPension")
+                        .WithMany()
+                        .HasForeignKey("MedicalPensionId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Case");
+
+                    b.Navigation("MedicalPension");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.MedicalTemporary", b =>
+                {
+                    b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
+                        .WithMany()
+                        .HasForeignKey("CaseNumber")
+                        .HasPrincipalKey("CaseNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.MedicalCostTypes", "MedicalCostTypes")
+                        .WithMany()
+                        .HasForeignKey("MedicalCostTypesId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("MaktabTaha.Domain.Entites.OnvaniPage", "OnvaniPage")
+                        .WithMany()
+                        .HasForeignKey("OnvaniPageId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("MaktabTaha.Domain.Entites.User", "Payer")
+                        .WithMany()
+                        .HasForeignKey("PayerId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("MaktabTaha.Domain.Entites.Tasvib", "Tasvib")
+                        .WithMany()
+                        .HasForeignKey("TasvibId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Case");
+
+                    b.Navigation("MedicalCostTypes");
+
+                    b.Navigation("OnvaniPage");
+
+                    b.Navigation("Payer");
+
+                    b.Navigation("Tasvib");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Moshavereh", b =>
                 {
                     b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
@@ -2883,8 +3224,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.RequestType", "RequestType")
-                        .WithOne()
-                        .HasForeignKey("MaktabTaha.Domain.Entites.OnvaniPage", "RequestTypeId")
+                        .WithMany()
+                        .HasForeignKey("RequestTypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -2927,12 +3268,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.Province", "BirthProvince")
                         .WithMany()
                         .HasForeignKey("BirthProvinceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.DependancyStatus", "DependancyStatus")
-                        .WithMany()
-                        .HasForeignKey("DependancyStatusId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -3017,8 +3352,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("BirthCity");
 
                     b.Navigation("BirthProvince");
-
-                    b.Navigation("DependancyStatus");
 
                     b.Navigation("EducationLevel");
 
@@ -3270,6 +3603,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("Tasvibs");
                 });
 
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.Donor", b =>
+                {
+                    b.Navigation("Attachments");
+                });
+
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Moshavereh", b =>
                 {
                     b.Navigation("Attachments");
@@ -3277,6 +3615,8 @@ namespace MaktabTaha.Infrastructure.Migrations
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.OnvaniPage", b =>
                 {
+                    b.Navigation("Attachments");
+
                     b.Navigation("CaseDonorHelpsOnvani");
                 });
 
@@ -3308,6 +3648,8 @@ namespace MaktabTaha.Infrastructure.Migrations
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Tasvib", b =>
                 {
+                    b.Navigation("Attachments");
+
                     b.Navigation("CaseDonorHelpsTasvib");
                 });
 #pragma warning restore 612, 618

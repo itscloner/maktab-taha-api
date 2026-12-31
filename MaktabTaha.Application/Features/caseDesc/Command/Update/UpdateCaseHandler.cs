@@ -29,6 +29,9 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Update
             var caseDesc = await _repository.FirstOrDefault(x => x.CaseNumber ==  request.CaseNumber);
             if (caseDesc == null) return operation.Failure("یافت نشد");
 
+            if (await _repository.Exists(x => x.RequestId == request.RequestId))
+                return operation.Failure("این شماره درخواست در پرونده دیگری وجود دارد");
+
             _mapper.Map(request, caseDesc);
             caseDesc.UpdatedDate = DateTime.Now;
             _repository.Update(caseDesc);

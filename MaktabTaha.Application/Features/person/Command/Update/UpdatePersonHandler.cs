@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces.Repositories;
+using MaktabTaha.Domain.Common;
 using MaktabTaha.Domain.Entites;
 using MediatR;
 using System;

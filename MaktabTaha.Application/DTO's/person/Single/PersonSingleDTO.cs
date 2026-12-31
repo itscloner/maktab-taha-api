@@ -48,8 +48,8 @@ namespace MaktabTaha.Application.DTO_s.person.Single
         public int OrphanStatusId { get; set; }
         public string OrphanStatusName { get; set; }
 
-        public string Income { get; set; }
-        public string IncomeDesc { get; set; }
+        public decimal? Income { get; set; }
+        public string? IncomeDesc { get; set; }
         public int PhysicalStatusId { get; set; }
         public string PhysicalStatusName { get; set; }
         public string SicknessType { get; set; }

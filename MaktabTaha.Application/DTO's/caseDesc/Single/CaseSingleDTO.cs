@@ -28,8 +28,8 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.Single
         public string AreaName { get; set; }
 
         //آدرس در نقشه
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
         public string PhoneNumber { get; set; }
         public string HomeNumber { get; set; }
 
@@ -96,8 +96,8 @@ namespace MaktabTaha.Application.DTO_s.caseDesc.Single
         public string AverageScore { get; set; }
         public int OrphanStatusId { get; set; }
         public string OrphanStatusName { get; set; }
-        public string Income { get; set; }
-        public string IncomeDesc { get; set; }
+        public decimal? Income { get; set; }
+        public string? IncomeDesc { get; set; }
         public int PhysicalStatusId { get; set; }
         public string PhysicalStatusName { get; set; }
         public string SicknessType { get; set; }

@@ -27,6 +27,7 @@ namespace MaktabTaha.Application.Features.request.Command.Create
             var operation = new OperationResult<Request>();
 
             var mappedData = _mapper.Map<Request>(request);
+            mappedData.RequestStatusId = 1; // وضعیت درخواست : در حال بررسی
             await _repository.Create(mappedData);
             return operation.Succedded(mappedData); 
         }

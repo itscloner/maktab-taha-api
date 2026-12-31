@@ -26,6 +26,15 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
         {
             var operation = new OperationResult<Case>();
 
+            var caseCheckNumber = await _caseRepository.Exists(x => x.CaseNumber == request.CaseNumber);
+            if (caseCheckNumber) return operation.Failure("این شماره پرونده تکراری است");
+
+
+            if(await _caseRepository.Exists(x => x.RequestId == request.RequestId))
+                return operation.Failure("این شماره درخواست در پرونده دیگری وجود دارد");
+
+
+
             if (request.PersonsInCase == null || !request.PersonsInCase.Any())
             {
                 return operation.Failure("لیست اشخاص خالی است.");
@@ -40,6 +49,14 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
                 return operation.Failure("یک شخص فقط یکبار میتواند در هر پرونده ثبت شود.");
             }
 
+            foreach (var person in request.PersonsInCase)
+            {
+                if (await _casePersonRepository.Exists(x => x.PersonId == person.PersonId))
+                {
+                    return operation.Failure("این شخص در پرونده دیگری وجود دارد");
+                }
+            }
+
             var mappedData = _mapper.Map<Case>(request);
 
             try
@@ -52,6 +69,7 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
 
                         foreach (var item in request.PersonsInCase)
                         {
+
                             var casePerson = new CasePerson
                             {
                                 CaseId = mappedData.Id,
