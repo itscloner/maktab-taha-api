@@ -253,12 +253,79 @@ namespace MaktabTaha.Application.Profiles
             CreateMap<CreatePersonCommand, Person>();
             CreateMap<UpdatePersonCommand,  Person>();
             CreateMap<Person, PersonListDTO>()
+
                 .ForMember(
                     dest => dest.GenderTitle,
                     opt => opt.MapFrom(src => src.Gender != null
                     ? src.Gender.GenderName
                     : null));
-            CreateMap<Person, PersonSingleDTO>();
+            CreateMap<Person, PersonSingleDTO>()
+                .ForMember(dest => dest.BirthProvinceName,
+                    opt => opt.MapFrom(src => src.BirthProvince != null
+                        ? src.BirthProvince.ProvinceName : null))
+
+                .ForMember(dest => dest.BirthCityName,
+                    opt => opt.MapFrom(src => src.BirthCity != null
+                        ? src.BirthCity.CityName : null))
+
+                .ForMember(dest => dest.NationalityName,
+                    opt => opt.MapFrom(src => src.Nationality != null
+                        ? src.Nationality.NationalityName : null))
+
+                .ForMember(dest => dest.GenderName,
+                    opt => opt.MapFrom(src => src.Gender != null
+                        ? src.Gender.GenderName : null))
+
+                .ForMember(dest => dest.MaritalStatusName,
+                    opt => opt.MapFrom(src => src.MaritalStatus != null
+                        ? src.MaritalStatus.MaritalStatusName : null))
+
+                .ForMember(dest => dest.ReligonName,
+                    opt => opt.MapFrom(src => src.Religon != null
+                        ? src.Religon.ReligonName : null))
+
+
+                .ForMember(dest => dest.JobName,
+                    opt => opt.MapFrom(src => src.Job != null
+                        ? src.Job.JobName : null))
+
+                .ForMember(dest => dest.EducationLevelName,
+                    opt => opt.MapFrom(src => src.EducationLevel != null
+                        ? src.EducationLevel.EducationLevelName : null))
+
+                .ForMember(dest => dest.EducationStatusName,
+                    opt => opt.MapFrom(src => src.EducationStatus != null
+                        ? src.EducationStatus.EducationStatusName : null))
+
+                .ForMember(dest => dest.OrphanStatusName,
+                    opt => opt.MapFrom(src => src.OrphanStatus != null
+                        ? src.OrphanStatus.OrphanStatusName : null))
+
+                .ForMember(dest => dest.SkillName,
+                    opt => opt.MapFrom(src => src.Skill != null
+                        ? src.Skill.SkillName : null))
+
+                .ForMember(dest => dest.PhysicalStatusName,
+                    opt => opt.MapFrom(src => src.PhysicalStatus != null
+                        ? src.PhysicalStatus.PhysicalStatusName : null))
+
+
+                .ForMember(dest => dest.EmploymentStatusName,
+                    opt => opt.MapFrom(src => src.EmploymentStatus != null
+                        ? src.EmploymentStatus.EmploymentStatusName : null))
+
+
+                .ForMember(dest => dest.UnemploymentReasonName,
+                    opt => opt.MapFrom(src => src.UnemploymentReason != null
+                        ? src.UnemploymentReason.UnemploymentReasonName : null))
+
+
+                .ForMember(dest => dest.SadatStatusName,
+                    opt => opt.MapFrom(src => src.SadatStatus != null
+                        ? src.SadatStatus.CaseTypeName : null));
+
+
+
             CreateMap<Person, SearchCasePersonListDTO>();
 
             // Attachment

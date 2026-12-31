@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using MaktabTaha.Application.DTO_s.donor.Single;
 using MaktabTaha.Application.DTO_s.person.Single;
 using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces.Repositories;
@@ -26,11 +27,11 @@ namespace MaktabTaha.Application.Features.person.Query.Single
         {
             var operation = new OperationResult<PersonSingleDTO>();
 
-            var person = await _repository.FirstOrDefault(x => x.Id == request.Id);
+            var person = await _repository.ProjectToFirstOrDefaultAsync<PersonSingleDTO>(x => x.Id == request.Id,
+                                                                                            _mapper.ConfigurationProvider); ;
             if (person == null) return operation.Failure("شخص یافت نشد");
 
-            var mappedData = _mapper.Map<PersonSingleDTO>(person);
-            return operation.Succedded(mappedData);
+            return operation.Succedded(person);
         }
     }
 }
