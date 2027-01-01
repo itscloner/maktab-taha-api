@@ -81,7 +81,6 @@ namespace MaktabTaha.Infrastructure.Repositories
             SearchRequestListDTO entity)
         {
             var query = _context.Request
-                .Where(x => x.RequestStatusId == 3)
                 .AsNoTracking()
                 .AsQueryable();
 

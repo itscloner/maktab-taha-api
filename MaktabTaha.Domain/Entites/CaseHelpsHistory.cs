@@ -15,13 +15,13 @@ namespace MaktabTaha.Domain.Entites
         public int RequestTypeId { get; set; }
         public RequestType RequestType { get; set; }
 
-        public string StartDate { get; set; }
-        public string EndDate { get; set; }
+        public string? StartDate { get; set; }
+        public string? EndDate { get; set; }
 
         public decimal MonthlyMoneyAmount { get; set; }
         public decimal AllMoneyAmounts { get; set; }
 
-        public string Description { get; set; }
+        public string? Description { get; set; }
 
         public CaseHelpsHistoryStatusEnum CaseHelpsHistoryStatus { get; set; } // تحت بررسی و تایید
 

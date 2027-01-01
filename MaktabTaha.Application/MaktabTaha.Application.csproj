@@ -140,6 +140,8 @@
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Delete\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Command\Update\" />
     <Folder Include="Features\baseEntities\unemploymentReason\Query\Single\" />
+    <Folder Include="Features\caseHelpsHistory\Query\List\" />
+    <Folder Include="Features\caseHelpsHistory\Query\Single\" />
     <Folder Include="Features\medicalTemporary\Command\Delete\" />
     <Folder Include="Features\medicalTemporary\Command\Update\" />
     <Folder Include="Features\medicalTemporary\Query\List\" />
