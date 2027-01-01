@@ -21,7 +21,6 @@ namespace MaktabTaha.Application.Features.person.Command.Create
         public string Mobile { get; set; }
         public string? HomeNumber { get; set; }
         public int GenderId { get; set; }
-        public Gender Gender { get; set; }
         public DateTime BirthDate { get; set; }
         public string? ShenasnamehNumber { get; set; }
         public string? ShenasnamehSeries { get; set; }
