@@ -3,13 +3,6 @@ using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
 using MediatR;
-using OfficeOpenXml.Export.HtmlExport.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MaktabTaha.Application.Features.donor.Command.Create
 {
@@ -27,6 +20,12 @@ namespace MaktabTaha.Application.Features.donor.Command.Create
         public async Task<OperationResult<Donor>> Handle(CreateDonorCommand request, CancellationToken cancellationToken)
         {
             var operation = new OperationResult<Donor>();
+
+            if (request.NationalCode != null)
+            {
+                var donor = await _repository.Exists(x => x.NationalCode == request.NationalCode);
+                if (donor) return operation.Failure("این خیر با این کد ملی موجود میباشد");
+            }
 
             var mappedData = _mapper.Map<Donor>(request);
 

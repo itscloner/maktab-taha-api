@@ -14,7 +14,7 @@ namespace MaktabTaha.Application.DTO_s.donor.Single
         public string Lastname { get; set; }
         public string FatherName { get; set; }
         public string NickName { get; set; }
-        public string NationalCode { get; set; }
+        public string? NationalCode { get; set; }
         public string ShenasnamehNumber { get; set; }
         public DateTime BirthDate { get; set; }
         public int BirthProvinceId { get; set; }

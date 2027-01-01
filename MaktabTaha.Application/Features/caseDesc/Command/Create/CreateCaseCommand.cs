@@ -37,7 +37,7 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
         public string? CardNumber { get; set; }
 
         // مرحله پرونده
-        public int CaseStageId { get; set; }
+        //public int CaseStageId { get; set; }
 
         // وضعیت فعال
         public CaseActiveStatus ActiveStatus { get; set; }

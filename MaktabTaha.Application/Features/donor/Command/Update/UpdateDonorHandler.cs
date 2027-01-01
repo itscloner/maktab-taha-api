@@ -3,11 +3,6 @@ using MaktabTaha.Application.Helpers;
 using MaktabTaha.Application.Interfaces.Repositories;
 using MaktabTaha.Domain.Entites;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MaktabTaha.Application.Features.donor.Command.Update
 {
@@ -27,6 +22,13 @@ namespace MaktabTaha.Application.Features.donor.Command.Update
             var operation = new OperationResult<Donor>();
             var donor = await _repository.FirstOrDefault(x => x.Id == request.Id);
             if (donor == null) return operation.Failure("خیر یافت نشد");
+
+            if (request.NationalCode != null)
+            {
+                var donorCodeNational = await _repository.Exists(x => x.NationalCode == request.NationalCode);
+                if (donorCodeNational) return operation.Failure("این کد ملی موجود میباشد");
+            }
+
 
             _mapper.Map(request, donor);
             donor.UpdatedDate = DateTime.Now;

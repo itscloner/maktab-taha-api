@@ -16,14 +16,14 @@ namespace MaktabTaha.Domain.Entites
         public string Firstname { get; set; }
         public string Lastname { get; set; } 
         public string FatherName { get; set; }
-        public string NickName { get; set; }
-        public string NationalCode { get; set; }
+        public string? NickName { get; set; }
+        public string? NationalCode { get; set; }
         public string ShenasnamehNumber { get; set; }
         public DateTime BirthDate { get; set; }
-        public int BirthProvinceId { get; set; }
-        public Province BirthProvince { get; set; }
-        public int BirthCityId { get; set; }
-        public City BirthCity { get; set; }
+        public int? BirthProvinceId { get; set; }
+        public Province? BirthProvince { get; set; }
+        public int? BirthCityId { get; set; }
+        public City? BirthCity { get; set; }
         public int NationalityId { get; set; }
         public Nationality Nationality { get; set; }
         public int GenderId { get; set; }
@@ -42,8 +42,8 @@ namespace MaktabTaha.Domain.Entites
         public EducationStatus EducationStatus { get; set; }
         public string EducationMajor { get; set; }
         public string MobileNumber { get; set; }
-        public string HomePhoneNumber { get; set; }
-        public string JobPhoneNumber { get; set; }
+        public string? HomePhoneNumber { get; set; }
+        public string? JobPhoneNumber { get; set; }
         public int HouseProvinceId { get; set; }
         public Province HouseProvince { get; set; }
         public int HouseCityId { get; set; }
@@ -51,17 +51,17 @@ namespace MaktabTaha.Domain.Entites
         public string HomeAddress { get; set; }
         public string JobAddress { get; set; }
         [EmailAddress]
-        public string Email { get; set; }
+        public string? Email { get; set; }
         public int CharityMainRoleId { get; set; }
         public CharityMainRole CharityMainRole { get; set; }
         public DateTime CharityJoinDate { get; set; }
         public int? ReferrerId { get; set; }
         public Donor? Referrer { get; set; }
         // نحوه آشنایی با خیریه
-        public int CharityReferralSourceId { get; set; }
-        public CharityReferralSource CharityReferralSource { get; set; }
+        public int? CharityReferralSourceId { get; set; }
+        public CharityReferralSource? CharityReferralSource { get; set; }
         // خدمات قابل ارائه
-        public string AvailableServices { get; set; }
+        public string? AvailableServices { get; set; }
 
 
         public List<Attachments> Attachments { get; set; }

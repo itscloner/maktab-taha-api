@@ -64,6 +64,7 @@ namespace MaktabTaha.Application.Features.caseDesc.Command.Create
                 await _unitOfWork.ExecuteInTransactionAsync(
                     async ct =>
                     {
+                        mappedData.CaseStageId = 1;
                         await _caseRepository.CreateNoSave(mappedData);
                         await _unitOfWork.SaveChangesAsync(ct);
 

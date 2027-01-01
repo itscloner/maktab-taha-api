@@ -20,7 +20,9 @@ namespace MaktabTaha.Infrastructure.Mapping.donor
             builder.Property(x => x.Lastname).HasMaxLength(50);
             builder.Property(x => x.FatherName).HasMaxLength(50);
             builder.Property(x => x.NickName).HasMaxLength(50);
-            builder.Property(x => x.NationalCode).HasMaxLength(50);
+            builder.Property(x => x.NationalCode).HasMaxLength(50).IsRequired(false);
+            builder.HasIndex(x => x.NationalCode).IsUnique();
+
             builder.Property(x => x.ShenasnamehNumber).HasMaxLength(50);
             builder.Property(x => x.BirthDate);
 

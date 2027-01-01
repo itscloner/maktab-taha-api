@@ -1415,17 +1415,16 @@ namespace MaktabTaha.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("AvailableServices")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("BirthCityId")
+                    b.Property<int?>("BirthCityId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("BirthProvinceId")
+                    b.Property<int?>("BirthProvinceId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CharityJoinDate")
@@ -1434,7 +1433,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Property<int>("CharityMainRoleId")
                         .HasColumnType("int");
 
-                    b.Property<int>("CharityReferralSourceId")
+                    b.Property<int?>("CharityReferralSourceId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedDate")
@@ -1455,7 +1454,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1478,7 +1476,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("nvarchar(1000)");
 
                     b.Property<string>("HomePhoneNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1503,7 +1500,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("JobPhoneNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1521,7 +1517,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("NationalCode")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1529,7 +1524,6 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("NickName")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
@@ -1572,6 +1566,10 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("JobId");
 
                     b.HasIndex("MaritalStatusId");
+
+                    b.HasIndex("NationalCode")
+                        .IsUnique()
+                        .HasFilter("[NationalCode] IS NOT NULL");
 
                     b.HasIndex("NationalityId");
 
@@ -2922,14 +2920,12 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.City", "BirthCity")
                         .WithMany()
                         .HasForeignKey("BirthCityId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.Province", "BirthProvince")
                         .WithMany()
                         .HasForeignKey("BirthProvinceId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.CharityMainRole", "CharityMainRole")
                         .WithMany()
@@ -2940,8 +2936,7 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.CharityReferralSource", "CharityReferralSource")
                         .WithMany()
                         .HasForeignKey("CharityReferralSourceId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.DonorType", "DonorType")
                         .WithMany()
