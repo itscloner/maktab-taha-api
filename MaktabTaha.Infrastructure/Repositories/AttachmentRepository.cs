@@ -62,6 +62,11 @@ namespace MaktabTaha.Infrastructure.Repositories
                 query = query.Where(x => x.OnvaniPageId == filters.OnvaniPageId.Value);
             }
 
+            if (filters.CaseHelpsHistoryId.HasValue)
+            {
+                query = query.Where(x => x.CaseHelpsHistoryId == filters.CaseHelpsHistoryId.Value);
+            }
+
             return await query.OrderBy(x => x.CreatedDate)
                 .Select(x => new AttachmentListDTO
                 {
@@ -74,7 +79,8 @@ namespace MaktabTaha.Infrastructure.Repositories
                     TahghighId = x.TahghighId,
                     DonorId = x.DonorId,
                     TasvibId = x.TasvibId,
-                    OnvaniPageId = x.OnvaniPageId
+                    OnvaniPageId = x.OnvaniPageId,
+                    CaseHelpsHistoryId = x.CaseHelpsHistoryId
                 }).ToListAsync();
         }
     }

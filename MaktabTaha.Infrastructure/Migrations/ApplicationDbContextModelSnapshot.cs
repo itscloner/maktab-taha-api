@@ -39,6 +39,9 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int?>("CaseHelpsHistoryId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("CaseId")
                         .HasColumnType("int");
 
@@ -73,6 +76,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CaseHelpsHistoryId");
 
                     b.HasIndex("CaseId");
 
@@ -1359,6 +1364,66 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.HasIndex("TasvibId");
 
                     b.ToTable("CaseDonorHelpsTasvib");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.CaseHelpsHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AllMoneyAmounts")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("CaseHelpsHistoryStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CaseNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EndDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("MonthlyMoneyAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("RequestTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StartDate")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CaseNumber");
+
+                    b.HasIndex("RequestTypeId");
+
+                    b.ToTable("CaseHelpsHistory");
                 });
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.CasePerson", b =>
@@ -2651,6 +2716,11 @@ namespace MaktabTaha.Infrastructure.Migrations
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Attachments", b =>
                 {
+                    b.HasOne("MaktabTaha.Domain.Entites.CaseHelpsHistory", "CaseHelpsHistory")
+                        .WithMany("Attachments")
+                        .HasForeignKey("CaseHelpsHistoryId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
                         .WithMany("Attachments")
                         .HasForeignKey("CaseId")
@@ -2686,6 +2756,8 @@ namespace MaktabTaha.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Case");
+
+                    b.Navigation("CaseHelpsHistory");
 
                     b.Navigation("Donor");
 
@@ -2878,6 +2950,26 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("RequestType");
 
                     b.Navigation("Tasvib");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.CaseHelpsHistory", b =>
+                {
+                    b.HasOne("MaktabTaha.Domain.Entites.Case", "Case")
+                        .WithMany()
+                        .HasForeignKey("CaseNumber")
+                        .HasPrincipalKey("CaseNumber")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MaktabTaha.Domain.Entites.BaseEntities.RequestType", "RequestType")
+                        .WithMany()
+                        .HasForeignKey("RequestTypeId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Case");
+
+                    b.Navigation("RequestType");
                 });
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.CasePerson", b =>
@@ -3591,6 +3683,11 @@ namespace MaktabTaha.Infrastructure.Migrations
                     b.Navigation("OnvaniPages");
 
                     b.Navigation("Tasvibs");
+                });
+
+            modelBuilder.Entity("MaktabTaha.Domain.Entites.CaseHelpsHistory", b =>
+                {
+                    b.Navigation("Attachments");
                 });
 
             modelBuilder.Entity("MaktabTaha.Domain.Entites.Donor", b =>

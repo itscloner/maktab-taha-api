@@ -53,6 +53,13 @@ namespace MaktabTaha.Infrastructure.Mapping.attachment
                 .WithMany(x => x.Attachments)
                 .HasForeignKey(x => x.OnvaniPageId)
                 .OnDelete(DeleteBehavior.NoAction);
+
+
+            builder.Property(x => x.CaseHelpsHistoryId);
+            builder.HasOne(x => x.CaseHelpsHistory)
+                .WithMany(x => x.Attachments)
+                .HasForeignKey(x => x.CaseHelpsHistoryId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
     }
 }

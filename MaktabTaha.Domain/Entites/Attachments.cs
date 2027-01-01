@@ -25,5 +25,7 @@ namespace MaktabTaha.Domain.Entites
         public Tasvib? Tasvib { get; set; }
         public OnvaniPage? OnvaniPage { get; set; }
         public int? OnvaniPageId { get; set; }
+        public int? CaseHelpsHistoryId { get; set; }
+        public CaseHelpsHistory? CaseHelpsHistory { get; set; }
     }
 }

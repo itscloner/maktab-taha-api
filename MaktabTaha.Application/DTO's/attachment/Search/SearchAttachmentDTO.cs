@@ -9,6 +9,8 @@
         public int? DonorId { get; set; }
         public int? TasvibId { get; set; }
         public int? OnvaniPageId { get; set; }
+        public int? CaseHelpsHistoryId { get; set; }
+
 
     }
 }
